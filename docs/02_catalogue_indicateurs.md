@@ -69,7 +69,7 @@ Les connecteurs `paid` et `file` ne sont jamais appelés automatiquement ; un co
 - **Interprétation** : Terme pb de l'identité de la dette ; l'effort nécessaire pour stabiliser la dette se lit contre (r−g).
 - **Formule** : Série publiée telle quelle
 - **Unité** : % PIB · **Couverture** : ~190 pays · **Historique** : 1990+ · **Fréquence** : Annuelle
-- **Source primaire** : FMI, WEO · **Accès** : `imf_datamapper` / `GGXONLB_NGDP`
+- **Source primaire** : FMI, Fiscal Monitor · **Accès** : `imf_datamapper` / `GGXONLB_G01_GDP_PT`
 - **Limites** : Mesure des intérêts parfois nette des revenus d'intérêts.
 - **Mise à jour** : Avril / octobre
 - **Notes** : pertinence 5, disponibilité 4, prédictif 3, comparabilité 4
@@ -78,11 +78,11 @@ Les connecteurs `paid` et `file` ne sont jamais appelés automatiquement ; un co
 
 - **Définition** : Intérêts payés par les APU en % du PIB.
 - **Interprétation** : Coût réel du stock de dette ; sa hausse évince les autres dépenses.
-- **Formule** : interest = primary_balance − fiscal_balance
+- **Formule** : Série publiée telle quelle
 - **Unité** : % PIB · **Couverture** : ~190 pays · **Historique** : 1990+ · **Fréquence** : Annuelle
-- **Source primaire** : FMI, WEO (calculé) · **Accès** : `imf_datamapper` / `GGXONLB_NGDP − GGXCNL_NGDP`
-- **Limites** : Approximation : solde primaire − solde global.
-- **Mise à jour** : Avril / octobre
+- **Source primaire** : FMI, Public Finances in Modern History (FPP) · **Accès** : `imf_datamapper` / `ie`
+- **Limites** : Base de données des finances publiques du FMI (FPP), couverture variable selon les pays.
+- **Mise à jour** : Annuelle
 - **Notes** : pertinence 5, disponibilité 4, prédictif 3, comparabilité 4
 
 ### `effective_interest_rate` — Taux d'intérêt effectif sur la dette publique  ·  priorité 4.1
@@ -146,7 +146,7 @@ Les connecteurs `paid` et `file` ne sont jamais appelés automatiquement ; un co
 - **Interprétation** : Couverture plus large que la BIS (pays émergents et en développement).
 - **Formule** : Série publiée telle quelle
 - **Unité** : % PIB · **Couverture** : ~190 pays · **Historique** : 1950+ selon pays · **Fréquence** : Annuelle
-- **Source primaire** : FMI, Global Debt Database · **Accès** : `imf_datamapper` / `PVD_LS (à confirmer)`
+- **Source primaire** : FMI, Global Debt Database · **Accès** : `imf_datamapper` / `PVD_LS`
 - **Limites** : Couverture des titres incomplète pour les pays à faible revenu.
 - **Mise à jour** : Annuelle
 - **Notes** : pertinence 4, disponibilité 4, prédictif 3, comparabilité 3

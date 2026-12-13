@@ -131,10 +131,10 @@
   coverage: ~190 pays
   history: 1990+
   frequency: Annuelle
-  primary_source: FMI, WEO
+  primary_source: FMI, Fiscal Monitor
   retrieval:
     connector: imf_datamapper
-    code: GGXONLB_NGDP
+    code: GGXONLB_G01_GDP_PT
   limitations: Mesure des intérêts parfois nette des revenus d'intérêts.
   update_frequency: Avril / octobre
   scores:
@@ -149,17 +149,18 @@
   name: Charge d'intérêts publique / PIB
   definition: Intérêts payés par les APU en % du PIB.
   interpretation: Coût réel du stock de dette ; sa hausse évince les autres dépenses.
-  formula: interest = primary_balance − fiscal_balance
+  formula: Série publiée telle quelle
   unit: '% PIB'
   coverage: ~190 pays
   history: 1990+
   frequency: Annuelle
-  primary_source: FMI, WEO (calculé)
+  primary_source: FMI, Public Finances in Modern History (FPP)
   retrieval:
     connector: imf_datamapper
-    code: GGXONLB_NGDP − GGXCNL_NGDP
-  limitations: 'Approximation : solde primaire − solde global.'
-  update_frequency: Avril / octobre
+    code: ie
+  limitations: Base de données des finances publiques du FMI (FPP), couverture variable
+    selon les pays.
+  update_frequency: Annuelle
   scores:
     relevance: 5
     availability: 4
@@ -297,7 +298,7 @@
   primary_source: FMI, Global Debt Database
   retrieval:
     connector: imf_datamapper
-    code: PVD_LS (à confirmer)
+    code: PVD_LS
   limitations: Couverture des titres incomplète pour les pays à faible revenu.
   update_frequency: Annuelle
   scores:

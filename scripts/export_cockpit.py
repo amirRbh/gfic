@@ -66,7 +66,38 @@ ingested = set(st.con.execute("SELECT DISTINCT indicator_id FROM observation WHE
 dump("catalogue", [{"id": c["id"], "famille": c["family"], "nom_famille": c["family_name"], "indicateur": c["name"], "unite": c["unit"],
                     "frequence": c["frequency"], "source": c["primary_source"], "acces": c["retrieval"]["connector"], "code": c["retrieval"]["code"],
                     "priorite": c["priority"], "ingere": "oui" if c["id"] in ingested else "non"} for c in cat])
-prov = st.con.execute("SELECT source_id AS source, status AS statut, count(*) AS appels FROM provenance GROUP BY 1,2 ORDER BY 1,2").df()
+prov = st.con.execute("""SELECT source_id AS source, status AS statut, count(*) AS appels FROM (
+    SELECT *, row_number() OVER (PARTITION BY url ORDER BY retrieved_at DESC) rn FROM provenance) WHERE rn = 1
+    GROUP BY 1, 2 ORDER BY 1, 2""").df()   # état actuel : dernier appel de chaque URL
 dump("etat_donnees", prov.to_dict("records"))
 bt = json.loads((settings.outputs_dir / "backtest.json").read_text(encoding="utf-8"))
-dump("backtest", [{"statut": bt.get("status", "ok"), "probleme": p} for p in bt.get("problems", [])] or [{"statut": "ok", "probleme": ""}])
+mrows = []
+for pname, pv in bt.get("panels", {}).items():
+    for h, rep in pv["horizons"].items():
+        if "models" not in rep: continue
+        mrows.append({"id": f"{pname}|{h}|benchmark", "panel": pname, "horizon": h, "modele": f"benchmark ({pv['benchmark']})",
+                      "auc": rep["benchmark"]["auc"], "brier": None, "precision": rep["benchmark"]["precision"], "rappel": rep["benchmark"]["recall"],
+                      "bruit_signal": rep["benchmark"]["noise_to_signal"], "evenements": rep["debuts_de_crise"], "observations": rep["obs_hors_echantillon"],
+                      "deploye": "référence"})
+        for m, v in rep["models"].items():
+            mrows.append({"id": f"{pname}|{h}|{m}", "panel": pname, "horizon": h, "modele": m, "auc": v["auc"], "brier": v["brier"],
+                          "precision": v["precision"], "rappel": v["recall"], "bruit_signal": v["noise_to_signal"],
+                          "evenements": rep["debuts_de_crise"], "observations": rep["obs_hors_echantillon"], "deploye": "oui" if v["beats_benchmark"] else "non"})
+src_lv = [{"label": "Cible", "value": bt["meta"]["target"]}, {"label": "Limite", "value": bt["meta"]["limit"]}]
+dump("backtest", mrows, src_lv)
+dump("robustesse", bt.get("robustesse_benchmark_24m", []), src_lv)
+dump("signal_credit", bt.get("signal_2026", {}).get("rows", []), src_lv + [{"label": "Règle", "value": bt.get("signal_2026", {}).get("note", "")}])
+cd = json.loads((settings.outputs_dir / "country_debt.json").read_text(encoding="utf-8"))
+dump("dette_pays", cd["rows"], [{"label": "Méthode", "value": cd["meta"]["method"]},
+                                {"label": "Pays exclus", "value": json.dumps(cd["meta"]["skipped"], ensure_ascii=False)}])
+cdp = json.loads((settings.outputs_dir / "country_debt_paths.json").read_text(encoding="utf-8"))["rows"]
+dump("dette_pays_trajectoires", [r for r in cdp if r["test"] in ("base", "choc_combine", "taux_+200pb", "fan")])
+rd = json.loads((settings.outputs_dir / "radar.json").read_text(encoding="utf-8"))
+dump("radar", rd["rows"], [{"label": "Note", "value": rd["meta"]["note"]}])
+wid = st.con.execute("""SELECT indicator_id, country, year(period_end) AS annee, value FROM observation
+    WHERE indicator_id IN ('wealth_share_top1','wealth_share_top10','wealth_share_bottom50','wealth_share_top01')
+    AND country IN ('WLD_PPP','USA','CHN','FRA','IND','BRA','DEU','GBR','RUS','ZAF') AND year(period_end) >= 1980 AND value IS NOT NULL""").df()
+wide = wid.pivot_table(index=["country", "annee"], columns="indicator_id", values="value").reset_index()
+dump("richesse_historique", [{k: (None if (isinstance(v, float) and v != v) else (round(v, 2) if isinstance(v, float) else v))
+                              for k, v in r.items()} for r in wide.to_dict("records")],
+     [{"label": "Source", "value": "World Inequality Database, archive complète (wid.world/bulk_download), parts converties en %"}])

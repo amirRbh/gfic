@@ -55,11 +55,10 @@ I("fiscal_balance_gdp", 1, "Solde budgétaire / PIB", "Capacité (+) ou besoin (
   "FMI, WEO", "imf_datamapper", "GGXCNL_NGDP", "Mesures ponctuelles et révisions fréquentes.", "Avril / octobre", 5, 5, 3, 4)
 I("primary_balance_gdp", 1, "Solde primaire / PIB", "Solde budgétaire hors charges d'intérêts.",
   "Terme pb de l'identité de la dette ; l'effort nécessaire pour stabiliser la dette se lit contre (r−g).", "% PIB", "~190 pays", "1990+", A,
-  "FMI, WEO", "imf_datamapper", "GGXONLB_NGDP", "Mesure des intérêts parfois nette des revenus d'intérêts.", "Avril / octobre", 5, 4, 3, 4)
+  "FMI, Fiscal Monitor", "imf_datamapper", "GGXONLB_G01_GDP_PT", "Mesure des intérêts parfois nette des revenus d'intérêts.", "Avril / octobre", 5, 4, 3, 4)
 I("interest_exp_gdp", 1, "Charge d'intérêts publique / PIB", "Intérêts payés par les APU en % du PIB.",
-  "Coût réel du stock de dette ; sa hausse évince les autres dépenses.", "% PIB", "~190 pays", "1990+", A, "FMI, WEO (calculé)",
-  "imf_datamapper", "GGXONLB_NGDP − GGXCNL_NGDP", "Approximation : solde primaire − solde global.", "Avril / octobre", 5, 4, 3, 4,
-  f="interest = primary_balance − fiscal_balance")
+  "Coût réel du stock de dette ; sa hausse évince les autres dépenses.", "% PIB", "~190 pays", "1990+", A, "FMI, Public Finances in Modern History (FPP)",
+  "imf_datamapper", "ie", "Base de données des finances publiques du FMI (FPP), couverture variable selon les pays.", "Annuelle", 5, 4, 3, 4)
 I("interest_revenue", 1, "Intérêts / recettes publiques", "Part des recettes publiques absorbée par les intérêts.",
   "Indicateur de capacité de paiement plus parlant que dette/PIB pour les émergents.", "% recettes", "~150 pays", "1990+", A,
   "Banque mondiale, WDI", "worldbank", "GC.XPN.INTP.RV.ZS", "Trous dans les séries, base caisse des administrations centrales.", "Annuelle (juillet)", 4, 4, 3, 3)
@@ -82,7 +81,7 @@ I("nfc_debt_gdp", 1, "Dette des sociétés non financières / PIB", "Crédit tot
 I("gov_debt_bis_market", 1, "Dette publique en valeur de marché / PIB", "Dette des APU, données BIS harmonisées.", "Comparabilité internationale meilleure que les définitions nationales.",
   "% PIB", "44 économies", "1990s+", Q, "BIS, Total credit statistics", "bis", "WS_TC/Q.{CC}.G.A.M.770.A", "Valeur de marché ou nominale selon pays.", "Trimestrielle", 4, 4, 3, 5)
 I("private_debt_imf_gdd", 1, "Dette privée (Global Debt Database) / PIB", "Prêts et titres des ménages et SNF, base FMI.", "Couverture plus large que la BIS (pays émergents et en développement).",
-  "% PIB", "~190 pays", "1950+ selon pays", A, "FMI, Global Debt Database", "imf_datamapper", "PVD_LS (à confirmer)", "Couverture des titres incomplète pour les pays à faible revenu.", "Annuelle", 4, 4, 3, 3)
+  "% PIB", "~190 pays", "1950+ selon pays", A, "FMI, Global Debt Database", "imf_datamapper", "PVD_LS", "Couverture des titres incomplète pour les pays à faible revenu.", "Annuelle", 4, 4, 3, 3)
 I("global_debt_total", 1, "Dette mondiale totale", "Dette des États, ménages, SNF et secteur financier, monde.", "Agrégat de contexte ; peu prédictif seul.",
   "Md USD / % PIB", "Monde, ~60 pays", "1999+", Q, "IIF, Global Debt Monitor", "file", "Publication IIF (accès membres)", "Données détaillées payantes ; seuls les chiffres publiés en communiqué sont utilisables.", "Trimestrielle", 3, 2, 2, 3)
 I("debt_avg_maturity", 1, "Maturité moyenne de la dette publique", "Durée moyenne restant à courir de la dette négociable de l'État.",
