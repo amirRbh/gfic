@@ -1,0 +1,8 @@
+{
+ "status": "missing_data",
+ "problems": [
+  "Base Laeven & Valencia absente : déposer le fichier FMI dans /home/claude/gfic/data/raw/manual/laeven_valencia_2018.xlsx",
+  "Variables non ingérées (14/14) : credit_gap, credit_growth_real, dsr_private, house_price_gap, current_account_gdp, reserves_gdp, st_debt_reserves, reer_gap, gov_debt_gdp, cpi_inflation, real_gdp_growth, real_policy_rate, term_spread_us, usd_broad_index"
+ ],
+ "message": "Backtest non exécuté : aucune performance n'est publiée sans données réelles."
+}

@@ -1,0 +1,222 @@
+# Observations sourcées servant de conditions initiales (statut : observed / official_projection).
+# Chaque entrée : valeur, unité, date d'observation, date de publication, source, URL.
+# Elles seront remplacées par les séries ingérées dès que les API seront accessibles.
+- id: world_gdp_growth_2025
+  value: 3.5
+  unit: "% a/a, PIB réel mondial (PPA)"
+  status: observed_estimate
+  observation_period: "2025"
+  published: "2026-10-13"
+  source: "FMI, World Economic Outlook octobre 2026"
+  url: "https://www.imf.org/en/Publications/WEO/issues/2026/10/13/world-economic-outlook-october-2026"
+- id: world_gdp_growth_2026
+  value: 3.1
+  unit: "% a/a, PIB réel mondial (PPA)"
+  status: official_projection
+  observation_period: "2026"
+  published: "2026-10-13"
+  source: "FMI, World Economic Outlook octobre 2026"
+  url: "https://www.imf.org/en/Publications/WEO/issues/2026/10/13/world-economic-outlook-october-2026"
+- id: world_gdp_growth_2027
+  value: 3.4
+  unit: "% a/a, PIB réel mondial (PPA)"
+  status: official_projection
+  observation_period: "2027"
+  published: "2026-10-13"
+  source: "FMI, World Economic Outlook octobre 2026"
+  url: "https://www.imf.org/en/Publications/WEO/issues/2026/10/13/world-economic-outlook-october-2026"
+- id: world_inflation_2026
+  value: 4.7
+  unit: "% a/a, inflation mondiale (IPC)"
+  status: official_projection
+  observation_period: "2026"
+  published: "2026-10-13"
+  source: "FMI, World Economic Outlook octobre 2026"
+  url: "https://www.imf.org/en/Publications/WEO/issues/2026/10/13/world-economic-outlook-october-2026"
+- id: world_inflation_2027
+  value: 4.1
+  unit: "% a/a, inflation mondiale (IPC)"
+  status: official_projection
+  observation_period: "2027"
+  published: "2026-10-13"
+  source: "FMI, World Economic Outlook octobre 2026"
+  url: "https://www.imf.org/en/Publications/WEO/issues/2026/10/13/world-economic-outlook-october-2026"
+- id: oil_price_2026_avg
+  value: 96
+  unit: "USD/baril, indice spot moyen FMI"
+  status: official_projection
+  observation_period: "2026"
+  published: "2026-10-13"
+  source: "FMI, WEO octobre 2026, chapitre 1"
+  url: "https://www.imf.org/-/media/files/publications/weo/2026/october/english/ch1.pdf"
+- id: global_debt_usd
+  value: 372
+  unit: "milliers de milliards USD (dette totale : États, ménages, entreprises, secteur financier)"
+  status: observed
+  observation_period: "2026-Q3"
+  published: "2026-12-08"
+  source: "IIF, Global Debt Monitor"
+  url: "https://www.businesstoday.com.my/2026/12/09/global-debt-hits-record-us372-trillion-as-governments-ai-firms-compete-for-capital/"
+- id: global_debt_gdp
+  value: 310
+  unit: "% du PIB mondial"
+  status: observed
+  observation_period: "2026-H1"
+  published: "2026-09-23"
+  source: "IIF, Global Debt Monitor"
+  url: "https://www.thestandard.com.hk/finance/article/343688/Emerging-market-surge-lifts-global-debt-total-to-record-above-US365-trillion"
+- id: global_gov_debt_gdp
+  value: 95.1
+  unit: "% du PIB mondial (dette publique)"
+  status: observed
+  observation_period: "2026-Q3"
+  published: "2026-12-08"
+  source: "IIF, Global Debt Monitor"
+  url: "https://www.techjuice.pk/ai-investment-pushes-global-debt-to-record-372-trillion/"
+- id: us_fed_funds_upper
+  value: 4.25
+  unit: "% (borne haute de la fourchette cible)"
+  status: observed
+  observation_period: "2026-12-09"
+  published: "2026-12-09"
+  source: "FOMC, communiqué du 9 décembre 2026"
+  url: "https://kpmg.com/us/en/articles/2026/december-2026-fomc-meeting.html"
+- id: us_pce_inflation
+  value: 3.8
+  unit: "% a/a"
+  status: observed
+  observation_period: "2026-10"
+  published: "2026-11"
+  source: "BEA, indice PCE"
+  url: "https://abc13.com/story/federal-reserve-expected-raise-interest-rates-ratcheting-inflation-fight/20136517/"
+- id: global_wealth_share_top10
+  value: 75
+  unit: "% de la richesse mondiale"
+  status: observed_estimate
+  observation_period: "2025"
+  published: "2025-12-10"
+  source: "World Inequality Report 2026 (World Inequality Lab)"
+  url: "https://aljazeera.com/news/2025/12/10/where-in-the-world-are-wealth-and-income-most-unequal"
+- id: global_wealth_share_middle40
+  value: 23
+  unit: "% de la richesse mondiale"
+  status: observed_estimate
+  observation_period: "2025"
+  published: "2025-12-10"
+  source: "World Inequality Report 2026"
+  url: "https://aljazeera.com/news/2025/12/10/where-in-the-world-are-wealth-and-income-most-unequal"
+- id: global_wealth_share_bottom50
+  value: 2
+  unit: "% de la richesse mondiale"
+  status: observed_estimate
+  observation_period: "2025"
+  published: "2025-12-10"
+  source: "World Inequality Report 2026"
+  url: "https://aljazeera.com/news/2025/12/10/where-in-the-world-are-wealth-and-income-most-unequal"
+- id: global_wealth_share_top1
+  value: 37
+  unit: "% de la richesse mondiale"
+  status: observed_estimate
+  observation_period: "2025"
+  published: "2025-12-10"
+  source: "World Inequality Report 2026 (repris par Storyboard18)"
+  url: "https://www.storyboard18.com/amp/how-it-works/worlds-richest-10-take-over-half-of-global-income-says-world-inequality-report-87155.htm"
+- id: global_income_share_top10
+  value: 53
+  unit: "% du revenu mondial"
+  status: observed_estimate
+  observation_period: "2025"
+  published: "2025-12-10"
+  source: "World Inequality Report 2026"
+  url: "https://aljazeera.com/news/2025/12/10/where-in-the-world-are-wealth-and-income-most-unequal"
+- id: global_income_share_bottom50
+  value: 8
+  unit: "% du revenu mondial"
+  status: observed_estimate
+  observation_period: "2025"
+  published: "2025-12-10"
+  source: "World Inequality Report 2026"
+  url: "https://aljazeera.com/news/2025/12/10/where-in-the-world-are-wealth-and-income-most-unequal"
+- id: lv_banking_crises_1970_2017
+  value: 151
+  unit: "crises bancaires systémiques recensées"
+  status: observed
+  observation_period: "1970-2017"
+  published: "2018-09-14"
+  source: "Laeven & Valencia (2018), Systemic Banking Crises Revisited, IMF WP/18/206"
+  url: "https://www.imf.org/-/media/files/publications/wp/2018/wp18206.pdf"
+- id: imf_global_public_debt_gdp_2024
+  value: 93
+  unit: "% du PIB mondial (dette publique, définition FMI GDD)"
+  status: observed
+  observation_period: "2024"
+  published: "2025-09-17"
+  source: "FMI, Global Debt Database 2025 (blog « Global Debt Remains Above 235% of World GDP »)"
+  url: "https://www.imf.org/en/Blogs/Articles/2025/09/17/global-debt-remains-above-235-of-world-GDP"
+- id: imf_global_private_debt_gdp_2024
+  value: 143
+  unit: "% du PIB mondial (ménages + SNF, définition FMI GDD)"
+  status: observed
+  observation_period: "2024"
+  published: "2025-09-17"
+  source: "FMI, Global Debt Database 2025"
+  url: "https://www.imf.org/en/blogs/articles/2025/09/17/global-debt-remains-above-235-of-world-gdp/index.md"
+  note: "Contradiction conservée : l'IIF mesure 310 % du PIB car il inclut le secteur financier ; le GFIC suit la définition FMI (secteur non financier) pour les scénarios."
+- id: imf_global_fiscal_deficit
+  value: 5
+  unit: "% du PIB mondial (déficit budgétaire moyen)"
+  status: observed_estimate
+  observation_period: "2024"
+  published: "2025-09-17"
+  source: "FMI, Global Debt Database 2025"
+  url: "https://www.imf.org/en/Blogs/Articles/2025/09/17/global-debt-remains-above-235-of-world-GDP"
+- id: imf_public_debt_100_by_2029
+  value: 100
+  unit: "% du PIB mondial (dette publique projetée en 2029)"
+  status: official_projection
+  observation_period: "2029"
+  published: "2026-04-15"
+  source: "FMI, Fiscal Monitor avril 2026"
+  url: "https://www.imf.org/en/Publications/FM/Issues/2026/04/15/fiscal-monitor-april-2026"
+- id: gdp_share_ppp_usa
+  value: 14.6
+  unit: "% du PIB mondial en PPA"
+  status: observed_estimate
+  observation_period: "2025"
+  published: "2026-07"
+  source: "EAC-PM (Inde), The World in PPP, d'après le FMI"
+  url: "https://eacpm.gov.in/wp-content/uploads/2026/07/The-World-in-PPP.pdf"
+- id: gdp_share_ppp_ind
+  value: 8.5
+  unit: "% du PIB mondial en PPA"
+  status: observed_estimate
+  observation_period: "2025"
+  published: "2026-07"
+  source: "EAC-PM (Inde), The World in PPP, d'après le FMI"
+  url: "https://eacpm.gov.in/wp-content/uploads/2026/07/The-World-in-PPP.pdf"
+- id: gdp_share_ppp_chn
+  value: 19.5
+  unit: "% du PIB mondial en PPA"
+  status: observed_estimate
+  observation_period: "2025"
+  published: "2025"
+  source: "World Economics, The Four Giant Economies (estimation propre, diverge du FMI : 18,8 % selon Statista/WEO)"
+  url: "https://www.worldeconomics.com/Thoughts/The-Places-that-Matter.aspx"
+  note: "Seed provisoire, remplacée par l'indicateur FMI PPPSH à l'ingestion."
+- id: gdp_share_ppp_eu
+  value: 14.1
+  unit: "% du PIB mondial en PPA"
+  status: observed_estimate
+  observation_period: "2025"
+  published: "2025"
+  source: "Eurostat/ICP : 15,2 % en 2021 ; 13,1 % en 2025 selon World Economics ; valeur intermédiaire retenue provisoirement"
+  url: "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20240530-2"
+  note: "Fourchette 13,1-15,2 % selon la source et l'année ; remplacée par PPPSH à l'ingestion."
+- id: pandemic_covid_scale_annual_prob
+  value: 2
+  unit: "% par an (pandémie d'ampleur comparable au Covid-19)"
+  status: observed_estimate
+  observation_period: "1600-2020"
+  published: "2021-08-23"
+  source: "Marani, Katul, Pan & Parolari (2021), PNAS 118(35) — probabilité pouvant tripler dans les décennies à venir"
+  url: "https://scholars.duke.edu/individual/pub1494652"

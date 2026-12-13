@@ -1,0 +1,336 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.ck { display: flex; flex-direction: column; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.ck h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+.ck h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.ck h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.ck p { margin: 0; line-height: 1.5; }
+.ck-muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.ck-src { color: var(--color-fg-muted); font-size: 11px; margin-top: 4px; }
+.ck-lead { max-width: 80ch; }
+.ck-lead b { font-variant-numeric: tabular-nums; }
+.ck-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--color-border-line); padding-bottom: var(--cds-gap-sm); }
+.ck-tabs button { font: inherit; font-size: var(--cds-font-size-caption); padding: 5px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: transparent; color: var(--color-fg); cursor: pointer; }
+.ck-tabs button[aria-selected="true"] { background: var(--color-fg); color: var(--color-bg); }
+.ck-tabs b { font-family: ui-monospace, monospace; font-weight: 400; opacity: .6; margin-right: 4px; }
+.ck-sec { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.ck-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.ck-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--cds-gap-lg); }
+.ck-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--cds-gap-md); min-height: 120px; }
+.ck-kpi { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); }
+.ck-kpi-v { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; }
+.ck-chart { position: relative; width: 100%; min-height: 240px; }
+.ck-chart svg { display: block; overflow: visible; }
+.ck-chart .tick text, .ck-lbl { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.ck-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: var(--cds-font-size-caption); max-width: 300px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.ck-tip-h { font-weight: var(--cds-font-weight-medium); }
+.ck-foot { color: var(--color-fg-muted); font-size: 11px; border-top: 1px solid var(--color-border-line); padding-top: 6px; margin-top: var(--cds-gap-sm); line-height: 1.5; }
+.ck-tag { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: .04em; border: 1px solid var(--color-border-line); border-radius: 4px; padding: 1px 6px; margin-left: 6px; color: var(--color-fg-muted); vertical-align: middle; }
+.ck-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-sm); }
+.ck-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: 6px; }
+.ck-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ck-sw { width: 14px; height: 3px; border-radius: 2px; display: inline-block; background: var(--color-fg); }
+.ck-tw { overflow-x: auto; max-height: 460px; overflow-y: auto; }
+.ck-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
+.ck-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 5px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; position: sticky; top: 0; background: var(--color-panel); }
+.ck-table td { padding: 5px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.ck-table .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ck-call { border-left: 3px solid var(--color-fg); padding: var(--cds-pad-md) var(--cds-pad-lg); background: var(--color-panel); }
+.ck-call p + p { margin-top: 6px; }
+.ck-thesis dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; font-size: var(--cds-font-size-caption); margin: 8px 0 0; }
+.ck-thesis dt { color: var(--color-fg-muted); }
+.ck-thesis dd { margin: 0; }
+.ck-rel { font-size: var(--cds-font-size-caption); margin-top: 4px; }
+.ck-pos { color: var(--color-ok); } .ck-neg { color: var(--color-bad); }
+.ck-list { margin: 0; padding-left: 1.1em; font-size: var(--cds-font-size-caption); line-height: 1.6; }
+.ck-theses { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--cds-gap-md); min-height: 200px; }
+@media print { .ck-tabs { display: none; } .ck-sec { break-before: page; } }
+</style>
+
+<div class="ck">
+  <header id="ck-top">
+    <h1>GFIC — Cockpit des crises financières 1980 → 2056</h1>
+    <p class="ck-lead">L'atlas recense <b data-draw="v" data-source="nb_crises">—</b> épisodes depuis 1980, dont <b data-draw="v" data-source="nb_systemiques">—</b> crises systémiques. Dans l'ensemble des trajectoires (transitions entre scénarios autorisées), la probabilité d'au moins une crise systémique mondiale d'ici 2056 atteint <b data-draw="v" data-source="trajectoires" data-field="crisis_cum_mean" data-where="scenario=ensemble&amp;annee=2056" data-fmt="prob">—</b> ; la dette publique mondiale médiane passe de <b data-draw="v" data-source="observations" data-field="value" data-where="id=global_gov_debt_gdp" data-fmt="pct">—</b> du PIB fin 2026 à <b data-draw="v" data-source="trajectoires" data-field="public_debt_p50" data-where="scenario=B&amp;annee=2056" data-fmt="pct0">—</b> dans le scénario central.</p>
+  </header>
+
+  <nav class="ck-tabs" role="tablist" aria-label="Sections">
+    <button type="button" data-tab="vue" aria-selected="true"><b>01</b>Vue d'ensemble</button>
+    <button type="button" data-tab="atlas" aria-selected="false"><b>02</b>Atlas des crises</button>
+    <button type="button" data-tab="dette" aria-selected="false"><b>03</b>Dette</button>
+    <button type="button" data-tab="richesse" aria-selected="false"><b>04</b>Richesse</button>
+    <button type="button" data-tab="techno" aria-selected="false"><b>05</b>Technologie</button>
+    <button type="button" data-tab="geo" aria-selected="false"><b>06</b>Géopolitique</button>
+    <button type="button" data-tab="pays" aria-selected="false"><b>07</b>Pays & données</button>
+    <button type="button" data-tab="radar" aria-selected="false"><b>08</b>Radar</button>
+    <button type="button" data-tab="alerte" aria-selected="false"><b>09</b>Alerte précoce</button>
+    <button type="button" data-tab="stress" aria-selected="false"><b>10</b>Stress</button>
+    <button type="button" data-tab="s2056" aria-selected="false"><b>11</b>Scénarios 2056</button>
+    <button type="button" data-tab="invest" aria-selected="false"><b>12</b>Investissement</button>
+  </nav>
+
+  <!-- 01 -->
+  <section class="ck-sec" id="vue" data-section="vue">
+    <div class="ck-card" id="ck-kpis" data-embeddable>
+      <h2>Point de départ fin 2026 <span class="ck-tag">observé</span></h2>
+      <p class="ck-muted" style="margin-bottom: var(--cds-gap-md)">Observations et projections officielles sourcées (FMI, IIF, FOMC, World Inequality Lab) : conditions initiales des scénarios.</p>
+      <div class="ck-kpis" data-draw="kpis" data-source="observations"></div>
+    </div>
+    <div class="ck-grid">
+      <div class="ck-card" id="ck-cumul" data-embeddable>
+        <h2>Probabilité cumulée d'une crise systémique mondiale <span class="ck-tag">sortie de modèle</span></h2>
+        <div class="ck-chart dash-skeleton" data-draw="cumul" data-source="trajectoires"></div>
+        <div class="ck-legend"><span><i class="ck-sw" data-sw="A"></i>A — Optimiste</span><span><i class="ck-sw" data-sw="B"></i>B — Central</span><span><i class="ck-sw" data-sw="C"></i>C — Pessimiste</span><span><i class="ck-sw" data-sw="ensemble"></i>Ensemble (pointillé)</span></div>
+        <p class="ck-foot">Unité : probabilité · 2027-2056 · crise systémique = sévérité ≥ 8 et portée mondiale (comme 2008 et 2020) · 5 000 simulations par scénario.</p>
+      </div>
+      <div class="ck-card" id="ck-debtmed" data-embeddable>
+        <h2>Dette publique mondiale, médiane <span class="ck-tag">sortie de modèle</span></h2>
+        <div class="ck-chart dash-skeleton" data-draw="debtMed" data-source="trajectoires"></div>
+        <div class="ck-legend"><span><i class="ck-sw" data-sw="A"></i>A</span><span><i class="ck-sw" data-sw="B"></i>B</span><span><i class="ck-sw" data-sw="C"></i>C</span><span><i class="ck-sw" data-sw="ensemble"></i>Ensemble</span></div>
+        <p class="ck-foot">Unité : % du PIB · départ 95,1 % (IIF, T3 2026) · identité de la dette avec inflation pondérée par la dette · scénario central calé sur le FMI (100 % en 2029).</p>
+      </div>
+    </div>
+    <div class="ck-grid">
+      <div class="ck-card" id="ck-valid" data-embeddable>
+        <h2>Contrôles contre les projections officielles</h2>
+        <div class="ck-tw"><table class="ck-table" data-source="validation" data-row-key="controle">
+          <thead><tr><th data-field="controle">Contrôle</th><th class="n" data-field="modele">Modèle</th><th class="n" data-field="reference">Référence</th><th class="n" data-field="ecart">Écart</th></tr></thead>
+          <tbody data-draw="validBody"></tbody></table></div>
+        <p class="ck-foot">Les écarts sont publiés, pas masqués : la croissance 2027 du scénario central est inférieure à la projection du FMI.</p>
+      </div>
+      <div class="ck-card" id="ck-etat" data-embeddable>
+        <h2>État de l'infrastructure de données</h2>
+        <div class="ck-tw"><table class="ck-table" data-source="etat_donnees" data-row-key="source,statut">
+          <thead><tr><th data-field="source">Source</th><th data-field="statut">Statut</th><th class="n" data-field="appels">Appels</th></tr></thead>
+          <tbody data-draw="etatBody"></tbody></table></div>
+        <p class="ck-foot">« blocked » : hôte non autorisé dans l'environnement d'ingestion ; « config_error » : clé FRED absente. Aucune valeur de remplacement n'est créée.</p>
+      </div>
+    </div>
+    <aside class="ck-call" id="ck-contrarien">
+      <h3>Lecture à contre-courant</h3>
+      <p>Depuis 1980, chaque crise a migré vers le maillon le moins régulé : caisses d'épargne, ancrages de change, fonds à levier, titrisation, puis souverains. Le scénario central ne met pas le risque principal dans les banques : il le place dans le couple dette publique + crédit privé/NBFI, où l'actif « sans risque » peut devenir la source du choc.</p>
+      <p>Le signal à surveiller en premier n'est pas un indice boursier, c'est une adjudication ratée sur un grand marché souverain.</p>
+    </aside>
+  </section>
+
+  <!-- 02 -->
+  <section class="ck-sec" id="atlas" data-section="atlas" hidden>
+    <div class="ck-card" id="ck-atlas" data-embeddable>
+      <div class="ck-head">
+        <div><h2>Atlas des crises 1980-2026 <span class="ck-tag">observé</span></h2>
+          <p class="ck-muted">Chaque point est un épisode ; taille = nombre de pays. Rouge = crise systémique, bleu = non systémique, gris = stress de marché.</p></div>
+        <select class="dash-select" id="ck-cls" aria-label="Classement">
+          <option value="">Tous les épisodes</option><option value="Crise systémique">Crises systémiques</option>
+          <option value="Crise non systémique">Crises non systémiques</option><option value="Stress de marché">Stress de marché</option>
+        </select>
+      </div>
+      <div class="ck-chart dash-skeleton" data-draw="atlas" data-source="crises"></div>
+      <p class="ck-foot">Sévérité 0-10 = borne basse calculée : portée 25 % + classification 20 % + perte de PIB 20 % + coût budgétaire 10 % + baisse des actions 10 % + durée 15 % ; une composante non documentée compte pour zéro. Pertes de PIB et coûts budgétaires : Laeven & Valencia (2018), à contrôler contre le fichier du FMI.</p>
+    </div>
+    <div class="ck-card" id="ck-registre" data-embeddable>
+      <h2>Registre</h2>
+      <div class="ck-tw"><table class="ck-table" data-source="crises" data-row-key="id">
+        <thead><tr><th class="n" data-field="debut">Début</th><th class="n" data-field="fin">Fin</th><th data-field="nom">Épisode</th><th data-field="classification">Classement</th><th data-field="region">Région</th>
+          <th class="n" data-field="severite">Sév.</th><th class="n" data-field="perte_pib">Perte PIB</th><th class="n" data-field="cout_budgetaire">Coût budg.</th><th class="n" data-field="krach_actions">Actions</th>
+          <th data-field="declencheur">Déclencheur</th><th data-field="lecons">Leçon pour la surveillance</th></tr></thead>
+        <tbody data-draw="atlasBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="ck-sec" id="dette" data-section="dette" hidden>
+    <div class="ck-card" id="ck-stress" data-embeddable>
+      <h2>Dette publique mondiale : scénario central et 9 stress tests <span class="ck-tag">sortie de modèle</span></h2>
+      <p class="ck-muted">d(t) = (1+r)/(1+g)·d(t−1) − pb + sfa. Le taux effectif rejoint le taux de marché au rythme du renouvellement (maturité 7 ans, hypothèse).</p>
+      <div class="ck-chart dash-skeleton" data-draw="stress" data-source="stress_dette" style="min-height: 340px"></div>
+      <p class="ck-foot">Unité : % du PIB · 2027-2056 · base : médiane du scénario central · 10 % de dette en devises (hypothèse) · cadre de stress inspiré du MAC SRDSF du FMI.</p>
+    </div>
+    <div class="ck-card" id="ck-stresstab" data-embeddable>
+      <h2>Valeurs en 2036 et 2056</h2>
+      <div class="ck-tw"><table class="ck-table" data-source="stress_dette" data-row-key="test,annee">
+        <thead><tr><th data-field="test">Test</th><th class="n" data-field="annee">Année</th><th class="n" data-field="dette_pib">Dette (% PIB)</th><th class="n" data-field="interets_pib">Intérêts (% PIB)</th><th class="n" data-field="besoin_financement_brut">Besoin de financement brut</th><th data-field="libelle">Définition</th></tr></thead>
+        <tbody data-draw="stressBody"></tbody></table></div>
+      <p class="ck-foot">Un ratio de dette élevé n'est pas en soi insoutenable : maturité, devise, base d'investisseurs et capacité budgétaire comptent. Profils par pays : disponibles dès l'ingestion des données du FMI.</p>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="ck-sec" id="richesse" data-section="richesse" hidden>
+    <div class="ck-grid">
+      <div class="ck-card" id="ck-top1" data-embeddable>
+        <h2>Part de la richesse mondiale du top 1 % <span class="ck-tag">sortie de modèle</span></h2>
+        <div class="ck-chart dash-skeleton" data-draw="top1" data-source="trajectoires"></div>
+        <div class="ck-legend"><span><i class="ck-sw" data-sw="A"></i>A — Optimiste</span><span><i class="ck-sw" data-sw="B"></i>B — Central</span><span><i class="ck-sw" data-sw="C"></i>C — Pessimiste</span></div>
+      </div>
+      <div class="ck-card" id="ck-b50" data-embeddable>
+        <h2>Part de la richesse des 50 % du bas <span class="ck-tag">sortie de modèle</span></h2>
+        <div class="ck-chart dash-skeleton" data-draw="b50" data-source="trajectoires"></div>
+        <div class="ck-legend"><span><i class="ck-sw" data-sw="A"></i>A</span><span><i class="ck-sw" data-sw="B"></i>B</span><span><i class="ck-sw" data-sw="C"></i>C</span></div>
+      </div>
+    </div>
+    <div class="ck-card" id="ck-sensrich" data-embeddable>
+      <h2>Ce qui fait bouger la part du top 1 % en 2056 (scénario central)</h2>
+      <div class="ck-tw"><table class="ck-table" data-source="sens_richesse" data-row-key="parameter">
+        <thead><tr><th data-field="parameter">Hypothèse</th><th class="n" data-field="delta">± Δ</th><th class="n" data-field="low">−Δ</th><th class="n" data-field="base">Base</th><th class="n" data-field="high">+Δ</th></tr></thead>
+        <tbody data-draw="sensRichBody"></tbody></table></div>
+      <p class="ck-foot">Modèle W(i,t+1) = W(i,t)·(1 + r(i,t)) + S(i,t) + T(i,t) sur 4 groupes ; départ World Inequality Report 2026 (top 10 % = 75 %, top 1 % = 37 %, 50 % du bas = 2 %). Rendements et épargne croissants avec le patrimoine ; rentes de l'IA réparties selon la trajectoire technologique.</p>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="ck-sec" id="techno" data-section="techno" hidden>
+    <div class="ck-card" id="ck-tech" data-embeddable>
+      <div class="ck-head">
+        <div><h2>Trois trajectoires d'adoption de l'IA <span class="ck-tag">sortie de modèle</span></h2>
+          <p class="ck-muted">A : gains diffus · B : adoption inégale et concentration du capital · C : automatisation disruptive. Exposition ≠ destruction d'emploi.</p></div>
+        <select class="dash-select" id="ck-metric" aria-label="Indicateur">
+          <option value="adoption">Adoption (0-1)</option><option value="tfp_growth">Croissance de la PGF (%)</option><option value="labor_share">Part du travail</option>
+          <option value="tech_unemployment_pp">Chômage technologique (pts)</option><option value="profit_share">Part des profits</option><option value="fiscal_revenue_index">Recettes fiscales (2026 = 100)</option>
+        </select>
+      </div>
+      <div class="ck-chart dash-skeleton" data-draw="tech" data-source="technologie"></div>
+      <p class="ck-foot">Hypothèses : gains de PGF entre Acemoglu (2024) et Goldman Sachs (2023) ; 40 % de l'emploi mondial exposé (Cazzaniga et al., FMI 2024) ; déplacement et réabsorption annuels par trajectoire.</p>
+    </div>
+    <div class="ck-card" id="ck-techtab" data-embeddable>
+      <h2>Effets en 2056</h2>
+      <div class="ck-tw"><table class="ck-table" data-source="technologie" data-row-key="voie,annee">
+        <thead><tr><th data-field="libelle">Trajectoire</th><th class="n" data-field="adoption">Adoption</th><th class="n" data-field="tfp_growth">PGF (%)</th><th class="n" data-field="labor_share">Part du travail</th><th class="n" data-field="tech_unemployment_pp">Chômage techno (pts)</th><th class="n" data-field="fiscal_revenue_index">Recettes (indice)</th></tr></thead>
+        <tbody data-draw="techBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="ck-sec" id="geo" data-section="geo" hidden>
+    <div class="ck-grid">
+      <div class="ck-card" id="ck-shares" data-embeddable>
+        <h2>Centre de gravité économique (scénario central) <span class="ck-tag">sortie de modèle</span></h2>
+        <div class="ck-chart dash-skeleton" data-draw="shares" data-source="trajectoires"></div>
+        <p class="ck-foot">% du PIB mondial en PPA · départ 2025 : États-Unis 14,6 %, Inde 8,5 % (EAC-PM d'après le FMI), Chine 19,5 % (World Economics, diverge du FMI), UE ≈ 14 % (sources divergentes conservées) · différentiels de croissance par scénario.</p>
+      </div>
+      <div class="ck-card" id="ck-events" data-embeddable>
+        <h2>Queues de risque : probabilité d'ici 2056</h2>
+        <div class="ck-tw"><table class="ck-table" data-source="evenements" data-row-key="scenario,evenement">
+          <thead><tr><th data-field="evenement">Événement</th><th data-field="scenario">Scénario</th><th class="n" data-field="proba_30a">Au moins une fois</th><th class="n" data-field="frequence_moyenne">Nombre moyen</th></tr></thead>
+          <tbody data-draw="eventsBody"></tbody></table></div>
+        <p class="ck-foot">Pandémie : ≈ 2 %/an (Marani et al., PNAS 2021) ; les autres probabilités annuelles sont des hypothèses du registre.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="ck-sec" id="pays" data-section="pays" hidden>
+    <div class="ck-card" id="ck-catalogue" data-embeddable>
+      <div class="ck-head">
+        <div><h2>Catalogue des 158 indicateurs et état d'ingestion</h2>
+          <p class="ck-muted">Profils pays : chaque indicateur s'affiche dès que sa source est ingérée. « non » = source encore bloquée ou fichier non déposé.</p></div>
+        <select class="dash-select" id="ck-fam" aria-label="Famille">
+          <option value="">Toutes les familles</option><option value="1">1. Dette</option><option value="2">2. Monétaire et liquidité</option><option value="3">3. Banques</option>
+          <option value="4">4. Valorisations</option><option value="5">5. Richesse</option><option value="6">6. Technologie</option><option value="7">7. Travail et démographie</option>
+          <option value="8">8. Géopolitique</option><option value="9">9. Énergie</option><option value="10">10. Souverain et externe</option>
+        </select>
+      </div>
+      <div class="ck-tw"><table class="ck-table" data-source="catalogue" data-row-key="id">
+        <thead><tr><th class="n" data-field="famille">Fam.</th><th data-field="indicateur">Indicateur</th><th data-field="unite">Unité</th><th data-field="frequence">Fréquence</th><th data-field="source">Source primaire</th><th data-field="acces">Accès</th><th class="n" data-field="priorite">Priorité</th><th data-field="ingere">Ingéré</th></tr></thead>
+        <tbody data-draw="catBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="ck-sec" id="radar" data-section="radar" hidden>
+    <div class="ck-card" id="ck-radar">
+      <h2>Radar systémique <span class="ck-tag">donnée manquante</span></h2>
+      <p>Les scores par pays exigent au moins 8 ans d'historique par indicateur ; aucune des sources concernées (FMI, BIS, Banque mondiale, WID) n'est encore ingérée. Le moteur est prêt et testé : il s'affichera ici dès l'ingestion.</p>
+      <ul class="ck-list" style="margin-top: 8px">
+        <li>Dix dimensions : souverain, bancaire, crédit privé, change, valorisations, liquidité, concentration de richesse, disruption technologique, géopolitique, énergie.</li>
+        <li>Chaque sous-score = moyenne des percentiles de l'historique propre au pays (sans information future), orientés pour que haut = vulnérable.</li>
+        <li>Poids configurables, indicateur d'accélération sur 4 périodes, couverture affichée par dimension.</li>
+        <li>Un score composite n'est jamais présenté comme une probabilité de crise.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section class="ck-sec" id="alerte" data-section="alerte" hidden>
+    <div class="ck-card" id="ck-backtest" data-embeddable>
+      <h2>Système d'alerte précoce : état du backtest</h2>
+      <div class="ck-tw"><table class="ck-table" data-source="backtest" data-row-key="probleme">
+        <thead><tr><th data-field="statut">Statut</th><th data-field="probleme">Ce qui manque</th></tr></thead>
+        <tbody data-draw="btBody"></tbody></table></div>
+      <ul class="ck-list" style="margin-top: 10px">
+        <li>Modèles comparés : logit, forêt aléatoire, XGBoost, survie de Cox ; benchmark : écart de crédit BIS.</li>
+        <li>Walk-forward : entraînement sur les seules cibles connues à la date de prévision, variables décalées de leur délai de publication.</li>
+        <li>Déploiement seulement si le modèle bat le benchmark en AUC et la fréquence naïve en Brier ; aucune performance n'est publiée sans données réelles.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="ck-sec" id="stress" data-section="stress" hidden>
+    <div class="ck-card" id="ck-sensdette" data-embeddable>
+      <h2>Sensibilité de la dette publique 2056 aux hypothèses (scénario central)</h2>
+      <div class="ck-tw"><table class="ck-table" data-source="sens_dette" data-row-key="parameter">
+        <thead><tr><th data-field="parameter">Hypothèse</th><th class="n" data-field="base_value">Valeur</th><th class="n" data-field="delta">± Δ</th><th class="n" data-field="low">Dette si −Δ</th><th class="n" data-field="base">Base</th><th class="n" data-field="high">Dette si +Δ</th></tr></thead>
+        <tbody data-draw="sensDetteBody"></tbody></table></div>
+      <p class="ck-foot">Médianes en % du PIB · chaque hypothèse varie seule. Le laboratoire interactif (curseurs, nouvelles simulations) est dans l'application GFIC (onglet 10, API /scenarios/run).</p>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="ck-sec" id="s2056" data-section="s2056" hidden>
+    <div class="ck-head">
+      <select class="dash-select" id="ck-var" aria-label="Variable">
+        <option value="public_debt">Dette publique (% PIB)</option><option value="growth">Croissance mondiale (%)</option><option value="gdp_pc_index">PIB par habitant (2026 = 100)</option>
+        <option value="inflation">Inflation (%)</option><option value="real_rate">Taux réel (%)</option><option value="private_debt">Dette privée (% PIB)</option>
+        <option value="wealth_top1">Part du top 1 % (%)</option><option value="wealth_bottom50">Part des 50 % du bas (%)</option><option value="ai_adoption">Adoption de l'IA</option>
+        <option value="tech_unemployment">Chômage technologique (pts)</option><option value="energy_price">Pétrole réel (USD)</option><option value="share_CHN">Part de la Chine (%)</option>
+        <option value="share_IND">Part de l'Inde (%)</option><option value="crisis_cum">Crise systémique cumulée</option>
+      </select>
+      <select class="dash-select" id="ck-scen" aria-label="Scénario de l'éventail">
+        <option value="B">Éventail : B — Central</option><option value="A">Éventail : A — Optimiste</option><option value="C">Éventail : C — Pessimiste</option><option value="ensemble">Éventail : Ensemble</option>
+      </select>
+    </div>
+    <div class="ck-grid">
+      <div class="ck-card" id="ck-s2056" data-embeddable>
+        <h2>Comparaison des scénarios (médianes) <span class="ck-tag">sortie de modèle</span></h2>
+        <div class="ck-chart dash-skeleton" data-draw="s2056" data-source="trajectoires"></div>
+        <div class="ck-legend"><span><i class="ck-sw" data-sw="A"></i>A</span><span><i class="ck-sw" data-sw="B"></i>B</span><span><i class="ck-sw" data-sw="C"></i>C</span><span><i class="ck-sw" data-sw="ensemble"></i>Ensemble</span></div>
+      </div>
+      <div class="ck-card" id="ck-s2056fan" data-embeddable>
+        <h2>Incertitude : intervalle P10-P90 <span class="ck-tag">sortie de modèle</span></h2>
+        <div class="ck-chart dash-skeleton" data-draw="s2056fan" data-source="trajectoires"></div>
+      </div>
+    </div>
+    <div class="ck-card" id="ck-checkpoints" data-embeddable>
+      <h2>Points de comparaison 2030 · 2035 · 2040 · 2045 · 2050 · 2056 (médianes)</h2>
+      <div class="ck-tw"><table class="ck-table" data-source="trajectoires" data-row-key="scenario,annee">
+        <thead><tr><th data-field="scenario">Scén.</th><th class="n" data-field="annee">Année</th><th class="n" data-field="growth_p50">Croiss. %</th><th class="n" data-field="gdp_pc_index_p50">PIB/hab.</th><th class="n" data-field="inflation_p50">Infl. %</th><th class="n" data-field="real_rate_p50">Taux réel</th>
+          <th class="n" data-field="public_debt_p50">Dette pub.</th><th class="n" data-field="private_debt_p50">Dette priv.</th><th class="n" data-field="wealth_top1_p50">Top 1 %</th><th class="n" data-field="ai_adoption_p50">IA</th><th class="n" data-field="energy_price_p50">Pétrole</th>
+          <th class="n" data-field="share_CHN_p50">Chine %</th><th class="n" data-field="share_IND_p50">Inde %</th><th class="n" data-field="crisis_cum_mean">Crise cumulée</th></tr></thead>
+        <tbody data-draw="cpBody"></tbody></table></div>
+    </div>
+    <div class="ck-card" id="ck-occ" data-embeddable>
+      <h2>Transitions entre scénarios</h2>
+      <div class="ck-chart dash-skeleton" data-draw="occ" data-source="transitions"></div>
+      <div class="ck-legend"><span><i class="ck-sw" data-sw="A"></i>A</span><span><i class="ck-sw" data-sw="B"></i>B</span><span><i class="ck-sw" data-sw="C"></i>C</span></div>
+      <p class="ck-foot">Part des trajectoires dans chaque régime · poids initiaux 20/50/30 (jugement) · persistance annuelle de 85 à 90 % · distribution stationnaire 30/45/25. Chaque projection est conditionnelle au registre d'hypothèses, pas une prévision ponctuelle.</p>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="ck-sec" id="invest" data-section="invest" hidden>
+    <p class="ck-muted">Thèses conditionnelles : pertinence = Σ P(régime) × dépendance (−2 à +2), avec les probabilités moyennes des régimes sur 2027-2056. Croissance structurelle ≠ valorisation attrayante. Aucun signal d'achat ou de vente.</p>
+    <div class="ck-theses" data-draw="theses" data-source="theses"></div>
+  </section>
+
+  <details class="ck-card" id="ck-methode">
+    <summary>Méthode, statuts et limites</summary>
+    <ul class="ck-list" style="margin-top: 8px">
+      <li>Statuts : observé (source primaire), projection officielle, hypothèse (registre versionné), sortie de modèle, manquant (jamais remplacé par un chiffre inventé).</li>
+      <li>Scénarios : chaîne de Markov sur 3 régimes, croissance = population active + capital + PGF (dont IA) + rattrapage, crises systémiques endogènes (dette, crédit), résolution des dettes extrêmes, 6 queues de risque.</li>
+      <li>Données institutionnelles (FMI, BIS, Banque mondiale, OCDE, FRED, BCE, WID) : connecteurs testés, ingestion en attente d'autorisation réseau. Seule la source OWID (GitHub) est ingérée à ce jour.</li>
+      <li>Limites : petit échantillon de crises, modèle de fréquence (ne date pas un krach), parts régionales de départ issues de sources divergentes.</li>
+    </ul>
+  </details>
+</div>
+<script src="ck-base.js"></script>
+<script src="ck-draw.js"></script>

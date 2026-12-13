@@ -1,0 +1,17 @@
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16
+    environment: { POSTGRES_DB: gfic, POSTGRES_USER: gfic, POSTGRES_PASSWORD: gfic }
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment: { GFIC_DATA_DIR: /app/data, FRED_API_KEY: "${FRED_API_KEY:-}" }
+    volumes: [./data:/app/data, ./research:/app/research]
+    ports: ["8000:8000"]
+  web:
+    build: { context: frontend }
+    environment: { NEXT_PUBLIC_API_URL: http://localhost:8000 }
+    ports: ["3000:3000"]
+    depends_on: [api]
+volumes: { pgdata: {} }

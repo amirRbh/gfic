@@ -1,0 +1,162 @@
+# Registre des hypothèses des scénarios 2027-2056 (version 0.1.0)
+# Toute valeur ici est une HYPOTHÈSE (statut `assumption`), justifiée et sourcée quand une référence existe.
+# Les conditions initiales observées viennent de research/seeds/observations_2026.yaml.
+version: "0.1.0"
+start_year: 2027
+end_year: 2056
+
+initial_conditions:            # valeurs 2026 (fin d'année), identifiants des graines
+  public_debt_gdp: {seed: global_gov_debt_gdp}             # 95,1 % (IIF, T3 2026)
+  private_debt_gdp: {seed: imf_global_private_debt_gdp_2024} # 143 % (FMI GDD 2024, dernier point)
+  inflation: {seed: world_inflation_2026}                  # 4,7 %
+  growth_2027_anchor: {seed: world_gdp_growth_2027}        # 3,4 % : point de départ commun
+  oil_price: {seed: oil_price_2026_avg}                    # 96 USD
+  wealth_shares: {top1: global_wealth_share_top1, top10: global_wealth_share_top10,
+                  middle40: global_wealth_share_middle40, bottom50: global_wealth_share_bottom50}
+  regional_gdp_shares_ppp: {USA: gdp_share_ppp_usa, CHN: gdp_share_ppp_chn, EU: gdp_share_ppp_eu, IND: gdp_share_ppp_ind}
+  debt_weighted_inflation_gap: {value: 1.6, status: assumption,
+    justification: "La dette publique mondiale est concentrée dans les économies avancées, dont l'inflation est inférieure à la moyenne mondiale : 3,1 % contre 4,7 % en 2026 (FMI, WEO octobre 2026, repris par Ai Group). L'écart de 1,6 point est retiré de l'inflation mondiale dans l'identité de la dette."}
+  effective_interest_rate_public: {value: 3.0, status: assumption,
+    justification: "Taux effectif moyen mondial sur la dette publique non publié de façon harmonisée ; ordre de grandeur cohérent avec les charges d'intérêts FMI (≈ 2,5-3 % du stock). Remplacé par le calcul pays à l'ingestion."}
+
+scenario_weights:              # jugement, pas une sortie de modèle
+  A: 0.20
+  B: 0.50
+  C: 0.30
+  justification: "Risques jugés orientés à la baisse par le FMI (WEO et GFSR octobre 2026) ; dette publique attendue à 100 % du PIB en 2029 (Fiscal Monitor) ; d'où un poids du scénario pessimiste supérieur à celui de l'optimiste."
+
+transition_matrix:             # probabilités annuelles de passage d'un régime à l'autre (lignes = départ)
+  A: {A: 0.90, B: 0.08, C: 0.02}
+  B: {A: 0.05, B: 0.88, C: 0.07}
+  C: {A: 0.03, B: 0.12, C: 0.85}
+  justification: "Persistance de régime de 85-90 % par an : durée moyenne de 7 à 10 ans, comparable aux régimes macro-financiers observés (1945-73, 1973-82, 1983-2007, 2008-19). Les sorties du régime C se font surtout vers B (reconstruction après crise)."
+
+regimes:
+  A:
+    name: "Optimiste — productivité diffuse et coopération"
+    tech_pathway: A
+    tfp_base: 0.9            # % par an hors IA
+    labor_growth: [0.6, 0.3] # croissance de la population active, 2027 → 2056 (interpolation linéaire)
+    capital_contrib: 1.3
+    convergence_bonus: [0.6, 0.2]
+    growth_sigma: 0.6
+    inflation_target: 2.3
+    real_rate: 0.8
+    primary_balance: 0.0     # % PIB (consolidation progressive depuis ≈ −2,5)
+    fiscal_reaction: 0.04    # réponse du solde primaire à l'écart de dette (Bohn 1998 : ≈ 0,02-0,05)
+    private_credit_target: 140
+    energy_price: 60
+    crisis_multiplier: 0.6
+    wealth_tax_top1: 1.0     # % du patrimoine du top 1 % redistribué par an
+    regional_growth_diff: {USA: -0.6, CHN: 0.6, EU: -1.0, IND: 2.6}
+    justification: "Haut de fourchette des estimations de gains de l'IA (Goldman Sachs 2023 ; FMI 2024), transition énergétique réussie (pétrole réel en baisse), coordination fiscale internationale sur le patrimoine (proposition du G20 de 2024)."
+  B:
+    name: "Central — adoption inégale et répression financière"
+    tech_pathway: B
+    tfp_base: 0.6
+    labor_growth: [0.6, 0.2]
+    capital_contrib: 1.1
+    convergence_bonus: [0.5, 0.2]
+    growth_sigma: 0.8
+    inflation_target: 3.0
+    real_rate: 1.2
+    primary_balance: -3.0    # calibré pour que la médiane atteigne ≈ 100 % du PIB en 2029, comme le Fiscal Monitor (avril 2026)
+    fiscal_reaction: 0.02
+    private_credit_target: 150
+    energy_price: 85
+    crisis_multiplier: 1.0
+    wealth_tax_top1: 0.0
+    regional_growth_diff: {USA: -0.8, CHN: 0.6, EU: -1.4, IND: 2.4}
+    justification: "Prolongation des tendances du FMI : dette publique vers 100 % en 2029, déficit mondial ≈ 5 % du PIB, inflation durablement au-dessus des cibles ; gains de l'IA intermédiaires."
+  C:
+    name: "Pessimiste — refinancement souverain, fragmentation, automatisation disruptive"
+    tech_pathway: C
+    tfp_base: 0.3
+    labor_growth: [0.5, 0.1]
+    capital_contrib: 0.8
+    convergence_bonus: [0.3, 0.1]
+    growth_sigma: 1.2
+    inflation_target: 4.5
+    real_rate: 2.2
+    primary_balance: -4.0
+    fiscal_reaction: 0.01
+    private_credit_target: 155
+    energy_price: 120
+    crisis_multiplier: 1.8
+    wealth_tax_top1: 0.0
+    regional_growth_diff: {USA: -1.0, CHN: 0.0, EU: -1.6, IND: 1.8}
+    justification: "Bas de fourchette des gains de l'IA (Acemoglu 2024) combiné à un déplacement d'emploi fort, primes de risque souveraines en hausse (taux longs US près de 5 % fin 2026), fragmentation commerciale et chocs énergétiques récurrents."
+
+tech_pathways:                 # modèle M4 ; adoption logistique a(t) = plafond / (1 + exp(-k (t - t0)))
+  A: {ceiling: 0.85, k: 0.30, t0: 2034, tfp_gain_full: 1.2, labor_share_elasticity: 0.04, displacement: 0.05, reabsorption: 0.25, rent_to_top1: 0.25,
+      label: "Gains de productivité diffus"}
+  B: {ceiling: 0.70, k: 0.25, t0: 2037, tfp_gain_full: 0.7, labor_share_elasticity: 0.08, displacement: 0.08, reabsorption: 0.15, rent_to_top1: 0.45,
+      label: "Adoption inégale et concentration du capital"}
+  C: {ceiling: 0.80, k: 0.40, t0: 2033, tfp_gain_full: 0.5, labor_share_elasticity: 0.15, displacement: 0.18, reabsorption: 0.08, rent_to_top1: 0.65,
+      label: "Automatisation disruptive et déplacement d'emploi"}
+  justification:
+    tfp: "Fourchette de la littérature : +0,07 pt de PGF par an sur 10 ans (Acemoglu 2024, The Simple Macroeconomics of AI) à +1,5 pt de productivité du travail aux États-Unis (Goldman Sachs 2023). tfp_gain_full = gain annuel de PGF quand l'adoption atteint 100 %."
+    exposure: "Environ 40 % de l'emploi mondial exposé à l'IA, 60 % dans les économies avancées (Cazzaniga et al., FMI SDN/2024/001). Exposition ≠ destruction : `displacement` = part de l'emploi exposé effectivement supprimée à adoption complète."
+    labor_share: "Baisse tendancielle de la part du travail depuis les années 1980 (Karabarbounis & Neiman 2014) ; l'élasticité pilote l'effet de l'IA."
+
+wealth_model:                  # modèle M3 (groupes mondiaux)
+  groups: [bottom50, middle40, next9, top1]
+  population_share: [0.50, 0.40, 0.09, 0.01]
+  labor_income_share: [0.12, 0.43, 0.33, 0.12]   # répartition du revenu du travail entre groupes (hypothèse calée sur la part du revenu du top 10 % ≈ 53 %, WIR 2026)
+  savings_rate_labor: [0.02, 0.08, 0.15, 0.25]   # Saez & Zucman (2016) : épargne quasi nulle en bas, très élevée en haut
+  return_premium: [-1.0, 0.5, 1.5, 2.5]          # écart au rendement moyen (points) ; WIR 2026 : patrimoines des multimillionnaires +8 %/an depuis les années 1990, ≈ 2 fois plus vite que le bas
+  wealth_income_ratio: 6.0                       # β mondial (ordre de grandeur WID)
+  justification: "Rendements et taux d'épargne croissants avec le patrimoine (Fagereng et al. 2020 ; Saez & Zucman 2016)."
+
+crisis_model:
+  base_systemic_prob: 0.035     # probabilité annuelle d'une crise systémique mondiale
+  base_justification: "2 crises systémiques mondiales en 47 ans dans l'atlas GFIC (2007-09, 2020) ≈ 4 %/an ; 3,5 % retenu hors effet de la dette."
+  debt_sensitivity: 0.02        # +2 % de risque relatif par point de dette publique au-dessus de 100 %
+  debt_effect_cap: 60           # effet plafonné (au plus ×2,2) : évite une spirale mécanique sans fin
+  credit_sensitivity: 0.03      # +3 % par point de crédit privé au-dessus de la cible du régime (credit gap)
+  growth_hit: [-5.0, -2.0]      # choc de croissance l'année de la crise (uniforme entre −5 et −2 points)
+  public_debt_jump: [8, 20]     # hausse de la dette publique (Reinhart & Rogoff 2009 : +86 % en cumulé en 3 ans après les crises bancaires d'après-guerre)
+  private_deleveraging: [5, 15]
+  sovereign_premium_per_point: 0.02   # prime de taux réel par point de dette au-dessus de 100 % (bornée)
+  sovereign_premium_cap: 3.0
+  debt_resolution:              # au-delà du seuil, la dette se résout (restructuration, inflation, répression) : jamais d'explosion infinie
+    threshold: 150
+    annual_prob: 0.25
+    haircut: [20, 40]            # points de PIB effacés
+    growth_hit: -2.5
+    inflation_shock: 3.0
+    justification: "Reinhart & Rogoff (2009) : les épisodes de dette publique très élevée se terminent par défaut, inflation ou répression financière."
+
+tail_risks:                    # probabilité annuelle par régime ; effets l'année de l'événement
+  - id: pandemic
+    name: "Pandémie d'ampleur Covid-19"
+    prob: {A: 0.02, B: 0.025, C: 0.04}
+    effects: {growth: -4.0, public_debt: 12, inflation: 1.0, energy: -10}
+    source: "Marani et al. (2021), PNAS : ≈ 2 %/an, pouvant tripler"
+  - id: great_power_war
+    name: "Conflit entre grandes puissances (dont Taïwan)"
+    prob: {A: 0.003, B: 0.008, C: 0.02}
+    effects: {growth: -6.0, public_debt: 15, inflation: 4.0, energy: 60}
+    source: "Hypothèse GFIC ; GPR index (Caldara & Iacoviello) pour la surveillance"
+  - id: sovereign_major
+    name: "Crise de refinancement d'un grand souverain avancé"
+    prob: {A: 0.003, B: 0.01, C: 0.03}
+    effects: {growth: -3.0, public_debt: 5, inflation: 2.0, real_rate: 1.5}
+    source: "Hypothèse GFIC ; modulée par la dette dans la simulation"
+  - id: quantum_break
+    name: "Rupture cryptographique quantique non préparée (à partir de 2035)"
+    prob: {A: 0.002, B: 0.005, C: 0.01}
+    start_year: 2035
+    effects: {growth: -2.0, public_debt: 3, inflation: 0.5}
+    source: "Hypothèse GFIC"
+  - id: cyber_fmi
+    name: "Cyberattaque systémique sur une infrastructure de marché"
+    prob: {A: 0.005, B: 0.01, C: 0.02}
+    effects: {growth: -1.5, public_debt: 2, inflation: 0.3}
+    source: "FMI GFSR octobre 2026 (risque cyber cité parmi les trois risques saillants)"
+  - id: climate_shock
+    name: "Choc climatique et assurantiel majeur"
+    prob: {A: 0.01, B: 0.02, C: 0.04}
+    growth_of_prob: 0.03     # hausse annuelle relative de la probabilité
+    effects: {growth: -1.5, public_debt: 4, inflation: 1.0, energy: 15}
+    source: "Hypothèse GFIC ; NGFS pour les scénarios climatiques"

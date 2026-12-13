@@ -1,0 +1,3664 @@
+- id: private_credit_gdp
+  family: 1
+  family_name: Dette publique et privée
+  name: Crédit total au secteur privé non financier / PIB
+  definition: Prêts et titres de dette de toutes sources (banques, marchés, étranger)
+    aux ménages et sociétés non financières.
+  interpretation: 'Variable centrale de la littérature (Schularick & Taylor 2012)
+    : l''expansion rapide du crédit précède les crises bancaires.'
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: 44 économies
+  history: 1940s+ selon pays
+  frequency: Trimestrielle
+  primary_source: BIS, Total credit statistics
+  retrieval:
+    connector: bis
+    code: WS_TC/Q.{CC}.P.A.M.770.A
+  limitations: Couverture limitée aux grandes économies.
+  update_frequency: Trimestrielle (~4 mois de délai)
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 5
+    comparability: 5
+  priority: 4.75
+- id: household_debt_gdp
+  family: 1
+  family_name: Dette publique et privée
+  name: Dette des ménages / PIB
+  definition: Crédit total aux ménages et ISBLSM.
+  interpretation: Vulnérabilité immobilière et consommation ; signal de long terme
+    (Mian & Sufi).
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: 44 économies
+  history: 1950s+ selon pays
+  frequency: Trimestrielle
+  primary_source: BIS, Total credit statistics
+  retrieval:
+    connector: bis
+    code: WS_TC/Q.{CC}.H.A.M.770.A
+  limitations: Couverture limitée.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 4
+    comparability: 5
+  priority: 4.5
+- id: gov_debt_gdp
+  family: 1
+  family_name: Dette publique et privée
+  name: Dette publique brute / PIB
+  definition: Dette brute des administrations publiques en % du PIB nominal.
+  interpretation: Mesure le stock à refinancer ; ne dit rien à elle seule de la soutenabilité
+    (taux, maturité, devise).
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~190 pays
+  history: 1980+ (WEO), 1800+ via Historical Public Debt Database
+  frequency: Annuelle
+  primary_source: FMI, WEO / Historical Public Debt Database
+  retrieval:
+    connector: imf_datamapper
+    code: GGXWDG_NGDP
+  limitations: Définitions nationales hétérogènes (périmètre des APU, valorisation).
+  update_frequency: Avril / octobre
+  scores:
+    relevance: 5
+    availability: 5
+    predictive: 3
+    comparability: 4
+  priority: 4.35
+- id: fiscal_balance_gdp
+  family: 1
+  family_name: Dette publique et privée
+  name: Solde budgétaire / PIB
+  definition: Capacité (+) ou besoin (−) de financement des APU.
+  interpretation: Flux qui alimente la dette ; un déficit persistant hors récession
+    signale un problème structurel.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~190 pays
+  history: 1980+
+  frequency: Annuelle
+  primary_source: FMI, WEO
+  retrieval:
+    connector: imf_datamapper
+    code: GGXCNL_NGDP
+  limitations: Mesures ponctuelles et révisions fréquentes.
+  update_frequency: Avril / octobre
+  scores:
+    relevance: 5
+    availability: 5
+    predictive: 3
+    comparability: 4
+  priority: 4.35
+- id: nfc_debt_gdp
+  family: 1
+  family_name: Dette publique et privée
+  name: Dette des sociétés non financières / PIB
+  definition: Crédit total aux SNF.
+  interpretation: Levier des entreprises, exposé aux hausses de taux et aux chocs
+    de profit.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: 44 économies
+  history: 1950s+ selon pays
+  frequency: Trimestrielle
+  primary_source: BIS, Total credit statistics
+  retrieval:
+    connector: bis
+    code: WS_TC/Q.{CC}.N.A.M.770.A
+  limitations: Inclut les prêts intragroupes dans certains pays.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 4
+    comparability: 4
+  priority: 4.35
+- id: primary_balance_gdp
+  family: 1
+  family_name: Dette publique et privée
+  name: Solde primaire / PIB
+  definition: Solde budgétaire hors charges d'intérêts.
+  interpretation: Terme pb de l'identité de la dette ; l'effort nécessaire pour stabiliser
+    la dette se lit contre (r−g).
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~190 pays
+  history: 1990+
+  frequency: Annuelle
+  primary_source: FMI, WEO
+  retrieval:
+    connector: imf_datamapper
+    code: GGXONLB_NGDP
+  limitations: Mesure des intérêts parfois nette des revenus d'intérêts.
+  update_frequency: Avril / octobre
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 3
+    comparability: 4
+  priority: 4.1
+- id: interest_exp_gdp
+  family: 1
+  family_name: Dette publique et privée
+  name: Charge d'intérêts publique / PIB
+  definition: Intérêts payés par les APU en % du PIB.
+  interpretation: Coût réel du stock de dette ; sa hausse évince les autres dépenses.
+  formula: interest = primary_balance − fiscal_balance
+  unit: '% PIB'
+  coverage: ~190 pays
+  history: 1990+
+  frequency: Annuelle
+  primary_source: FMI, WEO (calculé)
+  retrieval:
+    connector: imf_datamapper
+    code: GGXONLB_NGDP − GGXCNL_NGDP
+  limitations: 'Approximation : solde primaire − solde global.'
+  update_frequency: Avril / octobre
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 3
+    comparability: 4
+  priority: 4.1
+- id: effective_interest_rate
+  family: 1
+  family_name: Dette publique et privée
+  name: Taux d'intérêt effectif sur la dette publique
+  definition: Intérêts de l'année / dette de fin d'année précédente.
+  interpretation: Terme r de l'identité ; converge lentement vers les taux de marché
+    selon la maturité.
+  formula: r_eff(t) = interest(t) / debt(t−1)
+  unit: '%'
+  coverage: ~190 pays
+  history: 1990+
+  frequency: Annuelle
+  primary_source: Calcul GFIC sur FMI WEO
+  retrieval:
+    connector: derived
+    code: interest_exp_gdp, gov_debt_gdp
+  limitations: Sensible aux ajustements de stock et de change.
+  update_frequency: Avril / octobre
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 3
+    comparability: 4
+  priority: 4.1
+- id: debt_stabilizing_pb
+  family: 1
+  family_name: Dette publique et privée
+  name: Solde primaire stabilisant la dette
+  definition: Solde primaire qui maintient dette/PIB constant.
+  interpretation: Écart avec le solde primaire réel = effort budgétaire requis.
+  formula: pb* = d(t−1) × (r − g)/(1 + g)
+  unit: '% PIB'
+  coverage: ~190 pays
+  history: 1990+
+  frequency: Annuelle
+  primary_source: Calcul GFIC
+  retrieval:
+    connector: derived
+    code: gov_debt_gdp, effective_interest_rate, nominal_gdp_growth
+  limitations: Hérite des incertitudes de r et g.
+  update_frequency: Avril / octobre
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 3
+    comparability: 4
+  priority: 4.1
+- id: gov_debt_fx_share
+  family: 1
+  family_name: Dette publique et privée
+  name: Part de la dette publique en devises
+  definition: Dette publique libellée en devises étrangères / dette totale.
+  interpretation: 'Canal du « péché originel » : une dépréciation gonfle la dette.'
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~80 pays
+  history: 2000s+
+  frequency: Trimestrielle
+  primary_source: Banque mondiale, Quarterly Public Sector Debt
+  retrieval:
+    connector: worldbank
+    code: QPSD (à confirmer)
+  limitations: Déclaratif, couverture inégale.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 5
+    availability: 3
+    predictive: 4
+    comparability: 3
+  priority: 3.95
+- id: gov_debt_bis_market
+  family: 1
+  family_name: Dette publique et privée
+  name: Dette publique en valeur de marché / PIB
+  definition: Dette des APU, données BIS harmonisées.
+  interpretation: Comparabilité internationale meilleure que les définitions nationales.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: 44 économies
+  history: 1990s+
+  frequency: Trimestrielle
+  primary_source: BIS, Total credit statistics
+  retrieval:
+    connector: bis
+    code: WS_TC/Q.{CC}.G.A.M.770.A
+  limitations: Valeur de marché ou nominale selon pays.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 3
+    comparability: 5
+  priority: 3.9
+- id: interest_revenue
+  family: 1
+  family_name: Dette publique et privée
+  name: Intérêts / recettes publiques
+  definition: Part des recettes publiques absorbée par les intérêts.
+  interpretation: Indicateur de capacité de paiement plus parlant que dette/PIB pour
+    les émergents.
+  formula: Série publiée telle quelle
+  unit: '% recettes'
+  coverage: ~150 pays
+  history: 1990+
+  frequency: Annuelle
+  primary_source: Banque mondiale, WDI
+  retrieval:
+    connector: worldbank
+    code: GC.XPN.INTP.RV.ZS
+  limitations: Trous dans les séries, base caisse des administrations centrales.
+  update_frequency: Annuelle (juillet)
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 3
+    comparability: 3
+  priority: 3.6
+- id: private_debt_imf_gdd
+  family: 1
+  family_name: Dette publique et privée
+  name: Dette privée (Global Debt Database) / PIB
+  definition: Prêts et titres des ménages et SNF, base FMI.
+  interpretation: Couverture plus large que la BIS (pays émergents et en développement).
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~190 pays
+  history: 1950+ selon pays
+  frequency: Annuelle
+  primary_source: FMI, Global Debt Database
+  retrieval:
+    connector: imf_datamapper
+    code: PVD_LS (à confirmer)
+  limitations: Couverture des titres incomplète pour les pays à faible revenu.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 3
+    comparability: 3
+  priority: 3.6
+- id: debt_avg_maturity
+  family: 1
+  family_name: Dette publique et privée
+  name: Maturité moyenne de la dette publique
+  definition: Durée moyenne restant à courir de la dette négociable de l'État.
+  interpretation: Plus elle est longue, plus le choc de taux met du temps à passer
+    dans r effectif.
+  formula: Série publiée telle quelle
+  unit: Années
+  coverage: OCDE + ~30 émergents
+  history: 2000+
+  frequency: Annuelle
+  primary_source: OCDE, Sovereign Borrowing Outlook ; agences de la dette
+  retrieval:
+    connector: file
+    code: Rapports OCDE / DMO
+  limitations: Pas d'API harmonisée.
+  update_frequency: Annuelle
+  scores:
+    relevance: 5
+    availability: 2
+    predictive: 3
+    comparability: 3
+  priority: 3.45
+- id: gov_debt_nonresident
+  family: 1
+  family_name: Dette publique et privée
+  name: Dette publique détenue par les non-résidents
+  definition: Part de la dette publique détenue par des investisseurs étrangers.
+  interpretation: Risque d'arrêt brutal des financements (sudden stop).
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~25 avancés + ~25 émergents
+  history: 2004+
+  frequency: Trimestrielle
+  primary_source: Arslanalp & Tsuda, Sovereign Investor Base (FMI)
+  retrieval:
+    connector: file
+    code: Fichier Excel FMI
+  limitations: Mises à jour irrégulières.
+  update_frequency: Semestrielle
+  scores:
+    relevance: 4
+    availability: 2
+    predictive: 4
+    comparability: 3
+  priority: 3.35
+- id: gov_net_debt_gdp
+  family: 1
+  family_name: Dette publique et privée
+  name: Dette publique nette / PIB
+  definition: Dette brute moins actifs financiers liquides des APU.
+  interpretation: Plus pertinente pour les pays à gros actifs (Norvège, Japon).
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~120 pays
+  history: 1990+ selon pays
+  frequency: Annuelle
+  primary_source: FMI, WEO
+  retrieval:
+    connector: imf_datamapper
+    code: GGXWDN_NGDP
+  limitations: Couverture incomplète, définition des actifs variable.
+  update_frequency: Avril / octobre
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 2
+    comparability: 3
+  priority: 3.1
+- id: contingent_liabilities
+  family: 1
+  family_name: Dette publique et privée
+  name: Passifs conditionnels publics
+  definition: Garanties publiques, dette des entreprises publiques, risques bancaires
+    implicites.
+  interpretation: Source fréquente de hausses de dette non anticipées (ajustements
+    stock-flux).
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: Partielle
+  history: Irrégulière
+  frequency: Annuelle
+  primary_source: FMI, Fiscal Monitor / Bova et al. (2016)
+  retrieval:
+    connector: file
+    code: Bases FMI ponctuelles
+  limitations: Pas de série harmonisée ; mesure très imparfaite.
+  update_frequency: Irrégulière
+  scores:
+    relevance: 4
+    availability: 1
+    predictive: 3
+    comparability: 2
+  priority: 2.7
+- id: private_credit_aum
+  family: 1
+  family_name: Dette publique et privée
+  name: Encours du crédit privé (direct lending)
+  definition: Actifs gérés par les fonds de crédit privé.
+  interpretation: Migration du risque hors du périmètre bancaire.
+  formula: Série publiée telle quelle
+  unit: Md USD
+  coverage: Mondial
+  history: 2000+
+  frequency: Annuelle
+  primary_source: FMI GFSR ; fournisseurs commerciaux
+  retrieval:
+    connector: paid
+    code: Preqin / PitchBook (payant)
+  limitations: Données propriétaires ; seules les estimations publiées par le FMI
+    sont utilisables.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 1
+    predictive: 3
+    comparability: 2
+  priority: 2.7
+- id: global_debt_total
+  family: 1
+  family_name: Dette publique et privée
+  name: Dette mondiale totale
+  definition: Dette des États, ménages, SNF et secteur financier, monde.
+  interpretation: Agrégat de contexte ; peu prédictif seul.
+  formula: Série publiée telle quelle
+  unit: Md USD / % PIB
+  coverage: Monde, ~60 pays
+  history: 1999+
+  frequency: Trimestrielle
+  primary_source: IIF, Global Debt Monitor
+  retrieval:
+    connector: file
+    code: Publication IIF (accès membres)
+  limitations: Données détaillées payantes ; seuls les chiffres publiés en communiqué
+    sont utilisables.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 3
+    availability: 2
+    predictive: 2
+    comparability: 3
+  priority: 2.5
+- id: us_10y_yield
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Rendement du Trésor US à 10 ans
+  definition: Taux de marché du Trésor américain à 10 ans.
+  interpretation: Prix mondial du temps ; référence de valorisation de tous les actifs.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: États-Unis
+  history: 1962+
+  frequency: Quotidienne
+  primary_source: Federal Reserve (H.15) via FRED
+  retrieval:
+    connector: fred
+    code: DGS10
+  limitations: Pays unique.
+  update_frequency: Quotidienne
+  scores:
+    relevance: 5
+    availability: 5
+    predictive: 4
+    comparability: 5
+  priority: 4.75
+- id: term_spread_us
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Pente de la courbe US (10 ans − 3 mois)
+  definition: Écart de rendement 10 ans moins 3 mois.
+  interpretation: L'inversion a précédé les récessions US depuis 1970 (Estrella &
+    Mishkin).
+  formula: Série publiée telle quelle
+  unit: points de %
+  coverage: États-Unis
+  history: 1982+
+  frequency: Quotidienne
+  primary_source: FRED
+  retrieval:
+    connector: fred
+    code: T10Y3M
+  limitations: Pouvoir prédictif possiblement affaibli par les QE.
+  update_frequency: Quotidienne
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 5
+    comparability: 5
+  priority: 4.65
+- id: policy_rate
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Taux directeur
+  definition: Taux de politique monétaire de la banque centrale.
+  interpretation: Orientation monétaire ; les cycles de resserrement précèdent souvent
+    les crises.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~40 banques centrales
+  history: 1946+ selon pays
+  frequency: Mensuelle
+  primary_source: BIS, Central bank policy rates
+  retrieval:
+    connector: bis
+    code: WS_CBPOL/M.{CC}
+  limitations: Instruments différents selon les pays.
+  update_frequency: Hebdomadaire
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 4
+    comparability: 4
+  priority: 4.35
+- id: real_policy_rate
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Taux directeur réel
+  definition: Taux directeur moins inflation sur 12 mois.
+  interpretation: Mesure du caractère restrictif ; un taux réel durablement négatif
+    nourrit les bulles.
+  formula: policy_rate − cpi_inflation_yoy
+  unit: '%'
+  coverage: ~40 pays
+  history: 1960+
+  frequency: Mensuelle
+  primary_source: Calcul GFIC (BIS + IPC)
+  retrieval:
+    connector: derived
+    code: policy_rate, cpi_inflation
+  limitations: Inflation passée ≠ anticipée.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 4
+    comparability: 4
+  priority: 4.35
+- id: cpi_inflation
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Inflation (IPC)
+  definition: Variation annuelle de l'indice des prix à la consommation.
+  interpretation: Ancrage des anticipations et contrainte sur les banques centrales.
+  formula: Série publiée telle quelle
+  unit: '% a/a'
+  coverage: ~190 pays
+  history: 1960+
+  frequency: Mensuelle
+  primary_source: FMI WEO / Banque mondiale
+  retrieval:
+    connector: imf_datamapper
+    code: PCPIPCH
+  limitations: Paniers nationaux différents.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 5
+    availability: 5
+    predictive: 3
+    comparability: 4
+  priority: 4.35
+- id: nfci
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Indice des conditions financières (NFCI)
+  definition: Indice composite de 105 indicateurs, Fed de Chicago.
+  interpretation: Valeur positive = conditions plus tendues que la moyenne.
+  formula: Série publiée telle quelle
+  unit: Écart-type
+  coverage: États-Unis
+  history: 1971+
+  frequency: Hebdomadaire
+  primary_source: Fed de Chicago via FRED
+  retrieval:
+    connector: fred
+    code: NFCI
+  limitations: Pondérations révisées.
+  update_frequency: Hebdomadaire
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 4
+    comparability: 4
+  priority: 4.25
+- id: usd_broad_index
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Indice large du dollar
+  definition: Taux de change effectif nominal du dollar.
+  interpretation: Dollar fort = resserrement mondial des conditions financières.
+  formula: Série publiée telle quelle
+  unit: Indice
+  coverage: Monde
+  history: 2006+
+  frequency: Quotidienne
+  primary_source: Fed via FRED
+  retrieval:
+    connector: fred
+    code: DTWEXBGS
+  limitations: Rupture de série en 2006.
+  update_frequency: Quotidienne
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 4
+    comparability: 4
+  priority: 4.25
+- id: global_liquidity_usd_credit
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Crédit en dollars aux non-résidents
+  definition: Crédit en USD accordé aux emprunteurs hors des États-Unis (BIS GLI).
+  interpretation: 'Canal du cycle financier mondial (Rey 2013) : son retournement
+    précède les crises émergentes.'
+  formula: Série publiée telle quelle
+  unit: Md USD / % a/a
+  coverage: Monde
+  history: 2000+
+  frequency: Trimestrielle
+  primary_source: BIS, Global liquidity indicators
+  retrieval:
+    connector: bis
+    code: WS_GLI (à confirmer)
+  limitations: Agrégat mondial uniquement.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 4
+    comparability: 4
+  priority: 4.0
+- id: vix
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: VIX
+  definition: Volatilité implicite à 30 jours du S&P 500.
+  interpretation: Aversion au risque ; un VIX bas prolongé précède souvent les retournements
+    (paradoxe de la volatilité).
+  formula: Série publiée telle quelle
+  unit: Indice
+  coverage: États-Unis
+  history: 1990+
+  frequency: Quotidienne
+  primary_source: CBOE via FRED
+  retrieval:
+    connector: fred
+    code: VIXCLS
+  limitations: Pays unique.
+  update_frequency: Quotidienne
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 3
+    comparability: 4
+  priority: 4.0
+- id: inflation_expect_5y5y
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Anticipations d'inflation 5 ans dans 5 ans (US)
+  definition: Point mort d'inflation à terme.
+  interpretation: Ancrage de long terme ; une dérive signale une perte de crédibilité.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: États-Unis
+  history: 2003+
+  frequency: Quotidienne
+  primary_source: FRED
+  retrieval:
+    connector: fred
+    code: T5YIFR
+  limitations: Inclut une prime de liquidité.
+  update_frequency: Quotidienne
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 3
+    comparability: 4
+  priority: 4.0
+- id: hy_spread_us
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Spread high yield US
+  definition: Écart entre obligations d'entreprises spéculatives et Trésor.
+  interpretation: Prix du risque de crédit ; spreads très bas = complaisance.
+  formula: Série publiée telle quelle
+  unit: points de base
+  coverage: États-Unis
+  history: 1996+
+  frequency: Quotidienne
+  primary_source: ICE BofA via FRED
+  retrieval:
+    connector: fred
+    code: BAMLH0A0HYM2
+  limitations: 'Licence ICE : historique limité à 3 ans sur FRED.'
+  update_frequency: Quotidienne
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 4
+    comparability: 4
+  priority: 3.75
+- id: ciss_ea
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: CISS zone euro
+  definition: Indicateur composite de stress systémique de la BCE.
+  interpretation: Capte la corrélation entre segments de marché.
+  formula: Série publiée telle quelle
+  unit: Indice 0-1
+  coverage: Zone euro + pays
+  history: 1999+
+  frequency: Quotidienne
+  primary_source: BCE
+  retrieval:
+    connector: ecb
+    code: CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX
+  limitations: Spécifique à l'Europe.
+  update_frequency: Hebdomadaire
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 3
+    comparability: 4
+  priority: 3.75
+- id: term_spread_country
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Pente de la courbe (10 ans − court terme)
+  definition: Taux long moins taux court, par pays.
+  interpretation: Signal de cycle dans les pays avancés.
+  formula: Série publiée telle quelle
+  unit: points de %
+  coverage: OCDE
+  history: 1980+
+  frequency: Mensuelle
+  primary_source: OCDE, Main Economic Indicators
+  retrieval:
+    connector: oecd
+    code: IRLTLT01 − IR3TIB01 (à confirmer)
+  limitations: Couverture émergents faible.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 4
+    comparability: 4
+  priority: 3.65
+- id: stlfsi
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Indice de stress financier de St. Louis
+  definition: Composite de 18 séries de taux, spreads et volatilité.
+  interpretation: 0 = stress normal.
+  formula: Série publiée telle quelle
+  unit: Écart-type
+  coverage: États-Unis
+  history: 1993+
+  frequency: Hebdomadaire
+  primary_source: Fed de St. Louis via FRED
+  retrieval:
+    connector: fred
+    code: STLFSI4
+  limitations: Pays unique.
+  update_frequency: Hebdomadaire
+  scores:
+    relevance: 3
+    availability: 5
+    predictive: 3
+    comparability: 4
+  priority: 3.65
+- id: cb_balance_sheet_gdp
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Bilan de la banque centrale / PIB
+  definition: Actif total de la banque centrale en % du PIB.
+  interpretation: Ampleur de l'assouplissement quantitatif et de la domination budgétaire
+    potentielle.
+  formula: actif_total / PIB_nominal_annualisé
+  unit: '% PIB'
+  coverage: Fed, BCE, BoJ, BoE
+  history: 2002+ (Fed)
+  frequency: Mensuelle
+  primary_source: FRED (WALCL), BCE, BoJ
+  retrieval:
+    connector: fred
+    code: WALCL
+  limitations: Comparabilité limitée entre régimes opérationnels.
+  update_frequency: Hebdomadaire
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 2
+    comparability: 3
+  priority: 3.35
+- id: ig_spread_us
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Spread investment grade US
+  definition: Écart des obligations d'entreprises notées IG.
+  interpretation: Tension de financement des grandes entreprises.
+  formula: Série publiée telle quelle
+  unit: points de base
+  coverage: États-Unis
+  history: 1996+
+  frequency: Quotidienne
+  primary_source: ICE BofA via FRED
+  retrieval:
+    connector: fred
+    code: BAMLC0A0CM
+  limitations: Même limite de licence.
+  update_frequency: Quotidienne
+  scores:
+    relevance: 3
+    availability: 3
+    predictive: 3
+    comparability: 4
+  priority: 3.15
+- id: broad_money_growth
+  family: 2
+  family_name: Politique monétaire et liquidité
+  name: Croissance de la masse monétaire large
+  definition: Variation annuelle de M2/M3.
+  interpretation: Liquidité ; signal faible mais utile en régime inflationniste.
+  formula: Série publiée telle quelle
+  unit: '% a/a'
+  coverage: ~170 pays
+  history: 1960+
+  frequency: Mensuelle
+  primary_source: FMI IFS / FRED (M2SL)
+  retrieval:
+    connector: fred
+    code: M2SL
+  limitations: Définitions nationales.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 2
+    comparability: 3
+  priority: 3.0
+- id: cross_border_claims
+  family: 3
+  family_name: Banques et stabilité financière
+  name: Créances bancaires transfrontières
+  definition: Créances des banques déclarantes BIS sur chaque pays.
+  interpretation: Canal de contagion internationale ; base du modèle de réseau.
+  formula: Série publiée telle quelle
+  unit: Md USD
+  coverage: ~200 contreparties
+  history: 1977+
+  frequency: Trimestrielle
+  primary_source: BIS, Locational/Consolidated banking statistics
+  retrieval:
+    connector: bis
+    code: WS_CBS_PUB (à confirmer)
+  limitations: Base nationalité vs résidence.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 4
+    comparability: 4
+  priority: 4.35
+- id: systemic_banking_crisis
+  family: 3
+  family_name: Banques et stabilité financière
+  name: Crise bancaire systémique (variable cible)
+  definition: Indicatrice de début de crise bancaire systémique.
+  interpretation: Variable cible de l'alerte précoce.
+  formula: Série publiée telle quelle
+  unit: 0/1
+  coverage: ~165 pays
+  history: 1970-2017
+  frequency: Annuelle
+  primary_source: Laeven & Valencia (2018)
+  retrieval:
+    connector: file
+    code: Base Excel FMI (WP/18/206)
+  limitations: Datation fondée sur l'intensité des réponses publiques ; arrêtée à
+    2017, à compléter.
+  update_frequency: Irrégulière
+  scores:
+    relevance: 5
+    availability: 3
+    predictive: 5
+    comparability: 4
+  priority: 4.35
+- id: jst_crisis
+  family: 3
+  family_name: Banques et stabilité financière
+  name: Crise bancaire (Jordà-Schularick-Taylor)
+  definition: Indicatrice de crise pour 18 économies avancées.
+  interpretation: Seconde datation pour tester la robustesse du backtest.
+  formula: Série publiée telle quelle
+  unit: 0/1
+  coverage: 18 pays avancés
+  history: 1870-2020
+  frequency: Annuelle
+  primary_source: Macrohistory Database (JST)
+  retrieval:
+    connector: file
+    code: JSTdatasetR6.xlsx
+  limitations: Échantillon limité aux pays avancés.
+  update_frequency: Irrégulière
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 5
+    comparability: 5
+  priority: 4.15
+- id: bank_sovereign_exposure
+  family: 3
+  family_name: Banques et stabilité financière
+  name: Exposition des banques à leur souverain
+  definition: Titres publics domestiques détenus par les banques / actifs.
+  interpretation: Boucle banques-États (zone euro 2010-12).
+  formula: Série publiée telle quelle
+  unit: '% actifs'
+  coverage: UE + ~30 émergents
+  history: 2008+
+  frequency: Trimestrielle
+  primary_source: BCE / EBA ; FMI (Arslanalp-Tsuda)
+  retrieval:
+    connector: ecb
+    code: BSI (à confirmer)
+  limitations: Couverture hors UE partielle.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 5
+    availability: 3
+    predictive: 4
+    comparability: 3
+  priority: 3.95
+- id: bank_credit_deposits
+  family: 3
+  family_name: Banques et stabilité financière
+  name: Crédit bancaire / dépôts
+  definition: Prêts au secteur privé sur dépôts bancaires.
+  interpretation: '> 100 % = dépendance au financement de marché, plus volatil.'
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~170 pays
+  history: 1960+
+  frequency: Annuelle
+  primary_source: Banque mondiale, GFDD
+  retrieval:
+    connector: worldbank
+    code: GFDD.SI.04
+  limitations: Mise à jour lente.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 4
+    comparability: 3
+  priority: 3.85
+- id: bank_capital_assets
+  family: 3
+  family_name: Banques et stabilité financière
+  name: Capital bancaire / actifs
+  definition: Fonds propres sur actifs totaux non pondérés.
+  interpretation: Coussin d'absorption des pertes ; ratio de levier.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~140 pays
+  history: 2000+
+  frequency: Annuelle
+  primary_source: FMI FSI via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: FB.BNK.CAPA.ZS
+  limitations: Normes comptables différentes.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 3
+    comparability: 3
+  priority: 3.6
+- id: nbfi_assets_share
+  family: 3
+  family_name: Banques et stabilité financière
+  name: Part des actifs de l'intermédiation non bancaire
+  definition: Actifs des intermédiaires financiers non bancaires / actifs financiers
+    totaux.
+  interpretation: Migration du risque vers des entités moins régulées.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: 29 juridictions
+  history: 2002+
+  frequency: Annuelle
+  primary_source: FSB, Global Monitoring Report on NBFI
+  retrieval:
+    connector: file
+    code: Annexe Excel FSB
+  limitations: Publication annuelle, pas d'API.
+  update_frequency: Annuelle (décembre)
+  scores:
+    relevance: 5
+    availability: 2
+    predictive: 3
+    comparability: 3
+  priority: 3.45
+- id: tier1_rwa
+  family: 3
+  family_name: Banques et stabilité financière
+  name: Tier 1 / actifs pondérés
+  definition: Fonds propres de base sur actifs pondérés des risques.
+  interpretation: Solvabilité réglementaire.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~140 pays
+  history: 2005+
+  frequency: Trimestrielle
+  primary_source: FMI, Financial Soundness Indicators
+  retrieval:
+    connector: imf_sdmx
+    code: FSI/FS_ODX_ACN_RWA (à confirmer)
+  limitations: Pondérations internes des banques.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 2
+    comparability: 3
+  priority: 3.35
+- id: npl_ratio
+  family: 3
+  family_name: Banques et stabilité financière
+  name: Prêts non performants / prêts bruts
+  definition: Part des créances douteuses.
+  interpretation: 'Indicateur retardé : monte pendant la crise, pas avant.'
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~140 pays
+  history: 2000+
+  frequency: Annuelle
+  primary_source: FMI FSI via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: FB.AST.NPER.ZS
+  limitations: Définitions du défaut différentes ; signal tardif.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 2
+    comparability: 3
+  priority: 3.35
+- id: bank_liquid_assets
+  family: 3
+  family_name: Banques et stabilité financière
+  name: Actifs liquides / passifs court terme
+  definition: Liquidité bancaire.
+  interpretation: Résistance à une fuite des dépôts.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~140 pays
+  history: 2005+
+  frequency: Trimestrielle
+  primary_source: FMI FSI
+  retrieval:
+    connector: imf_sdmx
+    code: FSI (à confirmer)
+  limitations: Définitions nationales.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 3
+    comparability: 3
+  priority: 3.35
+- id: bank_zscore
+  family: 3
+  family_name: Banques et stabilité financière
+  name: Z-score bancaire
+  definition: Distance au défaut du système bancaire.
+  interpretation: Plus bas = plus fragile.
+  formula: (ROA + capital/actifs) / σ(ROA)
+  unit: Ratio
+  coverage: ~170 pays
+  history: 1990s+
+  frequency: Annuelle
+  primary_source: Banque mondiale, GFDD
+  retrieval:
+    connector: worldbank
+    code: GFDD.SI.01
+  limitations: Construit sur données comptables agrégées.
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 3
+    comparability: 3
+  priority: 3.25
+- id: bank_roa
+  family: 3
+  family_name: Banques et stabilité financière
+  name: Rendement des actifs bancaires
+  definition: Résultat net / actifs moyens.
+  interpretation: Rentabilité ; capacité à reconstituer le capital.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~140 pays
+  history: 2000+
+  frequency: Annuelle
+  primary_source: FMI FSI / Banque mondiale GFDD
+  retrieval:
+    connector: worldbank
+    code: GFDD.EI.05
+  limitations: Cyclique.
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 2
+    comparability: 3
+  priority: 3.0
+- id: bank_concentration
+  family: 3
+  family_name: Banques et stabilité financière
+  name: Concentration bancaire
+  definition: Part des actifs détenus par les 3 plus grandes banques.
+  interpretation: Too-big-to-fail et risque de concentration.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~170 pays
+  history: 1990s+
+  frequency: Annuelle
+  primary_source: Banque mondiale, GFDD
+  retrieval:
+    connector: worldbank
+    code: GFDD.OI.01
+  limitations: Données Bankscope/Orbis.
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 2
+    comparability: 3
+  priority: 3.0
+- id: credit_gap
+  family: 4
+  family_name: Valorisations et levier
+  name: Écart crédit/PIB à sa tendance (credit gap)
+  definition: Écart du ratio crédit/PIB à sa tendance HP unilatérale (λ = 400 000).
+  interpretation: Meilleur indicateur unique d'alerte des crises bancaires (Drehmann
+    & Juselius 2014) ; base du coussin contracyclique (> 2 pts).
+  formula: gap = crédit/PIB − tendance_HP_unilatérale(λ=400 000)
+  unit: points de PIB
+  coverage: 44 économies
+  history: 1960s+
+  frequency: Trimestrielle
+  primary_source: BIS, Credit-to-GDP gaps
+  retrieval:
+    connector: bis
+    code: WS_CREDIT_GAP/Q.{CC}.P.A.C
+  limitations: Filtre HP sensible aux fins de séries ; faux signaux lors de rattrapages.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 5
+    comparability: 5
+  priority: 4.75
+- id: credit_growth_real
+  family: 4
+  family_name: Valorisations et levier
+  name: Croissance réelle du crédit privé (3 ans)
+  definition: Variation sur 3 ans du crédit privé déflaté.
+  interpretation: Signal de boom de crédit (Schularick & Taylor 2012).
+  formula: Δ3a ln(crédit_nominal / IPC)
+  unit: '% sur 3 ans'
+  coverage: 44 économies
+  history: 1960s+
+  frequency: Trimestrielle
+  primary_source: Calcul GFIC sur BIS
+  retrieval:
+    connector: derived
+    code: private_credit_gdp, cpi
+  limitations: Choix de l'horizon.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 5
+    comparability: 5
+  priority: 4.75
+- id: house_price_real
+  family: 4
+  family_name: Valorisations et levier
+  name: Prix immobiliers résidentiels réels
+  definition: Indice des prix du logement déflaté par l'IPC.
+  interpretation: 'Bulles immobilières : précurseur majeur des crises bancaires.'
+  formula: Série publiée telle quelle
+  unit: Indice 2010=100
+  coverage: ~60 pays
+  history: 1970+ (avancés)
+  frequency: Trimestrielle
+  primary_source: BIS, Residential property prices
+  retrieval:
+    connector: bis
+    code: WS_SPP/Q.{CC}.R.628
+  limitations: Méthodes nationales hétérogènes.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 5
+    comparability: 4
+  priority: 4.6
+- id: dsr_private
+  family: 4
+  family_name: Valorisations et levier
+  name: Ratio de service de la dette du secteur privé
+  definition: Intérêts + amortissements / revenu.
+  interpretation: Pouvoir prédictif élevé à 1-2 ans (Drehmann & Juselius 2014).
+  formula: Série publiée telle quelle
+  unit: '% revenu'
+  coverage: 32 économies
+  history: 1999+
+  frequency: Trimestrielle
+  primary_source: BIS, Debt service ratios
+  retrieval:
+    connector: bis
+    code: WS_DSR/Q.{CC}.P
+  limitations: Hypothèses de maturité moyenne.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 5
+    availability: 3
+    predictive: 5
+    comparability: 4
+  priority: 4.35
+- id: house_price_gap
+  family: 4
+  family_name: Valorisations et levier
+  name: Écart des prix immobiliers réels à leur tendance
+  definition: Écart en % à la tendance HP unilatérale.
+  interpretation: Complète le credit gap.
+  formula: 100 × (ln P − tendance_HP(ln P))
+  unit: '%'
+  coverage: ~60 pays
+  history: 1975+
+  frequency: Trimestrielle
+  primary_source: Calcul GFIC sur BIS
+  retrieval:
+    connector: derived
+    code: house_price_real
+  limitations: Sensibilité au filtre.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 4
+    comparability: 4
+  priority: 4.35
+- id: price_to_income
+  family: 4
+  family_name: Valorisations et levier
+  name: Prix du logement / revenu
+  definition: Ratio prix/revenu disponible par habitant.
+  interpretation: Accessibilité ; mesure de surévaluation.
+  formula: Série publiée telle quelle
+  unit: Indice
+  coverage: OCDE
+  history: 1970+
+  frequency: Trimestrielle
+  primary_source: OCDE, Analytical house prices
+  retrieval:
+    connector: oecd
+    code: DF_HOUSE_PRICES (à confirmer)
+  limitations: Indice, pas niveau.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 4
+    comparability: 4
+  priority: 4.0
+- id: price_to_rent
+  family: 4
+  family_name: Valorisations et levier
+  name: Prix du logement / loyers
+  definition: Ratio prix sur loyers.
+  interpretation: Rendement locatif implicite ; surévaluation.
+  formula: Série publiée telle quelle
+  unit: Indice
+  coverage: OCDE
+  history: 1970+
+  frequency: Trimestrielle
+  primary_source: OCDE, Analytical house prices
+  retrieval:
+    connector: oecd
+    code: DF_HOUSE_PRICES (à confirmer)
+  limitations: Loyers réglementés dans certains pays.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 4
+    comparability: 4
+  priority: 4.0
+- id: cape_us
+  family: 4
+  family_name: Valorisations et levier
+  name: CAPE de Shiller (S&P 500)
+  definition: Prix / moyenne des bénéfices réels sur 10 ans.
+  interpretation: Prévoit mal le timing, mais assez bien les rendements à 10 ans.
+  formula: Série publiée telle quelle
+  unit: Ratio
+  coverage: États-Unis
+  history: 1871+
+  frequency: Mensuelle
+  primary_source: R. Shiller, Yale (fichier ie_data.xls)
+  retrieval:
+    connector: file
+    code: ie_data.xls
+  limitations: Pas d'API ; un seul pays.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 4
+    comparability: 5
+  priority: 3.9
+- id: dsr_households
+  family: 4
+  family_name: Valorisations et levier
+  name: Ratio de service de la dette des ménages
+  definition: Service de la dette des ménages / revenu disponible.
+  interpretation: Stress des ménages face aux hausses de taux.
+  formula: Série publiée telle quelle
+  unit: '% revenu'
+  coverage: 17 économies
+  history: 1999+
+  frequency: Trimestrielle
+  primary_source: BIS, Debt service ratios
+  retrieval:
+    connector: bis
+    code: WS_DSR/Q.{CC}.H
+  limitations: Couverture réduite.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 4
+    comparability: 4
+  priority: 3.75
+- id: mcap_gdp
+  family: 4
+  family_name: Valorisations et levier
+  name: Capitalisation boursière / PIB
+  definition: Valeur des sociétés cotées domestiques en % du PIB.
+  interpretation: Valorisation agrégée (« ratio Buffett »).
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~100 pays
+  history: 1975+
+  frequency: Annuelle
+  primary_source: Banque mondiale, WDI
+  retrieval:
+    connector: worldbank
+    code: CM.MKT.LCAP.GD.ZS
+  limitations: Biais des multinationales cotées.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 3
+    comparability: 3
+  priority: 3.6
+- id: equity_return_3y
+  family: 4
+  family_name: Valorisations et levier
+  name: Rendement réel des actions sur 3 ans
+  definition: Performance réelle cumulée de l'indice principal.
+  interpretation: Euphorie de marché.
+  formula: Δ3a ln(indice/IPC)
+  unit: '%'
+  coverage: ~40 pays
+  history: 1970+
+  frequency: Mensuelle
+  primary_source: Calcul GFIC (indices OCDE/BIS)
+  retrieval:
+    connector: derived
+    code: share_prices_oecd, cpi
+  limitations: Indices de prix, hors dividendes.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 3
+    comparability: 4
+  priority: 3.4
+- id: share_prices_oecd
+  family: 4
+  family_name: Valorisations et levier
+  name: Indice des cours boursiers
+  definition: Indice large des actions, OCDE.
+  interpretation: Brique des calculs de valorisation.
+  formula: Série publiée telle quelle
+  unit: Indice
+  coverage: OCDE + partenaires
+  history: 1960s+
+  frequency: Mensuelle
+  primary_source: OCDE, MEI
+  retrieval:
+    connector: oecd
+    code: SPASTT01 (à confirmer)
+  limitations: Composition différente selon pays.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 3
+    comparability: 4
+  priority: 3.4
+- id: margin_debt_us
+  family: 4
+  family_name: Valorisations et levier
+  name: Dette sur marge (FINRA)
+  definition: Encours des achats de titres à crédit.
+  interpretation: Levier des investisseurs particuliers.
+  formula: Série publiée telle quelle
+  unit: Md USD
+  coverage: États-Unis
+  history: 1997+
+  frequency: Mensuelle
+  primary_source: FINRA, margin statistics
+  retrieval:
+    connector: file
+    code: Fichier Excel FINRA
+  limitations: Pas d'API.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 3
+    availability: 3
+    predictive: 3
+    comparability: 3
+  priority: 3.0
+- id: cre_prices
+  family: 4
+  family_name: Valorisations et levier
+  name: Prix de l'immobilier commercial
+  definition: Indice des prix de l'immobilier d'entreprise.
+  interpretation: Exposition bancaire et crédit privé.
+  formula: Série publiée telle quelle
+  unit: Indice
+  coverage: ~20 pays
+  history: 2000s+
+  frequency: Trimestrielle
+  primary_source: BIS, Commercial property prices
+  retrieval:
+    connector: bis
+    code: WS_CPP (à confirmer)
+  limitations: Séries courtes, méthodes hétérogènes.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 4
+    availability: 2
+    predictive: 3
+    comparability: 2
+  priority: 2.95
+- id: index_concentration
+  family: 4
+  family_name: Valorisations et levier
+  name: Concentration des indices (top 10 du S&P 500)
+  definition: Poids des 10 premières capitalisations.
+  interpretation: Concentration historiquement associée aux fins de rallyes étroits.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: États-Unis
+  history: 1980+
+  frequency: Mensuelle
+  primary_source: S&P Dow Jones Indices
+  retrieval:
+    connector: paid
+    code: Données S&P (payantes)
+  limitations: Données propriétaires ; reconstitution partielle possible.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 4
+    availability: 1
+    predictive: 3
+    comparability: 3
+  priority: 2.85
+- id: stablecoin_supply
+  family: 4
+  family_name: Valorisations et levier
+  name: Offre de stablecoins
+  definition: Capitalisation totale des stablecoins.
+  interpretation: Nouveau canal de run et de demande de titres courts du Trésor.
+  formula: Série publiée telle quelle
+  unit: Md USD
+  coverage: Mondial
+  history: 2018+
+  frequency: Quotidienne
+  primary_source: DefiLlama API
+  retrieval:
+    connector: file
+    code: stablecoins.llama.fi (à autoriser)
+  limitations: Données on-chain, méthodologie privée.
+  update_frequency: Quotidienne
+  scores:
+    relevance: 3
+    availability: 3
+    predictive: 2
+    comparability: 2
+  priority: 2.6
+- id: hh_net_worth_us
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Patrimoine net des ménages US
+  definition: Actifs moins passifs des ménages (comptes financiers Z.1).
+  interpretation: Effet richesse et vulnérabilité aux prix d'actifs.
+  formula: Série publiée telle quelle
+  unit: Md USD
+  coverage: États-Unis
+  history: 1945+
+  frequency: Trimestrielle
+  primary_source: Fed, Financial Accounts Z.1 via FRED
+  retrieval:
+    connector: fred
+    code: TNWBSHNO
+  limitations: Pays unique.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 2
+    comparability: 5
+  priority: 3.9
+- id: income_share_top10
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Part du revenu du top 10 %
+  definition: Part du revenu national avant impôt.
+  interpretation: Répartition des fruits de la croissance.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~170 pays
+  history: 1980+
+  frequency: Annuelle
+  primary_source: World Inequality Database
+  retrieval:
+    connector: wid
+    code: sptinc_p90p100_992_j
+  limitations: Comptes nationaux distributifs modélisés.
+  update_frequency: Annuelle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 2
+    comparability: 4
+  priority: 3.85
+- id: income_share_bottom50
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Part du revenu des 50 % du bas
+  definition: Part du revenu de la moitié inférieure.
+  interpretation: Demande de consommation des ménages à forte propension à consommer.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~170 pays
+  history: 1980+
+  frequency: Annuelle
+  primary_source: World Inequality Database
+  retrieval:
+    connector: wid
+    code: sptinc_p0p50_992_j
+  limitations: Idem.
+  update_frequency: Annuelle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 2
+    comparability: 4
+  priority: 3.85
+- id: labor_share
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Part du travail dans le revenu
+  definition: Rémunération du travail (y compris indépendants) / PIB.
+  interpretation: Partage capital-travail ; canal clé de l'automatisation.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~190 pays
+  history: 2004+
+  frequency: Annuelle
+  primary_source: OIT, indicateur ODD 10.4.1
+  retrieval:
+    connector: ilo
+    code: LAP_2GDP_NOC_RT
+  limitations: Traitement des revenus mixtes modélisé.
+  update_frequency: Annuelle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 2
+    comparability: 4
+  priority: 3.85
+- id: equity_held_top10_us
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Actions détenues par le top 10 % (US)
+  definition: Part des actions et fonds détenus par le décile supérieur.
+  interpretation: Qui capte la hausse des marchés et de l'IA.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: États-Unis
+  history: 1989+
+  frequency: Trimestrielle
+  primary_source: Fed, DFA
+  retrieval:
+    connector: file
+    code: dfa-corporate-equities.csv
+  limitations: Idem.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 2
+    comparability: 4
+  priority: 3.85
+- id: wealth_share_top1
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Part de la richesse du top 1 %
+  definition: Part de la richesse nette personnelle détenue par le 1 % le plus riche
+    (adultes, partage égal).
+  interpretation: Concentration du capital ; base du modèle W(i,t).
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~170 pays + régions
+  history: 1995+ (monde), 1800s+ (certains pays)
+  frequency: Annuelle
+  primary_source: World Inequality Database
+  retrieval:
+    connector: wid
+    code: shweal_p99p100_992_j
+  limitations: Fortement modélisé dans les pays sans registres fiscaux.
+  update_frequency: Annuelle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 2
+    comparability: 3
+  priority: 3.7
+- id: wealth_share_top01
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Part de la richesse du top 0,1 %
+  definition: Part de la richesse du 0,1 % le plus riche.
+  interpretation: Extrême concentration.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~170 pays
+  history: 1995+
+  frequency: Annuelle
+  primary_source: World Inequality Database
+  retrieval:
+    connector: wid
+    code: shweal_p99.9p100_992_j
+  limitations: Incertitude élevée au sommet.
+  update_frequency: Annuelle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 2
+    comparability: 3
+  priority: 3.7
+- id: wealth_share_top10
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Part de la richesse du top 10 %
+  definition: Part du décile supérieur.
+  interpretation: Indicateur de concentration de référence.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~170 pays
+  history: 1995+
+  frequency: Annuelle
+  primary_source: World Inequality Database
+  retrieval:
+    connector: wid
+    code: shweal_p90p100_992_j
+  limitations: Modélisé.
+  update_frequency: Annuelle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 2
+    comparability: 3
+  priority: 3.7
+- id: wealth_share_bottom50
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Part de la richesse des 50 % du bas
+  definition: Part de la moitié inférieure.
+  interpretation: Accès au capital et à l'investissement.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~170 pays
+  history: 1995+
+  frequency: Annuelle
+  primary_source: World Inequality Database
+  retrieval:
+    connector: wid
+    code: shweal_p0p50_992_j
+  limitations: Proche de zéro, sensible aux dettes.
+  update_frequency: Annuelle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 2
+    comparability: 3
+  priority: 3.7
+- id: income_share_top1
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Part du revenu du top 1 %
+  definition: Part du revenu avant impôt du centile supérieur.
+  interpretation: Capture des gains par le sommet.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~170 pays
+  history: 1980+
+  frequency: Annuelle
+  primary_source: World Inequality Database
+  retrieval:
+    connector: wid
+    code: sptinc_p99p100_992_j
+  limitations: Idem.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 2
+    comparability: 4
+  priority: 3.5
+- id: capital_income_share
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Part du capital dans le revenu
+  definition: Complément de la part du travail.
+  interpretation: Rendement capté par les détenteurs d'actifs.
+  formula: 1 − labor_share
+  unit: '% PIB'
+  coverage: ~190 pays
+  history: 2004+
+  frequency: Annuelle
+  primary_source: Calcul GFIC sur OIT
+  retrieval:
+    connector: derived
+    code: labor_share
+  limitations: Hérite des limites OIT.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 2
+    comparability: 4
+  priority: 3.5
+- id: dfa_top1_us
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Part du top 1 % dans la richesse US (DFA)
+  definition: Comptes financiers distributifs de la Fed.
+  interpretation: Concentration mesurée sur comptes officiels.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: États-Unis
+  history: 1989+
+  frequency: Trimestrielle
+  primary_source: Fed, Distributional Financial Accounts
+  retrieval:
+    connector: file
+    code: dfa-networth-shares.csv
+  limitations: Pas d'API formelle ; fichier CSV.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 2
+    comparability: 4
+  priority: 3.5
+- id: wealth_income_ratio
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Ratio patrimoine national / revenu national
+  definition: Richesse nationale nette rapportée au revenu national (β de Piketty).
+  interpretation: Poids du capital dans l'économie ; β élevé = rente et héritage plus
+    importants.
+  formula: Série publiée telle quelle
+  unit: Ratio
+  coverage: ~40 pays
+  history: 1970+
+  frequency: Annuelle
+  primary_source: World Inequality Database
+  retrieval:
+    connector: wid
+    code: wwealn_999_i
+  limitations: Valorisations de marché volatiles.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 2
+    comparability: 4
+  priority: 3.25
+- id: labor_share_pwt
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Part du travail (Penn World Table)
+  definition: Part du travail, série longue.
+  interpretation: Profondeur historique pour 1980+.
+  formula: Série publiée telle quelle
+  unit: Ratio
+  coverage: ~140 pays
+  history: 1950-2019
+  frequency: Annuelle
+  primary_source: Penn World Table 10.x (Groningen)
+  retrieval:
+    connector: file
+    code: 'pwt100.xlsx : labsh'
+  limitations: Fin de série 2019.
+  update_frequency: Irrégulière
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 2
+    comparability: 4
+  priority: 3.25
+- id: net_wealth_tax_revenue
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Recettes des impôts sur le patrimoine
+  definition: Impôts récurrents sur la fortune nette (OCDE 4200) et successions (4300)
+    en % du PIB.
+  interpretation: Terme T du modèle de richesse.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: OCDE
+  history: 1965+
+  frequency: Annuelle
+  primary_source: OCDE, Revenue Statistics
+  retrieval:
+    connector: oecd
+    code: REV 4200/4300 (à confirmer)
+  limitations: OCDE uniquement.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 1
+    comparability: 4
+  priority: 3.25
+- id: homeownership_rate
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Taux de propriétaires
+  definition: Part des ménages propriétaires de leur logement.
+  interpretation: Accès au patrimoine pour les classes moyennes.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: UE + États-Unis
+  history: 1965+ (US), 2003+ (UE)
+  frequency: Annuelle
+  primary_source: FRED (RHORUSQ156N) ; Eurostat ilc_lvho02
+  retrieval:
+    connector: fred
+    code: RHORUSQ156N
+  limitations: Définitions différentes.
+  update_frequency: Trimestrielle / annuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 2
+    comparability: 3
+  priority: 3.0
+- id: income_gini
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Gini des revenus
+  definition: Coefficient de Gini du revenu ou de la consommation.
+  interpretation: Inégalité globale (0 = égalité).
+  formula: Série publiée telle quelle
+  unit: 0-100
+  coverage: ~170 pays
+  history: 1980+ (trous)
+  frequency: Annuelle
+  primary_source: Banque mondiale, PIP
+  retrieval:
+    connector: worldbank
+    code: SI.POV.GINI
+  limitations: Enquêtes irrégulières, revenu vs consommation.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 2
+    comparability: 2
+  priority: 2.95
+- id: inheritance_flow
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Flux successoral / revenu national
+  definition: Valeur annuelle des héritages et donations.
+  interpretation: Poids de l'héritage dans la reproduction des inégalités.
+  formula: Série publiée telle quelle
+  unit: '% revenu national'
+  coverage: ~10 pays
+  history: 1900+ selon pays
+  frequency: Annuelle
+  primary_source: Piketty, Alvaredo, Garbinti et al. (WID)
+  retrieval:
+    connector: file
+    code: Séries de recherche WID
+  limitations: Très peu de pays.
+  update_frequency: Irrégulière
+  scores:
+    relevance: 4
+    availability: 1
+    predictive: 1
+    comparability: 2
+  priority: 2.2
+- id: billionaire_wealth_gdp
+  family: 5
+  family_name: Richesse et inégalités de capital
+  name: Fortune des milliardaires / PIB mondial
+  definition: Richesse cumulée des milliardaires.
+  interpretation: Sommet de la distribution, mal capté par les enquêtes.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: Mondial
+  history: 1987+
+  frequency: Annuelle
+  primary_source: Forbes (publication)
+  retrieval:
+    connector: paid
+    code: Classement Forbes
+  limitations: Données éditoriales, licence restrictive.
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 2
+    predictive: 1
+    comparability: 2
+  priority: 2.1
+- id: labor_productivity_growth
+  family: 6
+  family_name: Technologie et productivité
+  name: Croissance de la productivité du travail
+  definition: Variation du PIB par heure travaillée.
+  interpretation: Moteur de long terme des salaires et de la soutenabilité de la dette.
+  formula: Série publiée telle quelle
+  unit: '% a/a'
+  coverage: ~190 pays (OIT), OCDE (heures)
+  history: 1991+
+  frequency: Annuelle
+  primary_source: OIT, GDP per hour worked ; OCDE PDB
+  retrieval:
+    connector: ilo
+    code: GDP_2HRW_NOC_NB (à confirmer)
+  limitations: Heures mal mesurées hors OCDE.
+  update_frequency: Annuelle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 3
+    comparability: 4
+  priority: 4.1
+- id: corporate_profits_gdp
+  family: 6
+  family_name: Technologie et productivité
+  name: Profits des entreprises / PIB (US)
+  definition: Profits après impôts des sociétés en % du PIB.
+  interpretation: Capture de la valeur par le capital.
+  formula: CP / GDP
+  unit: '% PIB'
+  coverage: États-Unis
+  history: 1947+
+  frequency: Trimestrielle
+  primary_source: BEA via FRED
+  retrieval:
+    connector: fred
+    code: CP / GDP
+  limitations: Pays unique.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 2
+    comparability: 5
+  priority: 3.9
+- id: hyperscaler_capex
+  family: 6
+  family_name: Technologie et productivité
+  name: Capex des hyperscalers
+  definition: Investissements de Microsoft, Alphabet, Amazon, Meta, Oracle.
+  interpretation: Intensité du cycle d'investissement IA ; risque de surinvestissement.
+  formula: Série publiée telle quelle
+  unit: Md USD
+  coverage: 5 entreprises
+  history: 2010+
+  frequency: Trimestrielle
+  primary_source: 'SEC EDGAR (XBRL : PaymentsToAcquirePropertyPlantAndEquipment)'
+  retrieval:
+    connector: file
+    code: sec.gov API (à autoriser)
+  limitations: Inclut des investissements non IA.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 5
+    availability: 3
+    predictive: 3
+    comparability: 3
+  priority: 3.7
+- id: rd_gdp
+  family: 6
+  family_name: Technologie et productivité
+  name: Dépenses de R&D / PIB
+  definition: Dépenses intérieures brutes de R&D.
+  interpretation: Capacité d'innovation future.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~120 pays
+  history: 1996+
+  frequency: Annuelle
+  primary_source: UNESCO via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: GB.XPD.RSDV.GD.ZS
+  limitations: Délais de publication de 2-3 ans.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 2
+    comparability: 4
+  priority: 3.5
+- id: tfp_growth
+  family: 6
+  family_name: Technologie et productivité
+  name: Croissance de la productivité globale des facteurs
+  definition: Résidu de croissance non expliqué par capital et travail.
+  interpretation: Mesure de l'efficacité ; canal principal du scénario IA.
+  formula: Série publiée telle quelle
+  unit: '% a/a'
+  coverage: ~120 pays
+  history: 1954-2019
+  frequency: Annuelle
+  primary_source: Penn World Table (rtfpna)
+  retrieval:
+    connector: file
+    code: 'pwt100.xlsx : rtfpna'
+  limitations: Résidu ; fin de série 2019 (compléter avec Conference Board).
+  update_frequency: Irrégulière
+  scores:
+    relevance: 5
+    availability: 3
+    predictive: 2
+    comparability: 3
+  priority: 3.45
+- id: internet_users
+  family: 6
+  family_name: Technologie et productivité
+  name: Utilisateurs d'Internet
+  definition: Part de la population utilisant Internet.
+  interpretation: Pré-condition de diffusion de l'IA.
+  formula: Série publiée telle quelle
+  unit: '% population'
+  coverage: ~200 pays
+  history: 1990+
+  frequency: Annuelle
+  primary_source: UIT via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: IT.NET.USER.ZS
+  limitations: Estimations UIT.
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 5
+    predictive: 1
+    comparability: 4
+  priority: 3.15
+- id: ai_private_investment
+  family: 6
+  family_name: Technologie et productivité
+  name: Investissement privé dans l'IA
+  definition: Financements privés dans les entreprises d'IA.
+  interpretation: Vague d'adoption et risque de bulle.
+  formula: Série publiée telle quelle
+  unit: Md USD
+  coverage: ~30 pays
+  history: 2013+
+  frequency: Annuelle
+  primary_source: Stanford AI Index
+  retrieval:
+    connector: file
+    code: AI Index (données publiques)
+  limitations: Données de tiers (Quid), changements de méthode.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 2
+    comparability: 2
+  priority: 2.95
+- id: robot_density
+  family: 6
+  family_name: Technologie et productivité
+  name: Densité de robots industriels
+  definition: Robots pour 10 000 salariés de l'industrie.
+  interpretation: Exposition à l'automatisation physique.
+  formula: Série publiée telle quelle
+  unit: Robots / 10 000
+  coverage: ~40 pays
+  history: 1993+
+  frequency: Annuelle
+  primary_source: IFR, World Robotics
+  retrieval:
+    connector: paid
+    code: Rapport IFR (payant)
+  limitations: Licence ; seules les données publiées en communiqué sont utilisables.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 2
+    predictive: 2
+    comparability: 3
+  priority: 2.85
+- id: ict_investment_share
+  family: 6
+  family_name: Technologie et productivité
+  name: Investissement TIC / investissement total
+  definition: Part des équipements TIC et logiciels dans la FBCF.
+  interpretation: Intensité numérique du capital.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: OCDE
+  history: 1995+
+  frequency: Annuelle
+  primary_source: OCDE, comptes nationaux
+  retrieval:
+    connector: oecd
+    code: SNA_TABLE (à confirmer)
+  limitations: OCDE uniquement.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 1
+    comparability: 3
+  priority: 2.85
+- id: genai_exposure
+  family: 6
+  family_name: Technologie et productivité
+  name: Exposition des emplois à l'IA générative
+  definition: Part de l'emploi dans des tâches exposées à l'IA générative.
+  interpretation: 'Exposition ≠ destruction : mesure un potentiel d''automatisation
+    ou d''augmentation.'
+  formula: Série publiée telle quelle
+  unit: '% emploi'
+  coverage: ~60 pays
+  history: Ponctuel (2023, 2025)
+  frequency: Annuelle
+  primary_source: OIT (Gmyrek et al.) ; FMI (Cazzaniga et al. 2024)
+  retrieval:
+    connector: file
+    code: Annexes des études
+  limitations: Indicateur ponctuel, méthodologie fondée sur les tâches.
+  update_frequency: Irrégulière
+  scores:
+    relevance: 5
+    availability: 2
+    predictive: 1
+    comparability: 2
+  priority: 2.8
+- id: semiconductor_sales
+  family: 6
+  family_name: Technologie et productivité
+  name: Ventes mondiales de semi-conducteurs
+  definition: Chiffre d'affaires mondial des semi-conducteurs.
+  interpretation: Cycle technologique et dépendance géographique.
+  formula: Série publiée telle quelle
+  unit: Md USD
+  coverage: Mondial
+  history: 1986+
+  frequency: Mensuelle
+  primary_source: WSTS / SIA
+  retrieval:
+    connector: file
+    code: Communiqués SIA
+  limitations: Données détaillées payantes.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 3
+    availability: 3
+    predictive: 2
+    comparability: 3
+  priority: 2.75
+- id: high_tech_exports
+  family: 6
+  family_name: Technologie et productivité
+  name: Exportations de haute technologie
+  definition: Part des produits manufacturés de haute technologie dans les exportations.
+  interpretation: Positionnement technologique.
+  formula: Série publiée telle quelle
+  unit: '% exportations manuf.'
+  coverage: ~180 pays
+  history: 2007+
+  frequency: Annuelle
+  primary_source: Banque mondiale (Comtrade)
+  retrieval:
+    connector: worldbank
+    code: TX.VAL.TECH.MF.ZS
+  limitations: Biais d'assemblage (valeur brute, pas ajoutée).
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 1
+    comparability: 3
+  priority: 2.75
+- id: patents_residents
+  family: 6
+  family_name: Technologie et productivité
+  name: Brevets déposés par des résidents
+  definition: Demandes de brevets par des résidents.
+  interpretation: Production d'innovation.
+  formula: Série publiée telle quelle
+  unit: Nombre
+  coverage: ~150 pays
+  history: 1980+
+  frequency: Annuelle
+  primary_source: OMPI via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: IP.PAT.RESD
+  limitations: Qualité très variable des brevets.
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 1
+    comparability: 3
+  priority: 2.75
+- id: datacenter_electricity
+  family: 6
+  family_name: Technologie et productivité
+  name: Consommation électrique des data centers
+  definition: Électricité consommée par les centres de données.
+  interpretation: Contrainte énergétique de l'IA.
+  formula: Série publiée telle quelle
+  unit: TWh
+  coverage: Mondial + régions
+  history: 2015+
+  frequency: Annuelle
+  primary_source: AIE, Energy and AI
+  retrieval:
+    connector: file
+    code: Rapport AIE
+  limitations: Estimations modélisées.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 2
+    predictive: 1
+    comparability: 2
+  priority: 2.45
+- id: tech_market_concentration
+  family: 6
+  family_name: Technologie et productivité
+  name: Concentration des marchés technologiques
+  definition: Part de marché des 4 premiers acteurs (cloud, puces, IA).
+  interpretation: Rentes et risque systémique de dépendance.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: Mondial
+  history: 2015+
+  frequency: Annuelle
+  primary_source: Synergy, TrendForce (données publiées)
+  retrieval:
+    connector: paid
+    code: Rapports sectoriels
+  limitations: Données propriétaires.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 1
+    predictive: 1
+    comparability: 2
+  priority: 2.2
+- id: unemployment_rate
+  family: 7
+  family_name: Travail et démographie
+  name: Taux de chômage
+  definition: Chômeurs / population active (estimation modélisée OIT).
+  interpretation: Cycle et canal de déplacement technologique.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~190 pays
+  history: 1991+
+  frequency: Annuelle
+  primary_source: OIT via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: SL.UEM.TOTL.ZS
+  limitations: Estimations modélisées pour beaucoup de pays.
+  update_frequency: Annuelle
+  scores:
+    relevance: 5
+    availability: 5
+    predictive: 3
+    comparability: 4
+  priority: 4.35
+- id: old_age_dependency
+  family: 7
+  family_name: Travail et démographie
+  name: Ratio de dépendance des personnes âgées
+  definition: 65 ans et plus / 15-64 ans.
+  interpretation: Pression sur retraites, santé et épargne.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~200 pays
+  history: 1960+ ; projections ONU à 2100
+  frequency: Annuelle
+  primary_source: ONU, World Population Prospects
+  retrieval:
+    connector: worldbank
+    code: SP.POP.DPND.OL
+  limitations: Projections sensibles à la fécondité.
+  update_frequency: Biennale (WPP)
+  scores:
+    relevance: 5
+    availability: 5
+    predictive: 2
+    comparability: 5
+  priority: 4.25
+- id: working_age_growth
+  family: 7
+  family_name: Travail et démographie
+  name: Croissance de la population en âge de travailler
+  definition: Variation de la population 15-64 ans.
+  interpretation: Contribution démographique à la croissance potentielle.
+  formula: Série publiée telle quelle
+  unit: '% a/a'
+  coverage: ~200 pays
+  history: 1950-2100
+  frequency: Annuelle
+  primary_source: ONU, World Population Prospects
+  retrieval:
+    connector: un_wpp
+    code: WPP2024 (à confirmer)
+  limitations: Projections.
+  update_frequency: Biennale
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 2
+    comparability: 5
+  priority: 4.0
+- id: employment_ratio
+  family: 7
+  family_name: Travail et démographie
+  name: Taux d'emploi
+  definition: Emploi / population de 15 ans et plus.
+  interpretation: Mesure moins sensible aux sorties d'activité.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~190 pays
+  history: 1991+
+  frequency: Annuelle
+  primary_source: OIT via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: SL.EMP.TOTL.SP.ZS
+  limitations: Idem.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 2
+    comparability: 4
+  priority: 3.75
+- id: youth_unemployment
+  family: 7
+  family_name: Travail et démographie
+  name: Chômage des jeunes
+  definition: Chômage des 15-24 ans.
+  interpretation: Risque social et politique.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~190 pays
+  history: 1991+
+  frequency: Annuelle
+  primary_source: OIT via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: SL.UEM.1524.ZS
+  limitations: Idem.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 2
+    comparability: 4
+  priority: 3.75
+- id: population_total
+  family: 7
+  family_name: Travail et démographie
+  name: Population totale
+  definition: Population résidente.
+  interpretation: Dénominateur des grandeurs par habitant.
+  formula: Série publiée telle quelle
+  unit: Personnes
+  coverage: ~200 pays
+  history: 1960+
+  frequency: Annuelle
+  primary_source: ONU via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: SP.POP.TOTL
+  limitations: Recensements irréguliers.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 1
+    comparability: 5
+  priority: 3.65
+- id: fertility_rate
+  family: 7
+  family_name: Travail et démographie
+  name: Indice de fécondité
+  definition: Naissances par femme.
+  interpretation: Trajectoire démographique de long terme.
+  formula: Série publiée telle quelle
+  unit: Naissances/femme
+  coverage: ~200 pays
+  history: 1960+
+  frequency: Annuelle
+  primary_source: ONU via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: SP.DYN.TFRT.IN
+  limitations: Estimations.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 1
+    comparability: 5
+  priority: 3.65
+- id: life_expectancy
+  family: 7
+  family_name: Travail et démographie
+  name: Espérance de vie
+  definition: Espérance de vie à la naissance.
+  interpretation: Durée des retraites, épargne de cycle de vie.
+  formula: Série publiée telle quelle
+  unit: Années
+  coverage: ~200 pays
+  history: 1960+
+  frequency: Annuelle
+  primary_source: ONU via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: SP.DYN.LE00.IN
+  limitations: Estimations.
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 5
+    predictive: 1
+    comparability: 5
+  priority: 3.3
+- id: health_spending_gdp
+  family: 7
+  family_name: Travail et démographie
+  name: Dépenses de santé / PIB
+  definition: Dépense courante de santé.
+  interpretation: Pression budgétaire du vieillissement.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~190 pays
+  history: 2000+
+  frequency: Annuelle
+  primary_source: OMS via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: SH.XPD.CHEX.GD.ZS
+  limitations: Délais de publication.
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 5
+    predictive: 1
+    comparability: 4
+  priority: 3.15
+- id: net_migration
+  family: 7
+  family_name: Travail et démographie
+  name: Migration nette
+  definition: Immigrés moins émigrés.
+  interpretation: Ajustement démographique des pays vieillissants.
+  formula: Série publiée telle quelle
+  unit: Personnes
+  coverage: ~200 pays
+  history: 1960+
+  frequency: Annuelle
+  primary_source: ONU via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: SM.POP.NETM
+  limitations: Estimations résiduelles.
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 5
+    predictive: 1
+    comparability: 4
+  priority: 3.15
+- id: real_wage_growth
+  family: 7
+  family_name: Travail et démographie
+  name: Croissance des salaires réels
+  definition: Variation des salaires réels moyens.
+  interpretation: Partage des gains de productivité.
+  formula: Série publiée telle quelle
+  unit: '% a/a'
+  coverage: ~130 pays
+  history: 2006+
+  frequency: Annuelle
+  primary_source: OIT, Global Wage Report
+  retrieval:
+    connector: ilo
+    code: Base OIT (à confirmer)
+  limitations: Couverture irrégulière.
+  update_frequency: Biennale
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 2
+    comparability: 3
+  priority: 3.1
+- id: pension_spending_gdp
+  family: 7
+  family_name: Travail et démographie
+  name: Dépenses publiques de retraite / PIB
+  definition: Prestations vieillesse et survivants.
+  interpretation: Choc démographique sur les finances publiques.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: OCDE
+  history: 1980+
+  frequency: Annuelle
+  primary_source: OCDE, SOCX
+  retrieval:
+    connector: oecd
+    code: SOCX_AGG (à confirmer)
+  limitations: OCDE uniquement.
+  update_frequency: Biennale
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 1
+    comparability: 4
+  priority: 3.0
+- id: informal_employment
+  family: 7
+  family_name: Travail et démographie
+  name: Emploi informel
+  definition: Part de l'emploi informel.
+  interpretation: Base fiscale étroite et vulnérabilité sociale.
+  formula: Série publiée telle quelle
+  unit: '% emploi'
+  coverage: ~100 pays
+  history: 2000+ (trous)
+  frequency: Annuelle
+  primary_source: OIT
+  retrieval:
+    connector: ilo
+    code: EMP_NIFL (à confirmer)
+  limitations: Enquêtes irrégulières.
+  update_frequency: Irrégulière
+  scores:
+    relevance: 3
+    availability: 2
+    predictive: 1
+    comparability: 2
+  priority: 2.1
+- id: usd_reserve_share
+  family: 8
+  family_name: Géopolitique et commerce
+  name: Part du dollar dans les réserves de change
+  definition: Réserves allouées en USD / réserves allouées totales.
+  interpretation: Diversification monétaire, dédollarisation.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: Mondial
+  history: 1999+
+  frequency: Trimestrielle
+  primary_source: FMI, COFER
+  retrieval:
+    connector: imf_sdmx
+    code: COFER (à confirmer)
+  limitations: Composition non allouée pour certains pays.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 2
+    comparability: 4
+  priority: 3.85
+- id: trade_openness
+  family: 8
+  family_name: Géopolitique et commerce
+  name: Ouverture commerciale
+  definition: Exportations + importations / PIB.
+  interpretation: Exposition à la fragmentation du commerce.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~200 pays
+  history: 1960+
+  frequency: Annuelle
+  primary_source: Banque mondiale, WDI
+  retrieval:
+    connector: worldbank
+    code: NE.TRD.GNFS.ZS
+  limitations: Biais des petits pays et réexportations.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 2
+    comparability: 4
+  priority: 3.75
+- id: gpr_index
+  family: 8
+  family_name: Géopolitique et commerce
+  name: Indice de risque géopolitique (GPR)
+  definition: Fréquence d'articles de presse sur les tensions géopolitiques.
+  interpretation: Chocs géopolitiques et investissement.
+  formula: Série publiée telle quelle
+  unit: Indice (1985-2019 = 100)
+  coverage: Monde + 44 pays
+  history: 1900+ (historique), 1985+
+  frequency: Mensuelle
+  primary_source: Caldara & Iacoviello (2022)
+  retrieval:
+    connector: file
+    code: data_gpr_export.xls
+  limitations: Mesure médiatique (biais anglophone).
+  update_frequency: Mensuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 3
+    comparability: 4
+  priority: 3.75
+- id: military_spending_gdp
+  family: 8
+  family_name: Géopolitique et commerce
+  name: Dépenses militaires / PIB
+  definition: Dépenses de défense.
+  interpretation: Réarmement, pression budgétaire et risque de conflit.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~170 pays
+  history: 1960+
+  frequency: Annuelle
+  primary_source: SIPRI via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: MS.MIL.XPND.GD.ZS
+  limitations: Opacité de certains pays.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 2
+    comparability: 4
+  priority: 3.75
+- id: fdi_inflows_gdp
+  family: 8
+  family_name: Géopolitique et commerce
+  name: IDE entrants / PIB
+  definition: Investissements directs étrangers nets entrants.
+  interpretation: Attractivité et relocalisations (friend-shoring).
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~200 pays
+  history: 1970+
+  frequency: Annuelle
+  primary_source: FMI BOP via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: BX.KLT.DINV.WD.GD.ZS
+  limitations: Flux de transit (paradis fiscaux).
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 2
+    comparability: 3
+  priority: 3.6
+- id: epu_index
+  family: 8
+  family_name: Géopolitique et commerce
+  name: Incertitude de politique économique (EPU)
+  definition: Indice textuel d'incertitude économique.
+  interpretation: Report des investissements.
+  formula: Série publiée telle quelle
+  unit: Indice
+  coverage: ~25 pays + monde
+  history: 1985+
+  frequency: Mensuelle
+  primary_source: Baker, Bloom & Davis
+  retrieval:
+    connector: file
+    code: policyuncertainty.com (fichiers)
+  limitations: Mesure médiatique.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 3
+    comparability: 4
+  priority: 3.4
+- id: tariff_weighted
+  family: 8
+  family_name: Géopolitique et commerce
+  name: Droits de douane moyens pondérés
+  definition: Taux moyen appliqué, pondéré par les échanges.
+  interpretation: Protectionnisme.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~170 pays
+  history: 1988+
+  frequency: Annuelle
+  primary_source: Banque mondiale (WITS/TRAINS)
+  retrieval:
+    connector: worldbank
+    code: TM.TAX.MRCH.WM.AR.ZS
+  limitations: Retards et changements de nomenclature ; mal adapté aux hausses de
+    2025.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 2
+    comparability: 3
+  priority: 3.35
+- id: supply_chain_pressure
+  family: 8
+  family_name: Géopolitique et commerce
+  name: Pression sur les chaînes d'approvisionnement (GSCPI)
+  definition: Indice composite de la Fed de New York.
+  interpretation: Chocs d'offre et inflation importée.
+  formula: Série publiée telle quelle
+  unit: Écart-type
+  coverage: Mondial
+  history: 1997+
+  frequency: Mensuelle
+  primary_source: Fed de New York
+  retrieval:
+    connector: file
+    code: gscpi_data.xlsx
+  limitations: Pas d'API.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 3
+    comparability: 3
+  priority: 3.25
+- id: trade_interventions
+  family: 8
+  family_name: Géopolitique et commerce
+  name: Interventions commerciales nuisibles
+  definition: Nombre de mesures discriminatoires recensées.
+  interpretation: Fragmentation en temps réel.
+  formula: Série publiée telle quelle
+  unit: Nombre
+  coverage: Mondial
+  history: 2008+
+  frequency: Quotidienne
+  primary_source: Global Trade Alert
+  retrieval:
+    connector: file
+    code: API GTA (clé requise)
+  limitations: Comptage, pas intensité.
+  update_frequency: Continue
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 2
+    comparability: 3
+  priority: 3.1
+- id: cb_gold_share
+  family: 8
+  family_name: Géopolitique et commerce
+  name: Or dans les réserves des banques centrales
+  definition: Part de l'or dans les réserves totales.
+  interpretation: Défiance envers les actifs de réserve exposés aux sanctions.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~100 pays
+  history: 2000+
+  frequency: Trimestrielle
+  primary_source: FMI IFS ; World Gold Council
+  retrieval:
+    connector: imf_sdmx
+    code: IFS (à confirmer)
+  limitations: Valorisation au prix de marché.
+  update_frequency: Trimestrielle
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 2
+    comparability: 3
+  priority: 3.1
+- id: sanctions_active
+  family: 8
+  family_name: Géopolitique et commerce
+  name: Sanctions actives
+  definition: Nombre de régimes de sanctions en vigueur par pays.
+  interpretation: Exposition aux gels d'actifs et à la fragmentation.
+  formula: Série publiée telle quelle
+  unit: Nombre
+  coverage: Mondial
+  history: 1950-2023
+  frequency: Annuelle
+  primary_source: Global Sanctions Database (Felbermayr et al.)
+  retrieval:
+    connector: file
+    code: GSDB (sur demande)
+  limitations: Mise à jour irrégulière.
+  update_frequency: Irrégulière
+  scores:
+    relevance: 4
+    availability: 2
+    predictive: 2
+    comparability: 3
+  priority: 2.85
+- id: capital_controls
+  family: 8
+  family_name: Géopolitique et commerce
+  name: Indice de contrôles des capitaux
+  definition: Restrictions sur les flux de capitaux (entrées/sorties).
+  interpretation: Fragmentation financière.
+  formula: Série publiée telle quelle
+  unit: Indice 0-1
+  coverage: ~100 pays
+  history: 1995-2021
+  frequency: Annuelle
+  primary_source: Fernández, Klein, Rebucci, Schindler & Uribe
+  retrieval:
+    connector: file
+    code: Fichier des auteurs
+  limitations: Mise à jour irrégulière.
+  update_frequency: Irrégulière
+  scores:
+    relevance: 3
+    availability: 2
+    predictive: 2
+    comparability: 3
+  priority: 2.5
+- id: swf_assets
+  family: 8
+  family_name: Géopolitique et commerce
+  name: Actifs des fonds souverains
+  definition: Actifs sous gestion des fonds souverains.
+  interpretation: Puissance financière des États pétroliers et asiatiques.
+  formula: Série publiée telle quelle
+  unit: Md USD
+  coverage: ~100 fonds
+  history: 2007+
+  frequency: Annuelle
+  primary_source: IFSWF / SWF Institute
+  retrieval:
+    connector: paid
+    code: Rapports (partiellement payants)
+  limitations: Opacité.
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 2
+    predictive: 1
+    comparability: 2
+  priority: 2.1
+- id: brent_price
+  family: 9
+  family_name: Énergie et ressources naturelles
+  name: Prix du Brent
+  definition: Prix spot du pétrole Brent.
+  interpretation: 'Choc d''offre majeur : inflation, termes de l''échange, géopolitique.'
+  formula: Série publiée telle quelle
+  unit: USD/baril
+  coverage: Mondial
+  history: 1987+
+  frequency: Quotidienne
+  primary_source: EIA via FRED
+  retrieval:
+    connector: fred
+    code: DCOILBRENTEU
+  limitations: —
+  update_frequency: Quotidienne
+  scores:
+    relevance: 5
+    availability: 5
+    predictive: 3
+    comparability: 5
+  priority: 4.5
+- id: commodity_index
+  family: 9
+  family_name: Énergie et ressources naturelles
+  name: Indice des prix des matières premières (FMI)
+  definition: Indice composite PCPS.
+  interpretation: Cycle des matières premières et pays exportateurs.
+  formula: Série publiée telle quelle
+  unit: Indice 2016=100
+  coverage: Mondial
+  history: 1992+
+  frequency: Mensuelle
+  primary_source: FMI, Primary Commodity Prices
+  retrieval:
+    connector: imf_sdmx
+    code: PCPS/M.W00.PALLFNF.IX (à confirmer)
+  limitations: Pondérations fixes.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 3
+    comparability: 4
+  priority: 3.75
+- id: natgas_eu
+  family: 9
+  family_name: Énergie et ressources naturelles
+  name: Prix du gaz en Europe
+  definition: Prix du gaz naturel européen.
+  interpretation: Choc énergétique européen (2022).
+  formula: Série publiée telle quelle
+  unit: USD/MMBtu
+  coverage: Europe
+  history: 1960+ (mensuel)
+  frequency: Mensuelle
+  primary_source: Banque mondiale, Pink Sheet
+  retrieval:
+    connector: file
+    code: CMO-Historical-Data-Monthly.xlsx
+  limitations: Pas d'API ; fichier mensuel.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 3
+    comparability: 4
+  priority: 3.75
+- id: gold_price
+  family: 9
+  family_name: Énergie et ressources naturelles
+  name: Prix de l'or
+  definition: Prix de l'once d'or.
+  interpretation: Valeur refuge, dédollarisation.
+  formula: Série publiée telle quelle
+  unit: USD/once
+  coverage: Mondial
+  history: 1960+
+  frequency: Mensuelle
+  primary_source: Banque mondiale, Pink Sheet
+  retrieval:
+    connector: file
+    code: CMO-Historical-Data-Monthly.xlsx
+  limitations: Moyenne mensuelle.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 2
+    comparability: 5
+  priority: 3.65
+- id: wti_price
+  family: 9
+  family_name: Énergie et ressources naturelles
+  name: Prix du WTI
+  definition: Prix spot du pétrole WTI.
+  interpretation: Référence américaine.
+  formula: Série publiée telle quelle
+  unit: USD/baril
+  coverage: États-Unis
+  history: 1986+
+  frequency: Quotidienne
+  primary_source: EIA via FRED
+  retrieval:
+    connector: fred
+    code: DCOILWTICO
+  limitations: Écarts de logistique (Cushing).
+  update_frequency: Quotidienne
+  scores:
+    relevance: 3
+    availability: 5
+    predictive: 2
+    comparability: 5
+  priority: 3.55
+- id: oil_rents_gdp
+  family: 9
+  family_name: Énergie et ressources naturelles
+  name: Rentes pétrolières / PIB
+  definition: Valeur de la production pétrolière moins coûts.
+  interpretation: Dépendance aux hydrocarbures des pays du Golfe.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~190 pays
+  history: 1970+
+  frequency: Annuelle
+  primary_source: Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: NY.GDP.PETR.RT.ZS
+  limitations: Coûts estimés.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 2
+    comparability: 4
+  priority: 3.5
+- id: energy_import_dependency
+  family: 9
+  family_name: Énergie et ressources naturelles
+  name: Dépendance énergétique
+  definition: Importations nettes d'énergie / consommation.
+  interpretation: Vulnérabilité aux chocs de prix.
+  formula: Série publiée telle quelle
+  unit: '% consommation'
+  coverage: ~170 pays
+  history: 1960-2015+
+  frequency: Annuelle
+  primary_source: AIE via Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: EG.IMP.CONS.ZS
+  limitations: Série interrompue pour certains pays.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 2
+    comparability: 4
+  priority: 3.25
+- id: resource_rents_gdp
+  family: 9
+  family_name: Énergie et ressources naturelles
+  name: Rentes des ressources naturelles / PIB
+  definition: Somme des rentes (pétrole, gaz, minerais, forêts).
+  interpretation: Exposition aux cycles des matières premières.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~190 pays
+  history: 1970+
+  frequency: Annuelle
+  primary_source: Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: NY.GDP.TOTL.RT.ZS
+  limitations: Idem.
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 2
+    comparability: 4
+  priority: 3.15
+- id: co2_per_gdp
+  family: 9
+  family_name: Énergie et ressources naturelles
+  name: Émissions de CO₂ / PIB
+  definition: Intensité carbone de l'économie.
+  interpretation: Exposition au risque de transition.
+  formula: Série publiée telle quelle
+  unit: kg / USD PPA
+  coverage: ~200 pays
+  history: 1960+
+  frequency: Annuelle
+  primary_source: Global Carbon Project via OWID (GitHub)
+  retrieval:
+    connector: github_owid
+    code: 'owid/co2-data : co2_per_gdp'
+  limitations: Données retraitées par OWID.
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 5
+    predictive: 1
+    comparability: 4
+  priority: 3.15
+- id: energy_intensity
+  family: 9
+  family_name: Énergie et ressources naturelles
+  name: Intensité énergétique
+  definition: Énergie primaire / PIB (PPA).
+  interpretation: Sensibilité économique aux prix de l'énergie.
+  formula: Série publiée telle quelle
+  unit: MJ / USD PPA
+  coverage: ~190 pays
+  history: 1990+
+  frequency: Annuelle
+  primary_source: Banque mondiale, SE4ALL
+  retrieval:
+    connector: worldbank
+    code: EG.EGY.PRIM.PP.KD
+  limitations: Délais.
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 1
+    comparability: 4
+  priority: 2.9
+- id: renewable_share
+  family: 9
+  family_name: Énergie et ressources naturelles
+  name: Part des renouvelables
+  definition: Énergies renouvelables / consommation finale.
+  interpretation: Avancement de la transition.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~190 pays
+  history: 1990+
+  frequency: Annuelle
+  primary_source: Banque mondiale, SE4ALL
+  retrieval:
+    connector: worldbank
+    code: EG.FEC.RNEW.ZS
+  limitations: Inclut la biomasse traditionnelle.
+  update_frequency: Annuelle
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 1
+    comparability: 4
+  priority: 2.9
+- id: climate_losses
+  family: 9
+  family_name: Énergie et ressources naturelles
+  name: Pertes économiques des catastrophes naturelles
+  definition: Pertes totales et assurées liées aux événements climatiques.
+  interpretation: Risque physique et assurabilité.
+  formula: Série publiée telle quelle
+  unit: Md USD
+  coverage: Mondial
+  history: 1980+
+  frequency: Annuelle
+  primary_source: EM-DAT (UCLouvain) ; Munich Re
+  retrieval:
+    connector: file
+    code: EM-DAT (inscription)
+  limitations: Sous-déclaration des pertes non assurées.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 1
+    comparability: 3
+  priority: 2.85
+- id: eu_carbon_price
+  family: 9
+  family_name: Énergie et ressources naturelles
+  name: Prix du carbone (EU ETS)
+  definition: Prix du quota d'émission européen.
+  interpretation: Coût de la transition, recettes publiques.
+  formula: Série publiée telle quelle
+  unit: EUR/tCO₂
+  coverage: UE
+  history: 2005+
+  frequency: Quotidienne
+  primary_source: ICAP / Ember
+  retrieval:
+    connector: file
+    code: Fichiers ICAP
+  limitations: Pas d'API officielle libre.
+  update_frequency: Quotidienne
+  scores:
+    relevance: 3
+    availability: 3
+    predictive: 1
+    comparability: 3
+  priority: 2.5
+- id: critical_minerals_hhi
+  family: 9
+  family_name: Énergie et ressources naturelles
+  name: Concentration du raffinage des minerais critiques
+  definition: Part du premier pays dans le raffinage (lithium, cobalt, terres rares).
+  interpretation: Dépendance stratégique (Chine).
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: Mondial
+  history: 2020+
+  frequency: Annuelle
+  primary_source: AIE, Global Critical Minerals Outlook
+  retrieval:
+    connector: file
+    code: Annexes AIE
+  limitations: Séries courtes.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 2
+    predictive: 1
+    comparability: 2
+  priority: 2.45
+- id: current_account_gdp
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Solde courant / PIB
+  definition: Balance des transactions courantes.
+  interpretation: Déficits persistants = dépendance aux financements étrangers.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~190 pays
+  history: 1980+
+  frequency: Annuelle
+  primary_source: FMI, WEO
+  retrieval:
+    connector: imf_datamapper
+    code: BCA_NGDPD
+  limitations: Asymétries mondiales.
+  update_frequency: Avril / octobre
+  scores:
+    relevance: 5
+    availability: 5
+    predictive: 4
+    comparability: 4
+  priority: 4.6
+- id: st_debt_reserves
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Dette extérieure à court terme / réserves
+  definition: Dette à moins d'un an / réserves de change.
+  interpretation: 'Règle de Greenspan-Guidotti : > 100 % = vulnérable.'
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~120 PRFI
+  history: 1970+
+  frequency: Annuelle
+  primary_source: Banque mondiale, IDS
+  retrieval:
+    connector: worldbank
+    code: DT.DOD.DSTC.IR.ZS
+  limitations: Idem.
+  update_frequency: Annuelle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 5
+    comparability: 4
+  priority: 4.6
+- id: reserves_gdp
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Réserves / PIB
+  definition: Réserves de change (hors or) en % du PIB.
+  interpretation: Autoassurance ; prédicteur des crises de change (Frankel & Saravelos
+    2012).
+  formula: réserves_hors_or / PIB_nominal_USD
+  unit: '% PIB'
+  coverage: ~170 pays
+  history: 1960+
+  frequency: Annuelle
+  primary_source: FMI IFS / Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: FI.RES.XGLD.CD / NY.GDP.MKTP.CD
+  limitations: Valorisation en USD.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 5
+    comparability: 4
+  priority: 4.5
+- id: external_debt_gni
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Dette extérieure / RNB
+  definition: Dette extérieure totale (publique et privée).
+  interpretation: Solvabilité externe des pays émergents.
+  formula: Série publiée telle quelle
+  unit: '% RNB'
+  coverage: ~120 PRFI
+  history: 1970+
+  frequency: Annuelle
+  primary_source: Banque mondiale, International Debt Statistics
+  retrieval:
+    connector: worldbank
+    code: DT.DOD.DECT.GN.ZS
+  limitations: Pays à revenu faible et intermédiaire uniquement.
+  update_frequency: Annuelle (décembre)
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 4
+    comparability: 4
+  priority: 4.35
+- id: debt_service_exports
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Service de la dette extérieure / exportations
+  definition: Paiements d'intérêts et de principal / exportations.
+  interpretation: Capacité de paiement en devises.
+  formula: Série publiée telle quelle
+  unit: '% exportations'
+  coverage: ~120 PRFI
+  history: 1970+
+  frequency: Annuelle
+  primary_source: Banque mondiale, IDS
+  retrieval:
+    connector: worldbank
+    code: DT.TDS.DECT.EX.ZS
+  limitations: Idem.
+  update_frequency: Annuelle
+  scores:
+    relevance: 5
+    availability: 4
+    predictive: 4
+    comparability: 4
+  priority: 4.35
+- id: sovereign_default
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Défaut souverain (Banque du Canada / Banque d'Angleterre)
+  definition: Montants en défaut par créancier.
+  interpretation: Variable cible des crises de dette souveraine.
+  formula: Série publiée telle quelle
+  unit: Md USD / 0-1
+  coverage: ~150 pays
+  history: 1960+
+  frequency: Annuelle
+  primary_source: BoC-BoE Sovereign Default Database
+  retrieval:
+    connector: file
+    code: Fichier Excel BoC
+  limitations: Mise à jour annuelle.
+  update_frequency: Annuelle
+  scores:
+    relevance: 5
+    availability: 3
+    predictive: 5
+    comparability: 4
+  priority: 4.35
+- id: nominal_gdp_growth
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Croissance du PIB nominal
+  definition: Variation annuelle du PIB en monnaie nationale.
+  interpretation: Terme g de l'identité de la dette.
+  formula: 100 × (PIB_nominal(t)/PIB_nominal(t−1) − 1)
+  unit: '% a/a'
+  coverage: ~190 pays
+  history: 1980+
+  frequency: Annuelle
+  primary_source: FMI, WEO
+  retrieval:
+    connector: imf_datamapper
+    code: NGDP (calcul) / NGDP_RPCH + PCPIPCH
+  limitations: Révisions.
+  update_frequency: Avril / octobre
+  scores:
+    relevance: 5
+    availability: 5
+    predictive: 3
+    comparability: 4
+  priority: 4.35
+- id: real_gdp_growth
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Croissance du PIB réel
+  definition: Variation annuelle du PIB en volume.
+  interpretation: Cycle et dénominateur de tous les ratios.
+  formula: Série publiée telle quelle
+  unit: '% a/a'
+  coverage: ~190 pays
+  history: 1980+
+  frequency: Annuelle
+  primary_source: FMI, WEO
+  retrieval:
+    connector: imf_datamapper
+    code: NGDP_RPCH
+  limitations: Révisions importantes.
+  update_frequency: Avril / octobre
+  scores:
+    relevance: 5
+    availability: 5
+    predictive: 3
+    comparability: 4
+  priority: 4.35
+- id: reserves_months_imports
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Réserves en mois d'importations
+  definition: Réserves totales / importations mensuelles.
+  interpretation: Coussin de liquidité externe.
+  formula: Série publiée telle quelle
+  unit: Mois
+  coverage: ~170 pays
+  history: 1960+
+  frequency: Annuelle
+  primary_source: Banque mondiale
+  retrieval:
+    connector: worldbank
+    code: FI.RES.TOTL.MO
+  limitations: Ne tient pas compte des dettes.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 4
+    comparability: 4
+  priority: 4.25
+- id: reer_gap
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Écart du taux de change effectif réel
+  definition: Écart du TCER à sa moyenne sur 10 ans.
+  interpretation: Surévaluation → crises de change.
+  formula: 100 × (TCER / moyenne_10a − 1)
+  unit: '%'
+  coverage: ~60 pays
+  history: 1994+
+  frequency: Mensuelle
+  primary_source: BIS, Effective exchange rates
+  retrieval:
+    connector: bis
+    code: WS_EER/M.R.B.{CC}
+  limitations: Choix de la référence.
+  update_frequency: Mensuelle
+  scores:
+    relevance: 4
+    availability: 4
+    predictive: 4
+    comparability: 4
+  priority: 4.0
+- id: fx_depreciation
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Dépréciation annuelle de la monnaie
+  definition: Variation annuelle du taux de change contre USD.
+  interpretation: 'Définition des crises de change (L&V : ≥ 30 %).'
+  formula: 100 × (e(t)/e(t−1) − 1)
+  unit: '%'
+  coverage: ~190 pays
+  history: 1960+
+  frequency: Annuelle
+  primary_source: Banque mondiale / FMI
+  retrieval:
+    connector: worldbank
+    code: PA.NUS.FCRF
+  limitations: Taux officiels parfois fictifs (marchés parallèles).
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 3
+    comparability: 4
+  priority: 4.0
+- id: gdp_share_world_ppp
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Part du PIB mondial (PPA)
+  definition: PIB national / PIB mondial en PPA.
+  interpretation: Déplacement du centre de gravité économique.
+  formula: Série publiée telle quelle
+  unit: '%'
+  coverage: ~190 pays
+  history: 1980+
+  frequency: Annuelle
+  primary_source: FMI, WEO
+  retrieval:
+    connector: imf_datamapper
+    code: PPPSH
+  limitations: Révisions PPA.
+  update_frequency: Avril / octobre
+  scores:
+    relevance: 5
+    availability: 5
+    predictive: 1
+    comparability: 4
+  priority: 3.85
+- id: gross_financing_needs
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Besoin de financement brut de l'État
+  definition: Déficit + dette arrivant à échéance dans l'année.
+  interpretation: 'Risque de refinancement : > 15 % du PIB (émergents) ou > 20 % (avancés)
+    selon le FMI.'
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~80 pays
+  history: 2010+
+  frequency: Annuelle
+  primary_source: FMI, Fiscal Monitor
+  retrieval:
+    connector: file
+    code: Tableaux statistiques du Fiscal Monitor
+  limitations: Pas d'API.
+  update_frequency: Semestrielle
+  scores:
+    relevance: 5
+    availability: 2
+    predictive: 4
+    comparability: 3
+  priority: 3.7
+- id: niip_gdp
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Position extérieure nette / PIB
+  definition: Actifs moins passifs extérieurs.
+  interpretation: Dépendance structurelle aux capitaux étrangers.
+  formula: Série publiée telle quelle
+  unit: '% PIB'
+  coverage: ~170 pays
+  history: 1970+
+  frequency: Annuelle
+  primary_source: Lane & Milesi-Ferretti, External Wealth of Nations ; FMI IIP
+  retrieval:
+    connector: file
+    code: EWN dataset
+  limitations: Valorisations hétérogènes.
+  update_frequency: Annuelle
+  scores:
+    relevance: 4
+    availability: 3
+    predictive: 3
+    comparability: 4
+  priority: 3.5
+- id: gdp_per_capita_ppp
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: PIB par habitant (PPA)
+  definition: PIB par habitant en dollars internationaux.
+  interpretation: Niveau de vie et convergence.
+  formula: Série publiée telle quelle
+  unit: USD PPA
+  coverage: ~190 pays
+  history: 1980+
+  frequency: Annuelle
+  primary_source: FMI, WEO
+  retrieval:
+    connector: imf_datamapper
+    code: PPPPC
+  limitations: Révisions des PPA (ICP).
+  update_frequency: Avril / octobre
+  scores:
+    relevance: 4
+    availability: 5
+    predictive: 1
+    comparability: 4
+  priority: 3.5
+- id: imf_program
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Programme FMI en cours
+  definition: Présence d'un accord de financement FMI.
+  interpretation: Marqueur de détresse financière externe.
+  formula: Série publiée telle quelle
+  unit: 0/1
+  coverage: ~190 pays
+  history: 1952+
+  frequency: Annuelle
+  primary_source: FMI, MONA ; Lending arrangements
+  retrieval:
+    connector: file
+    code: MONA database
+  limitations: Indicateur de réponse, pas de vulnérabilité.
+  update_frequency: Continue
+  scores:
+    relevance: 3
+    availability: 4
+    predictive: 2
+    comparability: 4
+  priority: 3.15
+- id: sovereign_cds
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: CDS souverain à 5 ans
+  definition: Prime d'assurance contre le défaut.
+  interpretation: Signal de marché le plus rapide.
+  formula: Série publiée telle quelle
+  unit: points de base
+  coverage: ~70 pays
+  history: 2004+
+  frequency: Quotidienne
+  primary_source: Fournisseurs de marché
+  retrieval:
+    connector: paid
+    code: Bloomberg / LSEG (payant)
+  limitations: Payant ; liquidité faible pour certains pays.
+  update_frequency: Quotidienne
+  scores:
+    relevance: 4
+    availability: 1
+    predictive: 4
+    comparability: 3
+  priority: 3.1
+- id: embi_spread
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Spread souverain émergent (EMBI)
+  definition: Écart des obligations souveraines en USD.
+  interpretation: Accès au marché des émergents.
+  formula: Série publiée telle quelle
+  unit: points de base
+  coverage: ~70 pays
+  history: 1993+
+  frequency: Quotidienne
+  primary_source: J.P. Morgan
+  retrieval:
+    connector: paid
+    code: EMBI (licence)
+  limitations: Payant.
+  update_frequency: Quotidienne
+  scores:
+    relevance: 4
+    availability: 1
+    predictive: 4
+    comparability: 3
+  priority: 3.1
+- id: sovereign_rating
+  family: 10
+  family_name: Vulnérabilités souveraines et externes
+  name: Note souveraine
+  definition: Note de crédit à long terme en devises.
+  interpretation: Coût d'emprunt et éligibilité des investisseurs.
+  formula: Série publiée telle quelle
+  unit: Échelle numérique
+  coverage: ~140 pays
+  history: 1980+
+  frequency: Événementielle
+  primary_source: S&P, Moody's, Fitch
+  retrieval:
+    connector: paid
+    code: Données des agences (licence)
+  limitations: Licence restrictive ; notes procycliques.
+  update_frequency: Continue
+  scores:
+    relevance: 3
+    availability: 1
+    predictive: 2
+    comparability: 3
+  priority: 2.25

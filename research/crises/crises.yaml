@@ -1,0 +1,2735 @@
+- id: argentina_1980
+  name: Crise bancaire argentine
+  start_year: 1980
+  end_year: 1982
+  countries:
+  - ARG
+  region: Amérique latine
+  types:
+  - bancaire
+  - change
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1980
+    currency: 1981
+    sovereign: 1982
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - fin de la tablita
+  transmission:
+  - faillites bancaires
+  sectors:
+  - banques
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  A_conditions_pre_crise: Libéralisation financière de 1977 et calendrier de dévaluation
+    préannoncé (tablita).
+  B_dette_levier: Endettement rapide en dollars des entreprises.
+  C_environnement_monetaire_budgetaire: Taux réels élevés, garantie des dépôts généreuse.
+  D_valorisations: Peso surévalué.
+  E_vulnerabilites_bancaires: Expansion rapide de nouvelles banques peu capitalisées.
+  F_declencheur: Faillite du Banco de Intercambio Regional (mars 1980).
+  G_mecanismes_transmission: Ruées bancaires, liquidations d'établissements.
+  H_contagion_internationale: Prélude à la crise régionale de 1982.
+  I_reponses_publiques: Liquidation de banques, garantie des dépôts par la banque
+    centrale.
+  J_consequences: Abandon de la tablita en 1981 et forte dévaluation.
+  K_repartition_pertes_gains: Garantie des dépôts financée par l'émission monétaire,
+    donc par l'inflation.
+  L_lecons_surveillance: Garantie des dépôts sans supervision = risque moral.
+  severity: 3.2
+  severity_coverage: 0.6
+- id: volcker_1980
+  name: Désinflation Volcker et double récession américaine
+  start_year: 1980
+  end_year: 1982
+  countries:
+  - USA
+  region: Amérique du Nord
+  types:
+  - inflation
+  - taux
+  classification: market_stress
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: -27
+    equity_index: S&P 500 (1980-82)
+    status: market_recalled
+  triggers:
+  - resserrement monétaire
+  transmission:
+  - taux
+  - récession
+  sectors:
+  - banques
+  - immobilier
+  sources:
+  - Federal Reserve History, The Great Inflation
+  - NBER Business Cycle Dating
+  A_conditions_pre_crise: Inflation à deux chiffres après les chocs pétroliers de
+    1973 et 1979.
+  B_dette_levier: Dette publique encore modérée ; endettement des pays émergents en
+    dollars à taux variable.
+  C_environnement_monetaire_budgetaire: La Fed cible les agrégats monétaires ; le
+    taux des fonds fédéraux dépasse 19 % en 1981.
+  D_valorisations: Actions à faibles multiples, obligations en forte baisse.
+  E_vulnerabilites_bancaires: Caisses d'épargne prises en ciseau (prêts à taux fixe,
+    dépôts plafonnés).
+  F_declencheur: Hausse brutale des taux pour casser l'inflation.
+  G_mecanismes_transmission: Récessions de 1980 et 1981-82, chômage à 10,8 %.
+  H_contagion_internationale: Hausse du dollar et des taux réels transmise aux emprunteurs
+    en dollars d'Amérique latine.
+  I_reponses_publiques: Maintien de la politique restrictive puis assouplissement
+    à partir de l'été 1982.
+  J_consequences: Désinflation durable et début d'un cycle de baisse des taux de quarante
+    ans.
+  K_repartition_pertes_gains: Pertes pour les emprunteurs à taux variable et les industries
+    exportatrices ; gains pour les épargnants en titres indexés sur les taux courts.
+  L_lecons_surveillance: Surveiller la sensibilité des emprunteurs étrangers en dollars
+    au cycle de la Fed.
+  severity: 1.9
+  severity_coverage: 0.7
+- id: chile_1981
+  name: Crise bancaire chilienne
+  start_year: 1981
+  end_year: 1985
+  countries:
+  - CHL
+  region: Amérique latine
+  types:
+  - bancaire
+  - change
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1981
+    currency: 1982
+    sovereign: 1983
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - fin d'un ancrage de change
+  transmission:
+  - bilans en devises
+  sectors:
+  - banques
+  - conglomérats
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Díaz-Alejandro (1985), Good-bye financial repression, hello financial crash
+  A_conditions_pre_crise: Libéralisation financière rapide après 1975 et ancrage du
+    peso au dollar en 1979.
+  B_dette_levier: Explosion du crédit en dollars aux conglomérats liés aux banques.
+  C_environnement_monetaire_budgetaire: Ancrage fixe et taux réels élevés ; supervision
+    bancaire faible.
+  D_valorisations: Surévaluation réelle du peso.
+  E_vulnerabilites_bancaires: Prêts croisés aux groupes propriétaires des banques.
+  F_declencheur: Hausse des taux américains et chute du prix du cuivre, puis dévaluation
+    de 1982.
+  G_mecanismes_transmission: Faillite des conglomérats, intervention de la majorité
+    du système bancaire.
+  H_contagion_internationale: Partie de la crise de la dette latino-américaine.
+  I_reponses_publiques: Prise de contrôle des banques par l'État, rachat de créances
+    douteuses par la banque centrale.
+  J_consequences: PIB en chute de plus de 13 % en 1982.
+  K_repartition_pertes_gains: Coût budgétaire porté par les contribuables ; actionnaires
+    des conglomérats éliminés.
+  L_lecons_surveillance: 'Prêts connectés et crédit en devises sous ancrage fixe :
+    combinaison à haut risque.'
+  severity: 3.5
+  severity_coverage: 0.6
+- id: latam_debt_1982
+  name: Crise de la dette latino-américaine
+  start_year: 1982
+  end_year: 1989
+  countries:
+  - MEX
+  - BRA
+  - ARG
+  - VEN
+  - PER
+  - CHL
+  - BOL
+  - ECU
+  region: Amérique latine
+  types:
+  - souveraine
+  - change
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia:
+    sovereign: 1982
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - hausse des taux US
+  - baisse des matières premières
+  transmission:
+  - arrêt des financements
+  - bilans bancaires du Nord
+  sectors:
+  - souverains
+  - banques internationales
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Reinhart & Rogoff (2009), This Time Is Different
+  - FDIC (1997), History of the Eighties, ch. 5
+  A_conditions_pre_crise: Recyclage des pétrodollars par les banques internationales
+    vers les États latino-américains.
+  B_dette_levier: Dette extérieure de la région multipliée par plus de quatre entre
+    1975 et 1982, en prêts syndiqués à taux variable.
+  C_environnement_monetaire_budgetaire: Taux américains au plus haut, dollar fort.
+  D_valorisations: Prix des matières premières en baisse après 1980.
+  E_vulnerabilites_bancaires: Les grandes banques américaines détenaient des créances
+    latino-américaines supérieures à leurs fonds propres.
+  F_declencheur: Moratoire mexicain d'août 1982.
+  G_mecanismes_transmission: Arrêt des prêts nouveaux, ajustements récessifs, inflation
+    et dévaluations.
+  H_contagion_internationale: Extension à la quasi-totalité de la région et aux pays
+    débiteurs d'Afrique et d'Europe de l'Est.
+  I_reponses_publiques: Rééchelonnements sous programmes FMI (plan Baker 1985), puis
+    réduction de dette par le plan Brady (1989).
+  J_consequences: '« Décennie perdue » : stagnation du revenu par habitant dans les
+    années 1980.'
+  K_repartition_pertes_gains: Pertes concentrées sur les populations des pays débiteurs
+    ; les banques créancières ont étalé leurs pertes grâce à la tolérance réglementaire.
+  L_lecons_surveillance: Dette souveraine en devises à taux variable et concentration
+    des créances bancaires.
+  severity: 4.7
+  severity_coverage: 0.6
+- id: continental_1984
+  name: Sauvetage de Continental Illinois
+  start_year: 1984
+  end_year: 1984
+  countries:
+  - USA
+  region: Amérique du Nord
+  types:
+  - bancaire
+  classification: non_systemic_crisis
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - pertes sur prêts énergétiques
+  transmission:
+  - retrait des financements de gros
+  sectors:
+  - banques
+  sources:
+  - FDIC (1997), History of the Eighties, ch. 7
+  A_conditions_pre_crise: 7e banque américaine, financée majoritairement par des dépôts
+    de gros non assurés.
+  B_dette_levier: Expansion agressive des prêts au secteur pétrolier.
+  C_environnement_monetaire_budgetaire: Taux élevés.
+  D_valorisations: Chute des prix du pétrole.
+  E_vulnerabilites_bancaires: Créances achetées à Penn Square Bank, faillie en 1982.
+  F_declencheur: Rumeurs de faillite en mai 1984.
+  G_mecanismes_transmission: Ruée électronique des déposants institutionnels.
+  H_contagion_internationale: Limitée.
+  I_reponses_publiques: Garantie de tous les créanciers par la FDIC et nationalisation
+    de fait.
+  J_consequences: Naissance de la doctrine « too big to fail ».
+  K_repartition_pertes_gains: Créanciers non assurés protégés ; actionnaires quasi
+    éliminés.
+  L_lecons_surveillance: Le financement de gros est plus volatil que les dépôts assurés.
+  severity: 1.9
+  severity_coverage: 0.6
+- id: us_sl_1986
+  name: Crise des caisses d'épargne (Savings & Loans)
+  start_year: 1986
+  end_year: 1995
+  countries:
+  - USA
+  region: Amérique du Nord
+  types:
+  - bancaire
+  - immobilier
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1988
+  metrics:
+    output_loss_pct_gdp: 0
+    fiscal_cost_pct_gdp: 3.7
+    equity_drawdown_pct: null
+    equity_index: null
+    status: lv2018_recalled
+  triggers:
+  - déréglementation
+  - chute de l'immobilier régional
+  transmission:
+  - faillites de caisses
+  sectors:
+  - caisses d'épargne
+  - immobilier commercial
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - FDIC (1997), History of the Eighties
+  A_conditions_pre_crise: Caisses spécialisées dans le crédit immobilier à taux fixe,
+    déjà insolvables en valeur de marché après 1980.
+  B_dette_levier: Prise de risque accrue après la déréglementation de 1982.
+  C_environnement_monetaire_budgetaire: Tolérance réglementaire (forbearance).
+  D_valorisations: Bulle de l'immobilier commercial au Texas et dans le Sud-Ouest.
+  E_vulnerabilites_bancaires: Plus de 1 000 caisses en faillite.
+  F_declencheur: Chute du pétrole (1986) et de l'immobilier régional.
+  G_mecanismes_transmission: Pertes en chaîne et épuisement du fonds de garantie FSLIC.
+  H_contagion_internationale: Faible.
+  I_reponses_publiques: Resolution Trust Corporation (1989) pour liquider les actifs.
+  J_consequences: Coût public de l'ordre de 3 à 4 % du PIB.
+  K_repartition_pertes_gains: Contribuables ; acheteurs d'actifs décotés gagnants.
+  L_lecons_surveillance: Retarder la reconnaissance des pertes augmente leur coût
+    final.
+  severity: 4.3
+  severity_coverage: 0.9
+- id: black_monday_1987
+  name: Krach d'octobre 1987 (Black Monday)
+  start_year: 1987
+  end_year: 1987
+  countries:
+  - USA
+  - GBR
+  - JPN
+  - HKG
+  - AUS
+  region: Mondial
+  types:
+  - marché
+  classification: market_stress
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: -33.5
+    equity_index: S&P 500 (août-déc. 1987)
+    status: market_recalled
+  triggers:
+  - stratégies d'assurance de portefeuille
+  transmission:
+  - ventes mécaniques
+  sectors:
+  - marchés actions
+  sources:
+  - Brady Commission (1988), Report of the Presidential Task Force on Market Mechanisms
+  A_conditions_pre_crise: Hausse de plus de 40 % des actions américaines depuis janvier
+    1987.
+  B_dette_levier: Pas de levier systémique identifié.
+  C_environnement_monetaire_budgetaire: Hausse des taux et tensions sur le dollar
+    après les accords du Louvre.
+  D_valorisations: Valorisations élevées.
+  E_vulnerabilites_bancaires: Faible exposition bancaire.
+  F_declencheur: Baisse du 19 octobre (−22,6 % pour le Dow Jones en une séance).
+  G_mecanismes_transmission: Ventes automatiques des programmes d'assurance de portefeuille.
+  H_contagion_internationale: Baisses simultanées sur toutes les grandes places.
+  I_reponses_publiques: La Fed annonce qu'elle fournira la liquidité nécessaire.
+  J_consequences: Pas de récession ; marché revenu à son niveau en 1989.
+  K_repartition_pertes_gains: Pertes de marché temporaires.
+  L_lecons_surveillance: Les stratégies procycliques peuvent créer un krach sans choc
+    fondamental.
+  severity: 3.5
+  severity_coverage: 0.7
+- id: japan_bubble_1990
+  name: Éclatement de la bulle japonaise
+  start_year: 1990
+  end_year: 1996
+  countries:
+  - JPN
+  region: Asie de l'Est
+  types:
+  - actifs
+  - immobilier
+  classification: non_systemic_crisis
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: -80
+    equity_index: Nikkei 225 (1989-2003)
+    status: market_recalled
+  triggers:
+  - resserrement monétaire
+  transmission:
+  - effet richesse
+  - garanties immobilières
+  sectors:
+  - immobilier
+  - banques
+  sources:
+  - Okina, Shirakawa & Shiratsuka (2001), The Asset Price Bubble and Monetary Policy
+  A_conditions_pre_crise: Accords du Plaza (1985) et assouplissement monétaire.
+  B_dette_levier: Crédit garanti par l'immobilier.
+  C_environnement_monetaire_budgetaire: Banque du Japon relève son taux de 2,5 % à
+    6 % en 1989-90.
+  D_valorisations: Nikkei à près de 39 000 points fin 1989.
+  E_vulnerabilites_bancaires: Prêts massifs aux promoteurs et non-banques (jusen).
+  F_declencheur: Hausse des taux et plafonnement du crédit immobilier (1990).
+  G_mecanismes_transmission: Chute des prix des terrains sur quinze ans.
+  H_contagion_internationale: Faible à l'époque.
+  I_reponses_publiques: Report de la reconnaissance des pertes.
+  J_consequences: Stagnation, déflation, crise bancaire de 1997.
+  K_repartition_pertes_gains: Patrimoine des ménages et des entreprises amputé ; épargnants
+    touchés par des taux nuls.
+  L_lecons_surveillance: Bulles financées par le crédit = conséquences longues.
+  severity: 3.8
+  severity_coverage: 0.7
+- id: finland_1991
+  name: Crise bancaire finlandaise
+  start_year: 1991
+  end_year: 1995
+  countries:
+  - FIN
+  region: Europe du Nord
+  types:
+  - bancaire
+  - change
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1991
+    currency: 1993
+  metrics:
+    output_loss_pct_gdp: 70
+    fiscal_cost_pct_gdp: 12.8
+    equity_drawdown_pct: null
+    equity_index: null
+    status: lv2018_recalled
+  triggers:
+  - effondrement des exportations vers l'URSS
+  transmission:
+  - pertes sur crédits
+  sectors:
+  - banques
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Honkapohja (2009), The 1990's financial crises in Nordic countries
+  A_conditions_pre_crise: Libéralisation financière et boom du crédit en devises.
+  B_dette_levier: Crédit en devises aux ménages et entreprises.
+  C_environnement_monetaire_budgetaire: Ancrage du mark finlandais.
+  D_valorisations: Bulle immobilière et boursière.
+  E_vulnerabilites_bancaires: Caisses d'épargne surexposées.
+  F_declencheur: Effondrement du commerce avec l'URSS en 1991.
+  G_mecanismes_transmission: Dévaluation de 1991-92 qui gonfle les dettes en devises.
+  H_contagion_internationale: Vague nordique.
+  I_reponses_publiques: Garantie des banques, fusion des caisses d'épargne.
+  J_consequences: PIB en baisse d'environ 10 % entre 1990 et 1993, chômage proche
+    de 17 %.
+  K_repartition_pertes_gains: Chômage concentré sur les jeunes et l'industrie.
+  L_lecons_surveillance: 'Crédit en devises et choc externe : combinaison destructrice.'
+  severity: 5.2
+  severity_coverage: 0.9
+- id: norway_1991
+  name: Crise bancaire norvégienne
+  start_year: 1991
+  end_year: 1993
+  countries:
+  - NOR
+  region: Europe du Nord
+  types:
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1991
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - choc pétrolier inverse
+  - chute immobilière
+  transmission:
+  - pertes sur crédits
+  sectors:
+  - banques
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Norges Bank (2004), The Norwegian Banking Crisis
+  A_conditions_pre_crise: Libéralisation du crédit au milieu des années 1980.
+  B_dette_levier: Boom du crédit immobilier.
+  C_environnement_monetaire_budgetaire: Taux élevés pour défendre la couronne.
+  D_valorisations: Bulle immobilière.
+  E_vulnerabilites_bancaires: Pertes concentrées sur les grandes banques commerciales.
+  F_declencheur: Chute du pétrole de 1986 puis effondrement immobilier.
+  G_mecanismes_transmission: Pertes sur crédits, nationalisations.
+  H_contagion_internationale: Faisait partie de la vague nordique.
+  I_reponses_publiques: Nationalisation des trois plus grandes banques, actionnaires
+    éliminés.
+  J_consequences: Restructuration rapide et rentable pour l'État à terme.
+  K_repartition_pertes_gains: Actionnaires éliminés plutôt que contribuables.
+  L_lecons_surveillance: 'Résolution rapide : coût final faible.'
+  severity: 3.2
+  severity_coverage: 0.6
+- id: sweden_1991
+  name: Crise bancaire suédoise
+  start_year: 1991
+  end_year: 1995
+  countries:
+  - SWE
+  region: Europe du Nord
+  types:
+  - bancaire
+  - change
+  - immobilier
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1991
+    currency: 1993
+  metrics:
+    output_loss_pct_gdp: 33
+    fiscal_cost_pct_gdp: 3.6
+    equity_drawdown_pct: null
+    equity_index: null
+    status: lv2018_recalled
+  triggers:
+  - hausse des taux
+  - chute immobilière
+  transmission:
+  - pertes sur crédits
+  sectors:
+  - banques
+  - immobilier
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Englund (1999), The Swedish banking crisis
+  A_conditions_pre_crise: Déréglementation du crédit en 1985.
+  B_dette_levier: Crédit immobilier et commercial en forte hausse.
+  C_environnement_monetaire_budgetaire: Couronne ancrée à l'écu ; hausse du taux marginal
+    à 500 % en septembre 1992.
+  D_valorisations: Bulle immobilière.
+  E_vulnerabilites_bancaires: Pertes de crédit de l'ordre de 12 % du PIB.
+  F_declencheur: Hausse des taux réels et réforme fiscale.
+  G_mecanismes_transmission: Pertes sur l'immobilier commercial, faillite de banques.
+  H_contagion_internationale: Crise du SME de 1992.
+  I_reponses_publiques: Garantie générale des créanciers, structures de défaisance
+    (Securum, Retriva).
+  J_consequences: Abandon de l'ancrage, récession de trois ans.
+  K_repartition_pertes_gains: Contribuables partiellement remboursés par la revente
+    des actifs.
+  L_lecons_surveillance: Le « modèle suédois » de bad bank devient une référence.
+  severity: 4.2
+  severity_coverage: 0.9
+- id: erm_1992
+  name: Crise du Système monétaire européen
+  start_year: 1992
+  end_year: 1993
+  countries:
+  - GBR
+  - ITA
+  - SWE
+  - ESP
+  - FRA
+  - IRL
+  region: Europe
+  types:
+  - change
+  classification: systemic_crisis
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - attaques spéculatives
+  transmission:
+  - taux
+  - réserves
+  sectors:
+  - devises
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Eichengreen & Wyplosz (1993), The Unstable EMS
+  A_conditions_pre_crise: Taux élevés en Allemagne après la réunification.
+  B_dette_levier: Hétérogène.
+  C_environnement_monetaire_budgetaire: Ancrages au mark incompatibles avec les cycles
+    nationaux.
+  D_valorisations: Lire et livre surévaluées.
+  E_vulnerabilites_bancaires: Banques nordiques déjà en crise.
+  F_declencheur: Référendum danois et attaques de septembre 1992.
+  G_mecanismes_transmission: Hausses de taux défensives, épuisement des réserves.
+  H_contagion_internationale: Livre, lire, peseta, couronnes, puis franc en 1993.
+  I_reponses_publiques: Sortie de la livre et de la lire (« mercredi noir »), élargissement
+    des marges à ±15 % en 1993.
+  J_consequences: Reprise au Royaume-Uni après la sortie.
+  K_repartition_pertes_gains: Gains pour les fonds spéculatifs, pertes de réserves
+    pour les banques centrales.
+  L_lecons_surveillance: Un ancrage sans convergence des politiques est vulnérable.
+  severity: 3.8
+  severity_coverage: 0.6
+- id: bond_massacre_1994
+  name: Krach obligataire de 1994
+  start_year: 1994
+  end_year: 1994
+  countries:
+  - USA
+  - DEU
+  - GBR
+  - FRA
+  region: Mondial
+  types:
+  - marché
+  - taux
+  classification: market_stress
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - hausse surprise des taux de la Fed
+  transmission:
+  - levier obligataire
+  sectors:
+  - obligations
+  - fonds
+  sources:
+  - Borio & McCauley (1996), BIS Economic Papers 44
+  A_conditions_pre_crise: Taux bas en 1993 et positions à levier sur les obligations.
+  B_dette_levier: Levier des fonds spéculatifs.
+  C_environnement_monetaire_budgetaire: La Fed relève ses taux de 3 % à 6 % en 1994.
+  D_valorisations: Obligations chères.
+  E_vulnerabilites_bancaires: Pertes de trading.
+  F_declencheur: Hausse de février 1994.
+  G_mecanismes_transmission: Désendettement des fonds, hausse des taux longs mondiaux.
+  H_contagion_internationale: Marchés obligataires européens ; Mexique.
+  I_reponses_publiques: Aucune intervention spécifique.
+  J_consequences: Faillite du comté d'Orange (décembre 1994).
+  K_repartition_pertes_gains: Investisseurs à levier.
+  L_lecons_surveillance: La duration à levier transmet les chocs de taux.
+  severity: 3.0
+  severity_coverage: 0.6
+- id: mexico_1994
+  name: Crise tequila (Mexique)
+  start_year: 1994
+  end_year: 1996
+  countries:
+  - MEX
+  region: Amérique latine
+  types:
+  - change
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1994
+    currency: 1995
+  metrics:
+    output_loss_pct_gdp: 14
+    fiscal_cost_pct_gdp: 19.3
+    equity_drawdown_pct: null
+    equity_index: null
+    status: lv2018_recalled
+  triggers:
+  - dévaluation
+  - chocs politiques
+  transmission:
+  - dette publique en dollars
+  sectors:
+  - banques
+  - souverain
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Sachs, Tornell & Velasco (1996), The Mexican peso crisis
+  A_conditions_pre_crise: Privatisations bancaires et boom du crédit après 1991.
+  B_dette_levier: Tesobonos (dette publique indexée sur le dollar) à court terme.
+  C_environnement_monetaire_budgetaire: Bande de change étroite, hausse des taux américains.
+  D_valorisations: Peso surévalué, déficit courant de 7 % du PIB.
+  E_vulnerabilites_bancaires: Crédit en forte hausse, supervision faible.
+  F_declencheur: Dévaluation de décembre 1994.
+  G_mecanismes_transmission: Impossibilité de refinancer les tesobonos, crise bancaire.
+  H_contagion_internationale: Effet tequila sur l'Argentine et le Brésil.
+  I_reponses_publiques: Paquet États-Unis-FMI d'environ 50 Md USD, programme Fobaproa
+    pour les banques.
+  J_consequences: PIB −6,3 % en 1995.
+  K_repartition_pertes_gains: Coût budgétaire élevé du sauvetage bancaire.
+  L_lecons_surveillance: Dette publique courte indexée sur le dollar = risque de liquidité
+    souveraine.
+  severity: 3.9
+  severity_coverage: 0.9
+- id: argentina_1995
+  name: Contagion tequila en Argentine
+  start_year: 1995
+  end_year: 1995
+  countries:
+  - ARG
+  region: Amérique latine
+  types:
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1995
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - contagion
+  transmission:
+  - fuite des dépôts
+  sectors:
+  - banques
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  A_conditions_pre_crise: Currency board (convertibilité) depuis 1991.
+  B_dette_levier: Dépendance aux capitaux étrangers.
+  C_environnement_monetaire_budgetaire: Pas de prêteur en dernier ressort (currency
+    board).
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Petites banques provinciales fragiles.
+  F_declencheur: Contagion de la crise mexicaine.
+  G_mecanismes_transmission: Retrait d'environ 18 % des dépôts.
+  H_contagion_internationale: —
+  I_reponses_publiques: Fonds fiduciaires de restructuration, garantie des dépôts.
+  J_consequences: Récession en 1995.
+  K_repartition_pertes_gains: Fusion ou fermeture de nombreuses petites banques.
+  L_lecons_surveillance: Un currency board limite les outils de crise.
+  severity: 2.9
+  severity_coverage: 0.6
+- id: indonesia_1997
+  name: Crise asiatique — Indonésie
+  start_year: 1997
+  end_year: 2001
+  countries:
+  - IDN
+  region: Asie de l'Est
+  types:
+  - change
+  - bancaire
+  - politique
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1997
+    currency: 1997
+    sovereign: 1999
+  metrics:
+    output_loss_pct_gdp: 69
+    fiscal_cost_pct_gdp: 56.8
+    equity_drawdown_pct: null
+    equity_index: null
+    status: lv2018_recalled
+  triggers:
+  - contagion
+  transmission:
+  - bilans en devises
+  - fuite des dépôts
+  sectors:
+  - banques
+  - conglomérats
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Radelet & Sachs (1998)
+  A_conditions_pre_crise: Croissance forte, conglomérats liés au pouvoir.
+  B_dette_levier: Dette privée externe non couverte.
+  C_environnement_monetaire_budgetaire: Bande de change, gouvernance faible.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Prêts connectés, fermeture de 16 banques en novembre
+    1997.
+  F_declencheur: Contagion thaïlandaise.
+  G_mecanismes_transmission: Roupie divisée par six, ruées bancaires.
+  H_contagion_internationale: Crise asiatique.
+  I_reponses_publiques: Programmes FMI, recapitalisation publique (IBRA).
+  J_consequences: PIB −13 % en 1998, chute de Suharto.
+  K_repartition_pertes_gains: Pauvreté en forte hausse ; coût budgétaire parmi les
+    plus élevés de la base L&V.
+  L_lecons_surveillance: La fermeture de banques sans garantie des dépôts déclenche
+    les ruées.
+  severity: 5.9
+  severity_coverage: 0.9
+- id: japan_banking_1997
+  name: Crise bancaire japonaise
+  start_year: 1997
+  end_year: 2001
+  countries:
+  - JPN
+  region: Asie de l'Est
+  types:
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1997
+  metrics:
+    output_loss_pct_gdp: 45
+    fiscal_cost_pct_gdp: 14
+    equity_drawdown_pct: null
+    equity_index: null
+    status: lv2018_recalled
+  triggers:
+  - faillites de grandes institutions
+  transmission:
+  - crise du crédit
+  sectors:
+  - banques
+  - assureurs
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Hoshi & Kashyap (2004), Japan's Financial Crisis and Economic Stagnation
+  A_conditions_pre_crise: Créances douteuses non reconnues depuis 1991.
+  B_dette_levier: Entreprises zombies maintenues par les banques.
+  C_environnement_monetaire_budgetaire: Taux proches de zéro, hausse de la TVA en
+    1997.
+  D_valorisations: Immobilier toujours en baisse.
+  E_vulnerabilites_bancaires: Insuffisance massive de fonds propres.
+  F_declencheur: Faillites de Sanyo Securities, Hokkaido Takushoku et Yamaichi (novembre
+    1997).
+  G_mecanismes_transmission: Prime « Japon » sur le financement interbancaire, contraction
+    du crédit.
+  H_contagion_internationale: Coïncide avec la crise asiatique.
+  I_reponses_publiques: Recapitalisations publiques (1998, 1999), nationalisation
+    de LTCB et NCB.
+  J_consequences: Décennie perdue prolongée, taux zéro puis QE (2001).
+  K_repartition_pertes_gains: Contribuables, épargnants.
+  L_lecons_surveillance: Le coût de l'attente ; nécessité d'un régime de résolution.
+  severity: 4.7
+  severity_coverage: 0.9
+- id: korea_1997
+  name: Crise asiatique — Corée du Sud
+  start_year: 1997
+  end_year: 1998
+  countries:
+  - KOR
+  region: Asie de l'Est
+  types:
+  - change
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1997
+    currency: 1998
+  metrics:
+    output_loss_pct_gdp: 50
+    fiscal_cost_pct_gdp: 31.2
+    equity_drawdown_pct: null
+    equity_index: null
+    status: lv2018_recalled
+  triggers:
+  - contagion
+  - faillites de chaebols
+  transmission:
+  - refinancement court terme
+  sectors:
+  - banques
+  - chaebols
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Radelet & Sachs (1998)
+  A_conditions_pre_crise: Chaebols très endettés, ouverture financière à court terme.
+  B_dette_levier: Dette extérieure courte des banques.
+  C_environnement_monetaire_budgetaire: Won géré, entrée dans l'OCDE en 1996.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Prêts aux chaebols peu rentables.
+  F_declencheur: Faillites de Hanbo et Kia, puis contagion.
+  G_mecanismes_transmission: Non-renouvellement des lignes interbancaires.
+  H_contagion_internationale: Crise asiatique.
+  I_reponses_publiques: Programme FMI de 57 Md USD, rééchelonnement coordonné des
+    prêts bancaires.
+  J_consequences: PIB −5,1 % en 1998, puis reprise rapide.
+  K_repartition_pertes_gains: Restructuration des chaebols, chômage.
+  L_lecons_surveillance: Le refinancement interbancaire court est le maillon faible.
+  severity: 4.7
+  severity_coverage: 0.9
+- id: malaysia_1997
+  name: Crise asiatique — Malaisie
+  start_year: 1997
+  end_year: 1999
+  countries:
+  - MYS
+  region: Asie de l'Est
+  types:
+  - change
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1997
+    currency: 1998
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - contagion
+  transmission:
+  - marché boursier
+  - crédit
+  sectors:
+  - banques
+  - actions
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Kaplan & Rodrik (2001), Did the Malaysian capital controls work?
+  A_conditions_pre_crise: Boom boursier et du crédit.
+  B_dette_levier: Crédit domestique élevé, dette externe plus faible.
+  C_environnement_monetaire_budgetaire: Ringgit géré.
+  D_valorisations: Bourse très valorisée.
+  E_vulnerabilites_bancaires: Prêts pour achats d'actions.
+  F_declencheur: Contagion thaïlandaise.
+  G_mecanismes_transmission: Chute boursière et des garanties.
+  H_contagion_internationale: Crise asiatique.
+  I_reponses_publiques: Contrôle des capitaux et ancrage en septembre 1998, sans programme
+    FMI.
+  J_consequences: Récession en 1998 puis reprise.
+  K_repartition_pertes_gains: —
+  L_lecons_surveillance: Le contrôle des capitaux comme outil de crise reste débattu.
+  severity: 3.2
+  severity_coverage: 0.6
+- id: thailand_1997
+  name: Crise asiatique — Thaïlande
+  start_year: 1997
+  end_year: 2000
+  countries:
+  - THA
+  region: Asie de l'Est
+  types:
+  - change
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1997
+    currency: 1997
+  metrics:
+    output_loss_pct_gdp: 109
+    fiscal_cost_pct_gdp: 43.8
+    equity_drawdown_pct: null
+    equity_index: null
+    status: lv2018_recalled
+  triggers:
+  - attaque contre le baht
+  transmission:
+  - bilans en devises
+  sectors:
+  - banques
+  - sociétés financières
+  - immobilier
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Radelet & Sachs (1998), The East Asian Financial Crisis
+  A_conditions_pre_crise: Croissance forte, ancrage au dollar, ouverture du compte
+    de capital (BIBF).
+  B_dette_levier: Dette extérieure à court terme en dollars.
+  C_environnement_monetaire_budgetaire: Ancrage de facto au dollar, dollar en hausse
+    après 1995.
+  D_valorisations: Bulle immobilière et boursière à Bangkok.
+  E_vulnerabilites_bancaires: Sociétés financières exposées à l'immobilier.
+  F_declencheur: Flottement du baht le 2 juillet 1997.
+  G_mecanismes_transmission: Dévaluation, faillites, fermeture de 56 sociétés financières.
+  H_contagion_internationale: Point de départ de la crise asiatique.
+  I_reponses_publiques: Programme FMI (août 1997), restructuration bancaire.
+  J_consequences: PIB −7,6 % en 1998.
+  K_repartition_pertes_gains: Pertes massives pour les emprunteurs en dollars et les
+    salariés.
+  L_lecons_surveillance: Dette courte en devises et ancrage fixe.
+  severity: 6.2
+  severity_coverage: 0.9
+- id: ecuador_1998
+  name: Crise équatorienne et dollarisation
+  start_year: 1998
+  end_year: 2000
+  countries:
+  - ECU
+  region: Amérique latine
+  types:
+  - bancaire
+  - souveraine
+  - change
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1998
+    sovereign: 1999
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - El Niño
+  - chute du pétrole
+  transmission:
+  - gel des dépôts
+  sectors:
+  - banques
+  - souverain
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  A_conditions_pre_crise: Choc climatique El Niño et chute du pétrole.
+  B_dette_levier: Dette publique élevée.
+  C_environnement_monetaire_budgetaire: Garantie générale des dépôts.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Banques insolvables.
+  F_declencheur: Faillites bancaires en série.
+  G_mecanismes_transmission: Gel des dépôts (1999), hyperdépréciation du sucre.
+  H_contagion_internationale: Faible.
+  I_reponses_publiques: Défaut sur les obligations Brady (1999), dollarisation (2000).
+  J_consequences: PIB −6 % en 1999.
+  K_repartition_pertes_gains: Épargnants dont les dépôts ont été convertis à un taux
+    défavorable.
+  L_lecons_surveillance: Crise jumelle bancaire-souveraine.
+  severity: 3.2
+  severity_coverage: 0.6
+- id: ltcm_1998
+  name: Quasi-faillite de LTCM
+  start_year: 1998
+  end_year: 1998
+  countries:
+  - USA
+  region: Mondial
+  types:
+  - fonds
+  - liquidité
+  classification: non_systemic_crisis
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - défaut russe
+  transmission:
+  - levier
+  - ventes forcées
+  sectors:
+  - fonds spéculatifs
+  - banques
+  sources:
+  - President's Working Group (1999), Hedge Funds, Leverage, and the Lessons of LTCM
+  A_conditions_pre_crise: Fonds de convergence de 125 Md USD d'actifs pour moins de
+    5 Md de capital.
+  B_dette_levier: Levier de l'ordre de 25 fois, plus de 1 000 Md de notionnel en dérivés.
+  C_environnement_monetaire_budgetaire: —
+  D_valorisations: Primes de liquidité très comprimées.
+  E_vulnerabilites_bancaires: Grandes banques contreparties.
+  F_declencheur: Écartement des spreads après le défaut russe.
+  G_mecanismes_transmission: Risque de liquidation forcée de positions concentrées.
+  H_contagion_internationale: Marchés obligataires mondiaux.
+  I_reponses_publiques: Recapitalisation privée par 14 banques, coordonnée par la
+    Fed de New York ; baisses de taux.
+  J_consequences: Liquidation ordonnée du fonds.
+  K_repartition_pertes_gains: Associés et actionnaires bancaires.
+  L_lecons_surveillance: Un acteur non bancaire peut devenir systémique par ses contreparties.
+  severity: 3.6
+  severity_coverage: 0.6
+- id: russia_1998
+  name: Défaut russe
+  start_year: 1998
+  end_year: 1999
+  countries:
+  - RUS
+  region: Europe de l'Est
+  types:
+  - souveraine
+  - change
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 1998
+    currency: 1998
+    sovereign: 1998
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - défaut sur la dette domestique
+  transmission:
+  - fuite vers la qualité
+  - levier
+  sectors:
+  - souverain
+  - banques
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Kharas, Pinto & Ulatov (2001)
+  A_conditions_pre_crise: Déficits budgétaires chroniques, chute du pétrole.
+  B_dette_levier: Dette domestique courte (GKO) très rémunérée.
+  C_environnement_monetaire_budgetaire: Ancrage glissant du rouble.
+  D_valorisations: Rendements des GKO supérieurs à 50 %.
+  E_vulnerabilites_bancaires: Banques exposées aux GKO et aux contrats à terme sur
+    le rouble.
+  F_declencheur: Défaut et dévaluation du 17 août 1998.
+  G_mecanismes_transmission: Faillites bancaires, gel des contrats de change.
+  H_contagion_internationale: Élargissement mondial des spreads, chute de LTCM, crise
+    brésilienne.
+  I_reponses_publiques: Moratoire, restructuration de la dette.
+  J_consequences: Rouble divisé par trois, inflation à 85 % en 1998.
+  K_repartition_pertes_gains: Épargnants et investisseurs étrangers.
+  L_lecons_surveillance: Un défaut d'un pays moyen peut déclencher une fuite mondiale
+    vers la qualité.
+  severity: 3.0
+  severity_coverage: 0.6
+- id: brazil_1999
+  name: Crise du real
+  start_year: 1999
+  end_year: 1999
+  countries:
+  - BRA
+  region: Amérique latine
+  types:
+  - change
+  classification: non_systemic_crisis
+  laeven_valencia:
+    currency: 1999
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - contagion russe
+  transmission:
+  - fuite des capitaux
+  sectors:
+  - devises
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  A_conditions_pre_crise: Plan Real, ancrage glissant.
+  B_dette_levier: Dette publique indexée sur les taux courts.
+  C_environnement_monetaire_budgetaire: Taux très élevés pour défendre le real.
+  D_valorisations: Real surévalué.
+  E_vulnerabilites_bancaires: Système bancaire relativement solide.
+  F_declencheur: Moratoire de l'État de Minas Gerais et fuite de capitaux.
+  G_mecanismes_transmission: Flottement du real en janvier 1999.
+  H_contagion_internationale: Argentine.
+  I_reponses_publiques: Programme FMI, ciblage d'inflation.
+  J_consequences: Récession limitée.
+  K_repartition_pertes_gains: —
+  L_lecons_surveillance: Une sortie d'ancrage réussie est possible avec un nouveau
+    cadre crédible.
+  severity: 1.9
+  severity_coverage: 0.6
+- id: dotcom_2000
+  name: Éclatement de la bulle Internet
+  start_year: 2000
+  end_year: 2002
+  countries:
+  - USA
+  region: Mondial
+  types:
+  - actifs
+  classification: non_systemic_crisis
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: -78
+    equity_index: Nasdaq Composite (2000-02)
+    status: market_recalled
+  triggers:
+  - valorisations
+  - hausse des taux
+  transmission:
+  - effet richesse
+  - investissement
+  sectors:
+  - technologie
+  - télécoms
+  sources:
+  - Shiller (2000), Irrational Exuberance
+  - NBER
+  A_conditions_pre_crise: Diffusion d'Internet et forte hausse de la productivité.
+  B_dette_levier: Levier limité sauf télécoms.
+  C_environnement_monetaire_budgetaire: Fed relève ses taux de 4,75 % à 6,5 % (1999-2000).
+  D_valorisations: CAPE du S&P 500 au-delà de 40.
+  E_vulnerabilites_bancaires: Exposition limitée, sauf crédits aux télécoms.
+  F_declencheur: Pic de mars 2000.
+  G_mecanismes_transmission: Chute de l'investissement technologique, récession légère
+    de 2001.
+  H_contagion_internationale: Marchés mondiaux, Europe des télécoms.
+  I_reponses_publiques: Baisse des taux de 6,5 % à 1 %.
+  J_consequences: Pas de crise bancaire ; taux bas ensuite nourrissant la bulle immobilière.
+  K_repartition_pertes_gains: Investisseurs individuels tardifs ; fondateurs et premiers
+    investisseurs gagnants.
+  L_lecons_surveillance: 'Bulle d''actions sans crédit : coût réel plus limité qu''une
+    bulle de crédit — parallèle direct avec l''IA en 2026.'
+  severity: 4.9
+  severity_coverage: 0.7
+- id: turkey_2000
+  name: Crise turque 2000-2001
+  start_year: 2000
+  end_year: 2001
+  countries:
+  - TUR
+  region: Europe / Moyen-Orient
+  types:
+  - bancaire
+  - change
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 2000
+    currency: 2001
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: 32
+    equity_drawdown_pct: null
+    equity_index: null
+    status: lv2018_recalled
+  triggers:
+  - crise de liquidité interbancaire
+  transmission:
+  - taux
+  sectors:
+  - banques publiques
+  - souverain
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  A_conditions_pre_crise: Programme de désinflation avec ancrage glissant (1999).
+  B_dette_levier: Banques gorgées de titres publics financés à court terme.
+  C_environnement_monetaire_budgetaire: Ancrage glissant.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Banques publiques avec pertes cachées (« duty losses
+    »).
+  F_declencheur: Crise interbancaire de novembre 2000, conflit politique de février
+    2001.
+  G_mecanismes_transmission: Taux overnight à plusieurs milliers de %, flottement
+    de la livre.
+  H_contagion_internationale: Faible.
+  I_reponses_publiques: Programme FMI, restructuration bancaire (BRSA), loi d'indépendance
+    de la banque centrale.
+  J_consequences: PIB −5,7 % en 2001.
+  K_repartition_pertes_gains: Coût budgétaire élevé.
+  L_lecons_surveillance: Banques publiques comme passifs conditionnels de l'État.
+  severity: 3.7
+  severity_coverage: 0.7
+- id: argentina_2001
+  name: Crise et défaut argentins
+  start_year: 2001
+  end_year: 2005
+  countries:
+  - ARG
+  region: Amérique latine
+  types:
+  - souveraine
+  - bancaire
+  - change
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 2001
+    currency: 2002
+    sovereign: 2001
+  metrics:
+    output_loss_pct_gdp: 71
+    fiscal_cost_pct_gdp: 9.6
+    equity_drawdown_pct: null
+    equity_index: null
+    status: lv2018_recalled
+  triggers:
+  - perte d'accès au marché
+  transmission:
+  - gel des dépôts
+  - dévaluation
+  sectors:
+  - souverain
+  - banques
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Reinhart & Rogoff (2009), This Time Is Different
+  A_conditions_pre_crise: Currency board depuis 1991, récession depuis 1998.
+  B_dette_levier: Dette publique en dollars de l'ordre de 50 % du PIB.
+  C_environnement_monetaire_budgetaire: Pas de politique monétaire autonome.
+  D_valorisations: Peso surévalué après la dévaluation brésilienne.
+  E_vulnerabilites_bancaires: Banques détenant beaucoup de dette publique.
+  F_declencheur: Suspension du FMI en décembre 2001, corralito.
+  G_mecanismes_transmission: Gel des dépôts, émeutes, défaut sur environ 95 Md USD.
+  H_contagion_internationale: Uruguay 2002.
+  I_reponses_publiques: Fin de la convertibilité, pesification asymétrique, restructuration
+    de 2005.
+  J_consequences: PIB −10,9 % en 2002, pauvreté au-delà de 50 %.
+  K_repartition_pertes_gains: Classes moyennes épargnantes en dollars ; fonds vautours
+    ensuite.
+  L_lecons_surveillance: Le currency board ne protège pas d'un déséquilibre budgétaire.
+  severity: 5.1
+  severity_coverage: 0.9
+- id: uruguay_2002
+  name: Crise bancaire uruguayenne
+  start_year: 2002
+  end_year: 2005
+  countries:
+  - URY
+  region: Amérique latine
+  types:
+  - bancaire
+  - change
+  - souveraine
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 2002
+    currency: 2002
+    sovereign: 2002
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - contagion argentine
+  transmission:
+  - fuite des dépôts
+  sectors:
+  - banques
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  A_conditions_pre_crise: Place financière régionale, dépôts argentins.
+  B_dette_levier: Dollarisation des dépôts et des prêts.
+  C_environnement_monetaire_budgetaire: Bande de change.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Dépendance aux déposants non-résidents.
+  F_declencheur: Corralito argentin.
+  G_mecanismes_transmission: Retrait de 45 % des dépôts.
+  H_contagion_internationale: —
+  I_reponses_publiques: Congé bancaire, échange de dette volontaire (2003).
+  J_consequences: PIB −7,7 % en 2002.
+  K_repartition_pertes_gains: —
+  L_lecons_surveillance: Un échange de dette volontaire et précoce limite les dégâts.
+  severity: 3.4
+  severity_coverage: 0.6
+- id: gfc_us_2007
+  name: Crise des subprimes et grande crise financière
+  start_year: 2007
+  end_year: 2009
+  countries:
+  - USA
+  region: Mondial
+  types:
+  - bancaire
+  - immobilier
+  - systémique
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 2007
+  metrics:
+    output_loss_pct_gdp: 31
+    fiscal_cost_pct_gdp: 4.5
+    equity_drawdown_pct: -56.8
+    equity_index: S&P 500 (oct. 2007-mars 2009)
+    status: lv2018_recalled
+  triggers:
+  - chute de l'immobilier
+  - faillite de Lehman
+  transmission:
+  - titrisation
+  - financement de gros
+  - ventes forcées
+  sectors:
+  - banques
+  - banques d'investissement
+  - immobilier
+  - assurance
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Financial Crisis Inquiry Commission (2011)
+  A_conditions_pre_crise: Taux bas après 2001, excédents d'épargne asiatiques.
+  B_dette_levier: Dette des ménages à près de 100 % du PIB ; levier des banques d'investissement
+    supérieur à 30.
+  C_environnement_monetaire_budgetaire: Taux directeurs à 1 % en 2003-04, puis hausses
+    à 5,25 %.
+  D_valorisations: Prix immobiliers en hausse de plus de 80 % (1997-2006).
+  E_vulnerabilites_bancaires: Système bancaire parallèle financé à court terme, produits
+    structurés.
+  F_declencheur: Défauts subprime (2007), faillite de Lehman Brothers (15 septembre
+    2008).
+  G_mecanismes_transmission: Gel du marché monétaire, ventes forcées, chute du crédit.
+  H_contagion_internationale: Banques européennes, commerce mondial (−12 % en 2009).
+  I_reponses_publiques: TARP, QE, garanties, lignes de swap, plans de relance du G20.
+  J_consequences: Grande récession, chômage US à 10 %.
+  K_repartition_pertes_gains: Propriétaires saisis et salariés ; détenteurs d'actifs
+    gagnants après le QE.
+  L_lecons_surveillance: Surveiller l'intermédiation non bancaire, le financement
+    de gros et la titrisation.
+  severity: 6.4
+  severity_coverage: 1.0
+- id: uk_2007
+  name: Crise bancaire britannique (Northern Rock, RBS, Lloyds)
+  start_year: 2007
+  end_year: 2011
+  countries:
+  - GBR
+  region: Europe
+  types:
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 2007
+  metrics:
+    output_loss_pct_gdp: 25
+    fiscal_cost_pct_gdp: 8.8
+    equity_drawdown_pct: null
+    equity_index: null
+    status: lv2018_recalled
+  triggers:
+  - gel du marché monétaire
+  transmission:
+  - financement de gros
+  sectors:
+  - banques
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Bank of England (2009)
+  A_conditions_pre_crise: Boom immobilier et du crédit.
+  B_dette_levier: Bilans bancaires de plus de 4 fois le PIB.
+  C_environnement_monetaire_budgetaire: —
+  D_valorisations: Immobilier cher.
+  E_vulnerabilites_bancaires: Northern Rock financé par titrisation.
+  F_declencheur: Ruée sur Northern Rock (septembre 2007).
+  G_mecanismes_transmission: Pertes et faillites de RBS et HBOS.
+  H_contagion_internationale: Mondiale.
+  I_reponses_publiques: Nationalisation et recapitalisations, QE de la BoE.
+  J_consequences: Récession profonde.
+  K_repartition_pertes_gains: Contribuables.
+  L_lecons_surveillance: Taille du système bancaire relative à l'État.
+  severity: 4.2
+  severity_coverage: 0.9
+- id: eme_europe_2008
+  name: Crise de l'Europe émergente (Lettonie, Hongrie, Ukraine)
+  start_year: 2008
+  end_year: 2010
+  countries:
+  - LVA
+  - HUN
+  - UKR
+  region: Europe de l'Est
+  types:
+  - bancaire
+  - change
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 2008
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - arrêt des flux de capitaux
+  transmission:
+  - prêts en devises
+  sectors:
+  - banques
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Vienna Initiative (2009)
+  A_conditions_pre_crise: Convergence rapide financée par les banques mères occidentales.
+  B_dette_levier: Prêts hypothécaires en francs suisses et en euros.
+  C_environnement_monetaire_budgetaire: Ancrages (Lettonie).
+  D_valorisations: Bulles immobilières baltes.
+  E_vulnerabilites_bancaires: Filiales de banques autrichiennes, suédoises, italiennes.
+  F_declencheur: Arrêt des financements après Lehman.
+  G_mecanismes_transmission: Dévaluations (Hongrie, Ukraine), dévaluation interne
+    (Lettonie).
+  H_contagion_internationale: Banques mères occidentales.
+  I_reponses_publiques: Programmes FMI-UE, Initiative de Vienne (maintien de l'exposition
+    des banques mères).
+  J_consequences: PIB letton −14 % en 2009.
+  K_repartition_pertes_gains: Ménages endettés en devises.
+  L_lecons_surveillance: Prêts en devises aux ménages.
+  severity: 4.0
+  severity_coverage: 0.6
+- id: europe_banks_2008
+  name: Crises bancaires d'Europe continentale (Fortis, Dexia, Hypo Real Estate)
+  start_year: 2008
+  end_year: 2012
+  countries:
+  - DEU
+  - BEL
+  - NLD
+  - FRA
+  - AUT
+  - LUX
+  region: Europe
+  types:
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 2008
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - exposition aux actifs américains
+  transmission:
+  - financement en dollars
+  sectors:
+  - banques
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - McGuire & von Peter (2009), The US dollar shortage in global banking, BIS QR
+  A_conditions_pre_crise: Banques européennes acheteuses de produits structurés américains.
+  B_dette_levier: Besoin de financement en dollars de plusieurs milliers de Md.
+  C_environnement_monetaire_budgetaire: —
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Financement court en dollars d'actifs longs.
+  F_declencheur: Faillite de Lehman.
+  G_mecanismes_transmission: Pénurie de dollars, nationalisations.
+  H_contagion_internationale: Transatlantique.
+  I_reponses_publiques: Lignes de swap Fed-BCE, recapitalisations nationales.
+  J_consequences: Sauvetages de Fortis, Dexia, HRE, IKB.
+  K_repartition_pertes_gains: Contribuables nationaux.
+  L_lecons_surveillance: Disparité de devises dans les bilans bancaires.
+  severity: 4.2
+  severity_coverage: 0.6
+- id: iceland_2008
+  name: Effondrement bancaire islandais
+  start_year: 2008
+  end_year: 2011
+  countries:
+  - ISL
+  region: Europe
+  types:
+  - bancaire
+  - change
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 2008
+    currency: 2008
+  metrics:
+    output_loss_pct_gdp: 43
+    fiscal_cost_pct_gdp: 44.2
+    equity_drawdown_pct: -95
+    equity_index: OMX Iceland 15
+    status: lv2018_recalled
+  triggers:
+  - gel du financement
+  transmission:
+  - change
+  sectors:
+  - banques
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  A_conditions_pre_crise: Trois banques avec un bilan d'environ 10 fois le PIB.
+  B_dette_levier: Prêts en devises aux ménages.
+  C_environnement_monetaire_budgetaire: Taux élevés, carry trade sur la couronne.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Financement de marché et dépôts en ligne étrangers (Icesave).
+  F_declencheur: Faillite de Lehman.
+  G_mecanismes_transmission: Faillite des trois banques en une semaine.
+  H_contagion_internationale: Déposants britanniques et néerlandais.
+  I_reponses_publiques: Contrôle des capitaux, scission banques domestiques / étrangères,
+    créanciers non protégés.
+  J_consequences: Couronne en chute, reprise ensuite.
+  K_repartition_pertes_gains: Créanciers étrangers ; ménages endettés en devises.
+  L_lecons_surveillance: Une banque trop grande pour être sauvée.
+  severity: 6.1
+  severity_coverage: 1.0
+- id: ireland_2008
+  name: Crise bancaire irlandaise
+  start_year: 2008
+  end_year: 2013
+  countries:
+  - IRL
+  region: Europe
+  types:
+  - bancaire
+  - immobilier
+  - souveraine
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 2008
+  metrics:
+    output_loss_pct_gdp: 106
+    fiscal_cost_pct_gdp: 37.6
+    equity_drawdown_pct: null
+    equity_index: null
+    status: lv2018_recalled
+  triggers:
+  - chute immobilière
+  transmission:
+  - garantie bancaire générale
+  sectors:
+  - banques
+  - immobilier
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  A_conditions_pre_crise: Boom immobilier dans la zone euro à taux bas.
+  B_dette_levier: Crédit bancaire financé par le marché interbancaire européen.
+  C_environnement_monetaire_budgetaire: Taux BCE inadaptés au cycle irlandais.
+  D_valorisations: Bulle immobilière.
+  E_vulnerabilites_bancaires: Anglo Irish Bank surexposée aux promoteurs.
+  F_declencheur: Gel du financement en 2008.
+  G_mecanismes_transmission: Garantie générale du passif bancaire (septembre 2008)
+    qui transfère le risque à l'État.
+  H_contagion_internationale: Crise de la zone euro.
+  I_reponses_publiques: NAMA (bad bank), programme UE-FMI (2010).
+  J_consequences: Dette publique de 25 % à plus de 110 % du PIB.
+  K_repartition_pertes_gains: Contribuables ; créanciers seniors protégés.
+  L_lecons_surveillance: Une garantie générale lie les sorts de l'État et des banques.
+  severity: 6.4
+  severity_coverage: 0.9
+- id: spain_2008
+  name: Crise bancaire espagnole
+  start_year: 2008
+  end_year: 2014
+  countries:
+  - ESP
+  region: Europe
+  types:
+  - bancaire
+  - immobilier
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 2008
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - chute immobilière
+  transmission:
+  - caisses d'épargne
+  sectors:
+  - cajas
+  - immobilier
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  A_conditions_pre_crise: Boom immobilier de 1997 à 2007.
+  B_dette_levier: Crédit aux promoteurs.
+  C_environnement_monetaire_budgetaire: Taux BCE bas.
+  D_valorisations: Bulle immobilière.
+  E_vulnerabilites_bancaires: Cajas sous influence politique.
+  F_declencheur: Retournement immobilier.
+  G_mecanismes_transmission: Pertes, fusions de cajas.
+  H_contagion_internationale: Zone euro.
+  I_reponses_publiques: FROB, programme européen de 2012 pour les banques, SAREB.
+  J_consequences: Chômage au-delà de 25 %.
+  K_repartition_pertes_gains: Jeunes et salariés précaires.
+  L_lecons_surveillance: Gouvernance des banques publiques ou mutualistes.
+  severity: 3.8
+  severity_coverage: 0.6
+- id: dubai_2009
+  name: Moratoire de Dubai World
+  start_year: 2009
+  end_year: 2010
+  countries:
+  - ARE
+  region: Moyen-Orient
+  types:
+  - entreprise publique
+  - immobilier
+  classification: non_systemic_crisis
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - demande de moratoire
+  transmission:
+  - spreads
+  sectors:
+  - immobilier
+  - conglomérats publics
+  sources:
+  - IMF Article IV UAE (2010)
+  A_conditions_pre_crise: Boom immobilier à Dubaï.
+  B_dette_levier: Dette des entreprises liées à l'État.
+  C_environnement_monetaire_budgetaire: Ancrage au dollar.
+  D_valorisations: Bulle immobilière.
+  E_vulnerabilites_bancaires: Banques régionales exposées.
+  F_declencheur: Demande de moratoire sur 26 Md USD (novembre 2009).
+  G_mecanismes_transmission: Hausse des spreads régionaux.
+  H_contagion_internationale: Limitée.
+  I_reponses_publiques: Soutien d'Abou Dhabi, restructuration.
+  J_consequences: Restructuration ordonnée.
+  K_repartition_pertes_gains: Créanciers.
+  L_lecons_surveillance: Garanties implicites des entités publiques.
+  severity: 2.1
+  severity_coverage: 0.6
+- id: eurozone_2010
+  name: Crise des dettes souveraines de la zone euro
+  start_year: 2010
+  end_year: 2012
+  countries:
+  - GRC
+  - IRL
+  - PRT
+  - ESP
+  - ITA
+  - CYP
+  region: Europe
+  types:
+  - souveraine
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: -45
+    equity_index: Euro Stoxx Banks (2011)
+    status: market_recalled
+  triggers:
+  - révision du déficit grec
+  transmission:
+  - boucle États-banques
+  - spreads
+  sectors:
+  - souverains
+  - banques
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  - Lane (2012), The European Sovereign Debt Crisis, JEP
+  A_conditions_pre_crise: Convergence des taux à l'entrée dans l'euro, déficits courants
+    au Sud.
+  B_dette_levier: Dettes publiques élevées (Grèce, Italie) ou dettes privées transférées
+    (Irlande, Espagne).
+  C_environnement_monetaire_budgetaire: Pas de prêteur en dernier ressort souverain
+    jusqu'en 2012.
+  D_valorisations: Spreads souverains quasi nuls avant 2008.
+  E_vulnerabilites_bancaires: Banques détenant la dette de leur propre État.
+  F_declencheur: Révision du déficit grec (octobre 2009).
+  G_mecanismes_transmission: Hausse des spreads, programmes de sauvetage, austérité.
+  H_contagion_internationale: Irlande, Portugal, Espagne, Italie, Chypre.
+  I_reponses_publiques: FESF/MES, LTRO, puis « whatever it takes » (juillet 2012)
+    et OMT.
+  J_consequences: Récession double, chômage record dans le Sud.
+  K_repartition_pertes_gains: Salariés et contribuables du Sud ; créanciers protégés
+    sauf en Grèce (PSI) et à Chypre.
+  L_lecons_surveillance: Une union monétaire sans union bancaire ni filet budgétaire.
+  severity: 4.5
+  severity_coverage: 0.7
+- id: greece_2012
+  name: Défaut et restructuration grecs (PSI)
+  start_year: 2010
+  end_year: 2018
+  countries:
+  - GRC
+  region: Europe
+  types:
+  - souveraine
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 2008
+    sovereign: 2012
+  metrics:
+    output_loss_pct_gdp: 64
+    fiscal_cost_pct_gdp: 27.3
+    equity_drawdown_pct: null
+    equity_index: null
+    status: lv2018_recalled
+  triggers:
+  - perte d'accès au marché
+  transmission:
+  - austérité
+  - fuite des dépôts
+  sectors:
+  - souverain
+  - banques
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  A_conditions_pre_crise: Déficit public révisé à plus de 12 % du PIB.
+  B_dette_levier: Dette publique supérieure à 120 % du PIB.
+  C_environnement_monetaire_budgetaire: Pas de dévaluation possible.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Banques grecques détentrices d'obligations d'État.
+  F_declencheur: Perte d'accès au marché (2010).
+  G_mecanismes_transmission: Programmes successifs, PSI de 2012 (décote de plus de
+    50 % pour les créanciers privés).
+  H_contagion_internationale: Zone euro.
+  I_reponses_publiques: Trois programmes (2010, 2012, 2015), contrôle des capitaux
+    en 2015.
+  J_consequences: PIB −25 % entre 2008 et 2013.
+  K_repartition_pertes_gains: Retraités, salariés ; créanciers privés décotés.
+  L_lecons_surveillance: Retarder la restructuration augmente le coût.
+  severity: 5.9
+  severity_coverage: 0.9
+- id: cyprus_2013
+  name: Crise bancaire chypriote (bail-in)
+  start_year: 2011
+  end_year: 2015
+  countries:
+  - CYP
+  region: Europe
+  types:
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 2011
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - pertes sur la dette grecque
+  transmission:
+  - bail-in des déposants
+  sectors:
+  - banques
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  A_conditions_pre_crise: Bilans bancaires de 7 fois le PIB, dépôts non-résidents.
+  B_dette_levier: —
+  C_environnement_monetaire_budgetaire: —
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Exposition aux obligations grecques décotées par le
+    PSI.
+  F_declencheur: Pertes du PSI de 2012.
+  G_mecanismes_transmission: Bail-in des dépôts non assurés (mars 2013).
+  H_contagion_internationale: Limitée.
+  I_reponses_publiques: Programme UE-FMI, contrôle des capitaux.
+  J_consequences: Liquidation de Laiki, recapitalisation de Bank of Cyprus.
+  K_repartition_pertes_gains: Déposants non assurés (> 100 000 €).
+  L_lecons_surveillance: Premier bail-in de déposants de la zone euro.
+  severity: 3.5
+  severity_coverage: 0.6
+- id: us_downgrade_2011
+  name: Dégradation de la note des États-Unis
+  start_year: 2011
+  end_year: 2011
+  countries:
+  - USA
+  region: Mondial
+  types:
+  - marché
+  - souveraine
+  classification: market_stress
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: -19
+    equity_index: S&P 500 (avr.-oct. 2011)
+    status: market_recalled
+  triggers:
+  - plafond de la dette
+  transmission:
+  - aversion au risque
+  sectors:
+  - marchés
+  sources:
+  - S&P (5 août 2011)
+  A_conditions_pre_crise: Crise de la zone euro en cours.
+  B_dette_levier: Dette publique américaine en forte hausse depuis 2008.
+  C_environnement_monetaire_budgetaire: Taux zéro, QE2 terminé.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: —
+  F_declencheur: Bras de fer sur le plafond de la dette, dégradation AAA → AA+ par
+    S&P.
+  G_mecanismes_transmission: Chute des actions, paradoxalement fuite vers les Treasuries.
+  H_contagion_internationale: Marchés mondiaux.
+  I_reponses_publiques: Relèvement du plafond, Operation Twist.
+  J_consequences: Pas de crise.
+  K_repartition_pertes_gains: —
+  L_lecons_surveillance: Le risque politique sur le plafond de la dette revient périodiquement.
+  severity: 3.3
+  severity_coverage: 0.7
+- id: taper_2013
+  name: Taper tantrum
+  start_year: 2013
+  end_year: 2013
+  countries:
+  - IND
+  - IDN
+  - BRA
+  - TUR
+  - ZAF
+  region: Émergents
+  types:
+  - marché
+  - change
+  classification: market_stress
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - annonce de la réduction des achats de la Fed
+  transmission:
+  - sorties de capitaux
+  sectors:
+  - obligations émergentes
+  sources:
+  - Sahay et al. (2014), IMF SDN/14/09
+  A_conditions_pre_crise: QE et taux bas, afflux de capitaux vers les émergents.
+  B_dette_levier: Dette en monnaie locale détenue par des étrangers.
+  C_environnement_monetaire_budgetaire: Fed évoque le ralentissement des achats (mai
+    2013).
+  D_valorisations: Spreads émergents comprimés.
+  E_vulnerabilites_bancaires: —
+  F_declencheur: Témoignage de Ben Bernanke (22 mai 2013).
+  G_mecanismes_transmission: Hausse des taux mondiaux, sorties de capitaux.
+  H_contagion_internationale: « Fragile Five ».
+  I_reponses_publiques: Hausses de taux dans les pays touchés, communication de la
+    Fed.
+  J_consequences: Correction sans crise majeure.
+  K_repartition_pertes_gains: —
+  L_lecons_surveillance: Communication de la Fed et dépendance des émergents aux flux
+    de portefeuille.
+  severity: 2.1
+  severity_coverage: 0.6
+- id: oil_2014
+  name: Effondrement des prix du pétrole
+  start_year: 2014
+  end_year: 2016
+  countries:
+  - SAU
+  - NGA
+  - VEN
+  - AGO
+  - RUS
+  region: Mondial
+  types:
+  - matières premières
+  classification: market_stress
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - offre de schiste
+  - stratégie OPEP
+  transmission:
+  - recettes publiques
+  - crédit high yield énergie
+  sectors:
+  - énergie
+  - high yield
+  sources:
+  - Baffes et al. (2015), World Bank PRN/15/01
+  A_conditions_pre_crise: Pétrole au-dessus de 100 USD (2011-14).
+  B_dette_levier: Dette high yield des producteurs de schiste.
+  C_environnement_monetaire_budgetaire: —
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Exposition aux prêts énergie.
+  F_declencheur: Refus de l'OPEP de réduire sa production (novembre 2014).
+  G_mecanismes_transmission: Défauts dans le schiste américain, ajustements budgétaires
+    des exportateurs.
+  H_contagion_internationale: Pays exportateurs (Venezuela, Angola, Nigeria).
+  I_reponses_publiques: Ajustements budgétaires, accord OPEP+ (2016).
+  J_consequences: Crise vénézuélienne aggravée.
+  K_repartition_pertes_gains: Gains pour les importateurs, pertes pour les exportateurs.
+  L_lecons_surveillance: Dépendance budgétaire aux matières premières.
+  severity: 3.4
+  severity_coverage: 0.6
+- id: russia_2014
+  name: Crise du rouble
+  start_year: 2014
+  end_year: 2015
+  countries:
+  - RUS
+  region: Europe de l'Est
+  types:
+  - change
+  classification: non_systemic_crisis
+  laeven_valencia:
+    currency: 2014
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - chute du pétrole
+  - sanctions
+  transmission:
+  - change
+  sectors:
+  - devises
+  - énergie
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  A_conditions_pre_crise: Annexion de la Crimée et sanctions.
+  B_dette_levier: Dette externe des entreprises en dollars.
+  C_environnement_monetaire_budgetaire: Rouble géré.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Accès coupé aux marchés occidentaux.
+  F_declencheur: Chute du pétrole de 50 %.
+  G_mecanismes_transmission: Rouble divisé par deux.
+  H_contagion_internationale: Pays de la CEI.
+  I_reponses_publiques: Taux directeur à 17 % (décembre 2014), flottement.
+  J_consequences: Récession 2015.
+  K_repartition_pertes_gains: Ménages (inflation).
+  L_lecons_surveillance: Les sanctions coupent l'accès au refinancement en devises.
+  severity: 2.1
+  severity_coverage: 0.6
+- id: ukraine_2014
+  name: Crise ukrainienne
+  start_year: 2014
+  end_year: 2016
+  countries:
+  - UKR
+  region: Europe de l'Est
+  types:
+  - bancaire
+  - change
+  - souveraine
+  classification: systemic_crisis
+  laeven_valencia:
+    banking: 2014
+    currency: 2014
+    sovereign: 2015
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - guerre
+  transmission:
+  - change
+  - faillites bancaires
+  sectors:
+  - banques
+  - souverain
+  sources:
+  - Laeven & Valencia (2018), IMF WP/18/206
+  A_conditions_pre_crise: Révolution de Maïdan et guerre dans le Donbass.
+  B_dette_levier: Dette publique en devises.
+  C_environnement_monetaire_budgetaire: Ancrage abandonné.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Prêts connectés aux oligarques.
+  F_declencheur: Conflit armé.
+  G_mecanismes_transmission: Hryvnia divisée par trois, fermeture de près de 90 banques.
+  H_contagion_internationale: Limitée.
+  I_reponses_publiques: Programme FMI, restructuration de la dette (2015), nationalisation
+    de PrivatBank (2016).
+  J_consequences: PIB −16 % sur 2014-15.
+  K_repartition_pertes_gains: —
+  L_lecons_surveillance: Choc géopolitique comme déclencheur de crise jumelle.
+  severity: 3.2
+  severity_coverage: 0.6
+- id: china_2015
+  name: Krach boursier chinois et dévaluation du yuan
+  start_year: 2015
+  end_year: 2016
+  countries:
+  - CHN
+  region: Asie de l'Est
+  types:
+  - marché
+  - change
+  classification: market_stress
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: -45
+    equity_index: Shanghai Composite (juin 2015-janv. 2016)
+    status: market_recalled
+  triggers:
+  - bulle sur marge
+  - dévaluation surprise
+  transmission:
+  - sorties de capitaux
+  sectors:
+  - actions
+  - devises
+  sources:
+  - IMF Article IV China (2016)
+  A_conditions_pre_crise: Bulle boursière alimentée par la marge.
+  B_dette_levier: Endettement total chinois en forte hausse.
+  C_environnement_monetaire_budgetaire: Dévaluation de 1,9 % le 11 août 2015.
+  D_valorisations: Shanghai Composite +150 % en un an.
+  E_vulnerabilites_bancaires: Produits de gestion de patrimoine.
+  F_declencheur: Resserrement de la marge.
+  G_mecanismes_transmission: Krach, sorties de capitaux de l'ordre de 1 000 Md USD
+    de réserves.
+  H_contagion_internationale: Krach mondial d'août 2015.
+  I_reponses_publiques: Achats de l'État, suspensions de cotation, contrôles des capitaux.
+  J_consequences: Stabilisation en 2016.
+  K_repartition_pertes_gains: Investisseurs particuliers.
+  L_lecons_surveillance: Les marchés interprètent les décisions de change chinoises
+    comme des signaux.
+  severity: 2.0
+  severity_coverage: 0.7
+- id: argentina_2018
+  name: Crise argentine 2018-2020
+  start_year: 2018
+  end_year: 2020
+  countries:
+  - ARG
+  region: Amérique latine
+  types:
+  - change
+  - souveraine
+  classification: systemic_crisis
+  laeven_valencia:
+    currency: 2018
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - perte de confiance
+  transmission:
+  - change
+  - dette en dollars
+  sectors:
+  - souverain
+  sources:
+  - IMF (2021), Ex-Post Evaluation of Exceptional Access under the 2018 Stand-By Arrangement
+  A_conditions_pre_crise: Retour sur les marchés en 2016, emprunt à 100 ans (2017).
+  B_dette_levier: Dette publique en devises.
+  C_environnement_monetaire_budgetaire: Ciblage d'inflation en échec.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: —
+  F_declencheur: Sécheresse et hausse des taux US (2018).
+  G_mecanismes_transmission: Peso en chute.
+  H_contagion_internationale: Limitée.
+  I_reponses_publiques: Accord FMI de 57 Md USD (le plus grand de l'histoire du Fonds),
+    contrôle des capitaux (2019).
+  J_consequences: Défaut et restructuration en 2020.
+  K_repartition_pertes_gains: —
+  L_lecons_surveillance: 'Récidive : neuvième défaut souverain argentin.'
+  severity: 3.2
+  severity_coverage: 0.6
+- id: turkey_2018
+  name: Crise de la livre turque
+  start_year: 2018
+  end_year: 2018
+  countries:
+  - TUR
+  region: Europe / Moyen-Orient
+  types:
+  - change
+  classification: non_systemic_crisis
+  laeven_valencia:
+    currency: 2018
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - sanctions américaines
+  - politique monétaire
+  transmission:
+  - dette des entreprises en devises
+  sectors:
+  - devises
+  - entreprises
+  sources:
+  - IMF Article IV Turkey (2018)
+  A_conditions_pre_crise: Croissance par le crédit, déficit courant élevé.
+  B_dette_levier: Dette des entreprises en devises.
+  C_environnement_monetaire_budgetaire: Pression politique contre la hausse des taux.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Financement externe des banques.
+  F_declencheur: Sanctions et tarifs américains (août 2018).
+  G_mecanismes_transmission: Livre −40 % sur l'année.
+  H_contagion_internationale: Argentine, Afrique du Sud.
+  I_reponses_publiques: Hausse du taux directeur à 24 %.
+  J_consequences: Récession, inflation durable.
+  K_repartition_pertes_gains: Ménages.
+  L_lecons_surveillance: L'indépendance de la banque centrale reste un indicateur
+    de risque.
+  severity: 1.9
+  severity_coverage: 0.6
+- id: lebanon_2019
+  name: Effondrement financier libanais
+  start_year: 2019
+  end_year: 2026
+  countries:
+  - LBN
+  region: Moyen-Orient
+  types:
+  - bancaire
+  - souveraine
+  - change
+  classification: systemic_crisis
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - arrêt des entrées de dollars
+  transmission:
+  - gel des dépôts
+  - hyperinflation
+  sectors:
+  - banques
+  - souverain
+  sources:
+  - World Bank (2021), Lebanon Economic Monitor, Spring 2021
+  A_conditions_pre_crise: Ancrage de la livre depuis 1997 financé par les dépôts de
+    la diaspora.
+  B_dette_levier: Dette publique de l'ordre de 170 % du PIB.
+  C_environnement_monetaire_budgetaire: « Ingénierie financière » de la banque centrale.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Dépôts bancaires prêtés à la banque centrale et à l'État.
+  F_declencheur: Arrêt des entrées de capitaux et manifestations (octobre 2019).
+  G_mecanismes_transmission: Gel informel des dépôts, défaut (mars 2020).
+  H_contagion_internationale: Faible.
+  I_reponses_publiques: Absence de plan de restructuration durable.
+  J_consequences: Classée par la Banque mondiale parmi les pires crises depuis le
+    milieu du XIXe siècle.
+  K_repartition_pertes_gains: Déposants ordinaires ; initiés ayant sorti leurs dollars.
+  L_lecons_surveillance: Banques dont l'actif est l'État.
+  severity: 4.0
+  severity_coverage: 0.6
+- id: repo_2019
+  name: Tensions sur le marché du repo américain
+  start_year: 2019
+  end_year: 2019
+  countries:
+  - USA
+  region: Amérique du Nord
+  types:
+  - liquidité
+  classification: market_stress
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - rareté des réserves
+  transmission:
+  - taux repo
+  sectors:
+  - marché monétaire
+  sources:
+  - Avalos, Ehlers & Eren (2019), BIS Quarterly Review, December
+  A_conditions_pre_crise: Réduction du bilan de la Fed.
+  B_dette_levier: Émissions massives de Treasuries.
+  C_environnement_monetaire_budgetaire: Réserves bancaires en baisse.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Contraintes de liquidité intrajournalière.
+  F_declencheur: Échéance fiscale et règlement de Treasuries (17 septembre 2019).
+  G_mecanismes_transmission: Taux repo à 10 %.
+  H_contagion_internationale: Aucune.
+  I_reponses_publiques: Opérations de repo de la Fed, reprise des achats de T-bills.
+  J_consequences: Création du Standing Repo Facility (2021).
+  K_repartition_pertes_gains: —
+  L_lecons_surveillance: La liquidité du marché du Trésor dépend du bilan de la Fed.
+  severity: 1.3
+  severity_coverage: 0.6
+- id: covid_2020
+  name: Choc Covid-19 et ruée vers la liquidité
+  start_year: 2020
+  end_year: 2021
+  countries:
+  - WLD
+  region: Mondial
+  types:
+  - choc exogène
+  - liquidité
+  classification: systemic_crisis
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: -33.9
+    equity_index: S&P 500 (févr.-mars 2020)
+    status: market_recalled
+  triggers:
+  - pandémie
+  transmission:
+  - arrêt de l'activité
+  - ventes forcées de Treasuries
+  - fonds monétaires
+  sectors:
+  - toute l'économie
+  - fonds
+  - marché du Trésor
+  sources:
+  - FSB (2020), Holistic Review of the March Market Turmoil
+  A_conditions_pre_crise: Expansion longue, dette des entreprises élevée.
+  B_dette_levier: Dette mondiale record.
+  C_environnement_monetaire_budgetaire: Taux bas.
+  D_valorisations: Actions chères.
+  E_vulnerabilites_bancaires: Banques bien capitalisées après Bâle III.
+  F_declencheur: Pandémie et confinements.
+  G_mecanismes_transmission: Ruée vers le cash (mars 2020), dysfonctionnement du marché
+    du Trésor, fonds monétaires.
+  H_contagion_internationale: Mondiale et simultanée.
+  I_reponses_publiques: Taux zéro, QE illimité, facilités de crédit, plans budgétaires
+    massifs.
+  J_consequences: PIB mondial −2,8 % en 2020, puis reprise rapide et inflation.
+  K_repartition_pertes_gains: Gains pour les détenteurs d'actifs ; pertes pour les
+    travailleurs des services.
+  L_lecons_surveillance: Les intermédiaires non bancaires amplifient la demande de
+    liquidité.
+  severity: 5.2
+  severity_coverage: 0.7
+- id: em_defaults_2020
+  name: Vague de défauts souverains (Zambie, Sri Lanka, Ghana)
+  start_year: 2020
+  end_year: 2024
+  countries:
+  - ZMB
+  - LKA
+  - GHA
+  region: Émergents
+  types:
+  - souveraine
+  classification: systemic_crisis
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - Covid
+  - hausse des taux
+  - prix alimentaires
+  transmission:
+  - accès au marché
+  sectors:
+  - souverains
+  sources:
+  - IMF/World Bank (2023), Common Framework updates
+  A_conditions_pre_crise: Euro-obligations émises dans les années de taux bas.
+  B_dette_levier: Dette publique élevée, créanciers chinois et privés.
+  C_environnement_monetaire_budgetaire: Hausses de taux mondiales (2022).
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Banques domestiques détentrices de dette publique.
+  F_declencheur: Covid puis choc des prix (2022).
+  G_mecanismes_transmission: 'Défauts : Zambie (2020), Sri Lanka (2022), Ghana (2022).'
+  H_contagion_internationale: Faible mais vague.
+  I_reponses_publiques: Cadre commun du G20, restructurations lentes.
+  J_consequences: Pénuries (Sri Lanka), crise politique.
+  K_repartition_pertes_gains: Populations ; créanciers décotés.
+  L_lecons_surveillance: Coordination des créanciers publics et privés.
+  severity: 4.2
+  severity_coverage: 0.6
+- id: china_property_2021
+  name: Crise immobilière chinoise (Evergrande, Country Garden)
+  start_year: 2021
+  end_year: 2025
+  countries:
+  - CHN
+  region: Asie de l'Est
+  types:
+  - immobilier
+  - entreprises
+  classification: non_systemic_crisis
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - règle des trois lignes rouges
+  transmission:
+  - préventes
+  - finances locales
+  sectors:
+  - promoteurs
+  - collectivités locales
+  - fiducies
+  sources:
+  - IMF Article IV China (2023, 2024)
+  A_conditions_pre_crise: Immobilier à environ un quart de l'activité.
+  B_dette_levier: Promoteurs financés par préventes et obligations en dollars.
+  C_environnement_monetaire_budgetaire: « Trois lignes rouges » (2020) limitant l'endettement
+    des promoteurs.
+  D_valorisations: Prix rapportés aux revenus parmi les plus élevés du monde.
+  E_vulnerabilites_bancaires: Fiducies et banques régionales exposées.
+  F_declencheur: Défaut d'Evergrande (2021).
+  G_mecanismes_transmission: Chute des ventes, défauts en chaîne, pression sur les
+    finances locales (LGFV).
+  H_contagion_internationale: Limitée hors Chine (obligations HY asiatiques).
+  I_reponses_publiques: Assouplissements ciblés, programme de logements « liste blanche
+    ».
+  J_consequences: Croissance plus lente, pressions déflationnistes.
+  K_repartition_pertes_gains: Ménages acheteurs sur plan, détenteurs d'obligations.
+  L_lecons_surveillance: Endettement caché des collectivités locales.
+  severity: 2.5
+  severity_coverage: 0.6
+- id: bond_rout_2022
+  name: Krach obligataire et choc d'inflation
+  start_year: 2022
+  end_year: 2022
+  countries:
+  - WLD
+  region: Mondial
+  types:
+  - taux
+  - inflation
+  classification: market_stress
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: -25.4
+    equity_index: S&P 500 (janv.-oct. 2022)
+    status: market_recalled
+  triggers:
+  - inflation
+  - hausse des taux la plus rapide depuis 1980
+  transmission:
+  - duration
+  sectors:
+  - obligations
+  - actions
+  sources:
+  - BIS Annual Economic Report 2023
+  A_conditions_pre_crise: Relance post-Covid, chaînes d'approvisionnement saturées,
+    guerre en Ukraine.
+  B_dette_levier: Dette record à taux bas.
+  C_environnement_monetaire_budgetaire: Fed de 0,25 % à 4,5 % en un an.
+  D_valorisations: Taux réels négatifs, actions chères.
+  E_vulnerabilites_bancaires: Pertes latentes sur titres.
+  F_declencheur: Inflation à 9 % aux États-Unis.
+  G_mecanismes_transmission: Baisse simultanée des actions et des obligations.
+  H_contagion_internationale: Mondiale.
+  I_reponses_publiques: Resserrement monétaire mondial.
+  J_consequences: Pertes latentes à l'origine de 2023.
+  K_repartition_pertes_gains: Épargnants obligataires, fonds de pension à levier.
+  L_lecons_surveillance: Corrélation actions-obligations positive en régime d'inflation.
+  severity: 3.4
+  severity_coverage: 0.7
+- id: crypto_2022
+  name: Effondrement crypto (Terra/Luna, FTX)
+  start_year: 2022
+  end_year: 2022
+  countries:
+  - WLD
+  region: Mondial
+  types:
+  - crypto
+  classification: market_stress
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: -77
+    equity_index: Bitcoin (nov. 2021-nov. 2022)
+    status: market_recalled
+  triggers:
+  - décrochage d'un stablecoin algorithmique
+  - fraude
+  transmission:
+  - contagion entre plateformes
+  sectors:
+  - crypto
+  sources:
+  - FSB (2022), Assessment of Risks to Financial Stability from Crypto-assets
+  A_conditions_pre_crise: Boom crypto à taux zéro.
+  B_dette_levier: Levier élevé des plateformes.
+  C_environnement_monetaire_budgetaire: Hausse des taux.
+  D_valorisations: Bulle.
+  E_vulnerabilites_bancaires: Banques crypto (Silvergate).
+  F_declencheur: Décrochage de TerraUSD (mai 2022), faillite de FTX (novembre 2022).
+  G_mecanismes_transmission: Faillites de Celsius, Three Arrows, FTX.
+  H_contagion_internationale: Faible vers la finance traditionnelle.
+  I_reponses_publiques: Faillites, poursuites.
+  J_consequences: Durcissement réglementaire (MiCA).
+  K_repartition_pertes_gains: Investisseurs particuliers.
+  L_lecons_surveillance: Stablecoins = risque de ruée.
+  severity: 4.0
+  severity_coverage: 0.7
+- id: uk_ldi_2022
+  name: Crise des fonds LDI britanniques
+  start_year: 2022
+  end_year: 2022
+  countries:
+  - GBR
+  region: Europe
+  types:
+  - liquidité
+  - souveraine
+  classification: non_systemic_crisis
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - mini-budget
+  transmission:
+  - appels de marge
+  - ventes forcées de gilts
+  sectors:
+  - fonds de pension
+  - gilts
+  sources:
+  - Bank of England (2022), Financial Stability Report, December
+  A_conditions_pre_crise: Stratégies LDI à levier des fonds de pension.
+  B_dette_levier: Levier via dérivés et repo.
+  C_environnement_monetaire_budgetaire: Hausse des taux de la BoE.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: —
+  F_declencheur: Mini-budget de septembre 2022.
+  G_mecanismes_transmission: Taux longs +100 pb en quelques jours, appels de marge,
+    ventes forcées.
+  H_contagion_internationale: Faible.
+  I_reponses_publiques: Achats d'urgence de gilts par la BoE.
+  J_consequences: Démission de la Première ministre.
+  K_repartition_pertes_gains: —
+  L_lecons_surveillance: Une crise de liquidité peut naître sur le marché souverain
+    d'un pays avancé.
+  severity: 1.9
+  severity_coverage: 0.6
+- id: credit_suisse_2023
+  name: Chute de Credit Suisse
+  start_year: 2023
+  end_year: 2023
+  countries:
+  - CHE
+  region: Europe
+  types:
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - perte de confiance
+  transmission:
+  - retraits de clients
+  sectors:
+  - banques systémiques mondiales
+  sources:
+  - Swiss Federal Council (2024), Report on Banking Stability
+  A_conditions_pre_crise: Scandales répétés (Archegos, Greensill).
+  B_dette_levier: —
+  C_environnement_monetaire_budgetaire: —
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Pertes et fuite des clients.
+  F_declencheur: Contagion de SVB (mars 2023).
+  G_mecanismes_transmission: Retraits massifs.
+  H_contagion_internationale: Marchés AT1.
+  I_reponses_publiques: Rachat par UBS avec garanties publiques, annulation de 16
+    Md CHF d'obligations AT1.
+  J_consequences: Première faillite d'une banque systémique mondiale après 2008.
+  K_repartition_pertes_gains: Porteurs d'AT1 avant actionnaires.
+  L_lecons_surveillance: Résolution d'une banque systémique mondiale encore improvisée.
+  severity: 2.9
+  severity_coverage: 0.6
+- id: svb_2023
+  name: Faillites de banques régionales américaines (SVB, Signature, First Republic)
+  start_year: 2023
+  end_year: 2023
+  countries:
+  - USA
+  region: Amérique du Nord
+  types:
+  - bancaire
+  classification: systemic_crisis
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - pertes latentes
+  - ruée numérique
+  transmission:
+  - retraits de dépôts
+  sectors:
+  - banques régionales
+  sources:
+  - Federal Reserve (2023), Review of the Supervision and Regulation of Silicon Valley
+    Bank
+  A_conditions_pre_crise: Dépôts gonflés pendant la pandémie, investis en titres longs.
+  B_dette_levier: —
+  C_environnement_monetaire_budgetaire: Hausse des taux de 500 pb.
+  D_valorisations: —
+  E_vulnerabilites_bancaires: Dépôts non assurés majoritaires, pertes latentes non
+    couvertes.
+  F_declencheur: Annonce de pertes et ruée du 9-10 mars 2023 (42 Md USD en un jour).
+  G_mecanismes_transmission: Ruées sur les banques régionales.
+  H_contagion_internationale: Credit Suisse.
+  I_reponses_publiques: Garantie de tous les dépôts (exception systémique), BTFP.
+  J_consequences: Trois des quatre plus grosses faillites bancaires américaines.
+  K_repartition_pertes_gains: Actionnaires et créanciers obligataires.
+  L_lecons_surveillance: Vitesse des ruées numériques ; risque de taux dans le portefeuille
+    bancaire.
+  severity: 2.9
+  severity_coverage: 0.6
+- id: yen_carry_2024
+  name: Débouclement du carry trade sur le yen
+  start_year: 2024
+  end_year: 2024
+  countries:
+  - JPN
+  - USA
+  region: Mondial
+  types:
+  - marché
+  classification: market_stress
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: -12.4
+    equity_index: Nikkei 225 (5 août 2024, une séance)
+    status: market_recalled
+  triggers:
+  - hausse des taux de la BoJ
+  transmission:
+  - levier
+  - volatilité
+  sectors:
+  - actions
+  - devises
+  sources:
+  - BIS Quarterly Review, September 2024
+  A_conditions_pre_crise: Emprunts en yen à taux nul pour acheter des actifs.
+  B_dette_levier: Levier des stratégies de portage.
+  C_environnement_monetaire_budgetaire: Hausse de la BoJ (juillet 2024).
+  D_valorisations: —
+  E_vulnerabilites_bancaires: —
+  F_declencheur: Hausse surprise et chiffres d'emploi US faibles.
+  G_mecanismes_transmission: Débouclement, pic du VIX.
+  H_contagion_internationale: Mondiale, brève.
+  I_reponses_publiques: Communication de la BoJ.
+  J_consequences: Rebond rapide.
+  K_repartition_pertes_gains: —
+  L_lecons_surveillance: Positions de portage invisibles mais massives.
+  severity: 3.2
+  severity_coverage: 0.7
+- id: tariff_2025
+  name: Choc tarifaire américain
+  start_year: 2025
+  end_year: 2025
+  countries:
+  - USA
+  - CHN
+  - WLD
+  region: Mondial
+  types:
+  - marché
+  - géopolitique
+  classification: market_stress
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: -19
+    equity_index: S&P 500 (févr.-avr. 2025)
+    status: market_recalled
+  triggers:
+  - hausse généralisée des droits de douane
+  transmission:
+  - chaînes d'approvisionnement
+  - marché du Trésor
+  sectors:
+  - commerce
+  - actions
+  sources:
+  - IMF World Economic Outlook, April 2025
+  A_conditions_pre_crise: Valorisations élevées, concentration sur la technologie.
+  B_dette_levier: Dette publique américaine élevée.
+  C_environnement_monetaire_budgetaire: Fed en pause.
+  D_valorisations: Indices très concentrés.
+  E_vulnerabilites_bancaires: —
+  F_declencheur: Annonce tarifaire du 2 avril 2025.
+  G_mecanismes_transmission: Chute des actions, hausse des taux longs, baisse du dollar.
+  H_contagion_internationale: Mondiale.
+  I_reponses_publiques: Pauses tarifaires.
+  J_consequences: Choc de commerce durable.
+  K_repartition_pertes_gains: Importateurs et ménages américains.
+  L_lecons_surveillance: Le statut de valeur refuge du Trésor peut être questionné.
+  severity: 3.3
+  severity_coverage: 0.7
+- id: iran_oil_2026
+  name: Guerre d'Iran, choc pétrolier et stress du crédit privé
+  start_year: 2026
+  end_year: null
+  countries:
+  - WLD
+  - USA
+  region: Mondial
+  types:
+  - géopolitique
+  - énergie
+  - crédit privé
+  classification: market_stress
+  laeven_valencia: null
+  metrics:
+    output_loss_pct_gdp: null
+    fiscal_cost_pct_gdp: null
+    equity_drawdown_pct: null
+    equity_index: null
+    status: null
+  triggers:
+  - guerre au Moyen-Orient
+  - défauts du crédit privé
+  transmission:
+  - inflation
+  - taux
+  - rachats bloqués
+  sectors:
+  - énergie
+  - crédit privé
+  - souverains
+  sources:
+  - IMF Global Financial Stability Report, April and October 2026
+  - Fitch Ratings (2026), US private credit default rate 5.8% in January 2026
+  - FOMC statement, 9 December 2026
+  A_conditions_pre_crise: Dette mondiale record et valorisations concentrées sur l'IA.
+  B_dette_levier: Dette mondiale de 372 000 Md USD (IIF, T3 2026).
+  C_environnement_monetaire_budgetaire: La Fed relève ses taux à 4,00-4,25 % (décembre
+    2026).
+  D_valorisations: Concentration record des indices sur l'IA.
+  E_vulnerabilites_bancaires: Risques migrés vers les intermédiaires non bancaires
+    (FMI).
+  F_declencheur: Guerre au Moyen-Orient (fin février 2026) et pétrole au-dessus de
+    100 USD.
+  G_mecanismes_transmission: Inflation, hausse des taux, fonds de crédit privé qui
+    limitent les rachats.
+  H_contagion_internationale: En cours d'évaluation.
+  I_reponses_publiques: Resserrement monétaire.
+  J_consequences: 'Épisode en cours : classé stress de marché tant qu''aucune crise
+    bancaire ou souveraine n''est avérée.'
+  K_repartition_pertes_gains: Importateurs d'énergie ; producteurs d'énergie gagnants.
+  L_lecons_surveillance: 'Le FMI cite trois risques : correction IA, taux souverains,
+    cyber.'
+  severity: 2.9
+  severity_coverage: 0.45
