@@ -8,6 +8,20 @@ from dataclasses import dataclass, field
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
+def _load_dotenv(path: pathlib.Path) -> None:
+    """Charge un fichier .env local (hors dépôt) sans écraser l'environnement existant."""
+    if not path.is_file():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+_load_dotenv(ROOT / ".env")
+
+
 @dataclass
 class Settings:
     root: pathlib.Path = ROOT

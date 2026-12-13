@@ -15,6 +15,7 @@ Plateforme d'analyse et de prévision du système financier mondial : crises 198
 | M3 richesse W(i,t), M4 technologie (3 trajectoires), M5 contagion (Eisenberg-Noe, ventes forcées, DebtRank) | livré, testé | `tests/test_models.py` |
 | M7 scénarios (Markov 3 régimes, crises endogènes, résolution de dette, 6 queues de risque, sensibilités) | livré | validé contre le FMI (dette 2029 : 99,5 vs 100) |
 | M1 alerte précoce | **backtest réel** : aucun modèle multivarié ne bat l'écart de crédit BIS (AUC 0,72 contre < 0,55) → non déployés ; écart de crédit robuste hors 2008 (AUC 0,62) | `data/outputs/backtest.json` |
+| Test en temps réel (ALFRED) | écart de crédit des ménages américains recalculé avec les données publiées à chaque trimestre 1999-2026 : corrélation 0,99 avec la version révisée, seuil de 2 points franchi au T4 2001 dans les deux cas | `scripts/run_realtime_us.py`, `data/outputs/realtime_us.json` |
 | Dette par pays (28 économies) | projections FMI 2026-2031 + stress + éventail historique ; 4 pays exclus avec motif | `scripts/run_country_models.py` |
 | Radar systémique | 32 économies, 9 dimensions sur 10 renseignées | `data/outputs/radar.json` |
 | API FastAPI (17 routes) + frontend Next.js 12 sections | livré, build OK | `tests/test_api.py`, `next build` |
@@ -40,7 +41,7 @@ make web             # http://localhost:3000
 make test            # 37 tests
 ```
 
-Variables : `FRED_API_KEY` (facultative : sans clé, le CSV public de la FRED est utilisé, sans millésimes ALFRED), `GFIC_DATA_DIR`, `GFIC_QUALITY_THRESHOLD` (60 par défaut).
+Variables : `FRED_API_KEY`, à mettre dans un fichier `.env` à la racine (modèle : `.env.example` ; `.env` est exclu du dépôt). Sans clé, le CSV public de la FRED est utilisé, sans millésimes ALFRED, `GFIC_DATA_DIR`, `GFIC_QUALITY_THRESHOLD` (60 par défaut).
 Fichiers manuels attendus dans `data/raw/manual/` : `laeven_valencia_2018.xlsx` (FMI), `JSTdatasetR6.xlsx`, `pwt100.xlsx`, `ie_data.xls` (Shiller).
 
 ## Structure

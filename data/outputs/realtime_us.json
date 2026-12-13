@@ -1,0 +1,1005 @@
+{
+ "rows": [
+  {
+   "date_decision": "1999-09-30",
+   "dernier_trimestre_publie": "1999-04-01",
+   "ratio_temps_reel": 69.53,
+   "ratio_revise": 67.12,
+   "ecart_temps_reel": 1.52,
+   "ecart_revise": 0.29,
+   "revision": -1.23
+  },
+  {
+   "date_decision": "1999-12-31",
+   "dernier_trimestre_publie": "1999-07-01",
+   "ratio_temps_reel": 67.98,
+   "ratio_revise": 67.43,
+   "ecart_temps_reel": 1.01,
+   "ecart_revise": 0.31,
+   "revision": -0.7
+  },
+  {
+   "date_decision": "2000-03-31",
+   "dernier_trimestre_publie": "1999-10-01",
+   "ratio_temps_reel": 68.02,
+   "ratio_revise": 67.48,
+   "ecart_temps_reel": 0.73,
+   "ecart_revise": 0.1,
+   "revision": -0.63
+  },
+  {
+   "date_decision": "2000-06-30",
+   "dernier_trimestre_publie": "2000-01-01",
+   "ratio_temps_reel": 67.89,
+   "ratio_revise": 68.44,
+   "ecart_temps_reel": 0.37,
+   "ecart_revise": 0.75,
+   "revision": 0.38
+  },
+  {
+   "date_decision": "2000-09-30",
+   "dernier_trimestre_publie": "2000-04-01",
+   "ratio_temps_reel": 67.98,
+   "ratio_revise": 68.05,
+   "ecart_temps_reel": 0.28,
+   "ecart_revise": 0.09,
+   "revision": -0.19
+  },
+  {
+   "date_decision": "2000-12-31",
+   "dernier_trimestre_publie": "2000-07-01",
+   "ratio_temps_reel": 70.26,
+   "ratio_revise": 69.2,
+   "ecart_temps_reel": 0.72,
+   "ecart_revise": 0.92,
+   "revision": 0.2
+  },
+  {
+   "date_decision": "2001-03-31",
+   "dernier_trimestre_publie": "2000-10-01",
+   "ratio_temps_reel": 70.88,
+   "ratio_revise": 69.46,
+   "ecart_temps_reel": 1.14,
+   "ecart_revise": 0.86,
+   "revision": -0.28
+  },
+  {
+   "date_decision": "2001-06-30",
+   "dernier_trimestre_publie": "2001-01-01",
+   "ratio_temps_reel": 71.28,
+   "ratio_revise": 70.39,
+   "ecart_temps_reel": 1.26,
+   "ecart_revise": 1.44,
+   "revision": 0.18
+  },
+  {
+   "date_decision": "2001-09-30",
+   "dernier_trimestre_publie": "2001-04-01",
+   "ratio_temps_reel": 72.2,
+   "ratio_revise": 71.26,
+   "ecart_temps_reel": 1.83,
+   "ecart_revise": 1.92,
+   "revision": 0.09
+  },
+  {
+   "date_decision": "2001-12-31",
+   "dernier_trimestre_publie": "2001-07-01",
+   "ratio_temps_reel": 74.09,
+   "ratio_revise": 73.54,
+   "ecart_temps_reel": 2.98,
+   "ecart_revise": 3.72,
+   "revision": 0.74
+  },
+  {
+   "date_decision": "2002-03-31",
+   "dernier_trimestre_publie": "2001-10-01",
+   "ratio_temps_reel": 75.26,
+   "ratio_revise": 74.03,
+   "ecart_temps_reel": 3.68,
+   "ecart_revise": 3.71,
+   "revision": 0.03
+  },
+  {
+   "date_decision": "2002-06-30",
+   "dernier_trimestre_publie": "2002-01-01",
+   "ratio_temps_reel": 75.28,
+   "ratio_revise": 74.97,
+   "ecart_temps_reel": 3.4,
+   "ecart_revise": 4.12,
+   "revision": 0.72
+  },
+  {
+   "date_decision": "2002-09-30",
+   "dernier_trimestre_publie": "2002-04-01",
+   "ratio_temps_reel": 77.41,
+   "ratio_revise": 75.63,
+   "ecart_temps_reel": 4.82,
+   "ecart_revise": 4.25,
+   "revision": -0.57
+  },
+  {
+   "date_decision": "2002-12-31",
+   "dernier_trimestre_publie": "2002-07-01",
+   "ratio_temps_reel": 78.23,
+   "ratio_revise": 76.8,
+   "ecart_temps_reel": 5.04,
+   "ecart_revise": 4.84,
+   "revision": -0.2
+  },
+  {
+   "date_decision": "2003-03-31",
+   "dernier_trimestre_publie": "2002-10-01",
+   "ratio_temps_reel": 79.74,
+   "ratio_revise": 78.37,
+   "ecart_temps_reel": 5.87,
+   "ecart_revise": 5.77,
+   "revision": -0.1
+  },
+  {
+   "date_decision": "2003-06-30",
+   "dernier_trimestre_publie": "2003-01-01",
+   "ratio_temps_reel": 81.09,
+   "ratio_revise": 79.59,
+   "ecart_temps_reel": 6.49,
+   "ecart_revise": 6.31,
+   "revision": -0.18
+  },
+  {
+   "date_decision": "2003-09-30",
+   "dernier_trimestre_publie": "2003-04-01",
+   "ratio_temps_reel": 82.63,
+   "ratio_revise": 81.78,
+   "ecart_temps_reel": 7.2,
+   "ecart_revise": 7.73,
+   "revision": 0.53
+  },
+  {
+   "date_decision": "2003-12-31",
+   "dernier_trimestre_publie": "2003-04-01",
+   "ratio_temps_reel": 82.3,
+   "ratio_revise": 81.78,
+   "ecart_temps_reel": 6.95,
+   "ecart_revise": 7.73,
+   "revision": 0.78
+  },
+  {
+   "date_decision": "2004-03-31",
+   "dernier_trimestre_publie": "2003-10-01",
+   "ratio_temps_reel": 83.48,
+   "ratio_revise": 82.82,
+   "ecart_temps_reel": 6.54,
+   "ecart_revise": 7.23,
+   "revision": 0.69
+  },
+  {
+   "date_decision": "2004-06-30",
+   "dernier_trimestre_publie": "2004-01-01",
+   "ratio_temps_reel": 83.25,
+   "ratio_revise": 83.83,
+   "ecart_temps_reel": 6.32,
+   "ecart_revise": 7.45,
+   "revision": 1.13
+  },
+  {
+   "date_decision": "2004-09-30",
+   "dernier_trimestre_publie": "2004-04-01",
+   "ratio_temps_reel": 83.55,
+   "ratio_revise": 84.94,
+   "ecart_temps_reel": 6.01,
+   "ecart_revise": 7.74,
+   "revision": 1.73
+  },
+  {
+   "date_decision": "2004-12-31",
+   "dernier_trimestre_publie": "2004-07-01",
+   "ratio_temps_reel": 84.21,
+   "ratio_revise": 85.67,
+   "ecart_temps_reel": 5.91,
+   "ecart_revise": 7.64,
+   "revision": 1.73
+  },
+  {
+   "date_decision": "2005-03-31",
+   "dernier_trimestre_publie": "2004-10-01",
+   "ratio_temps_reel": 85.57,
+   "ratio_revise": 86.92,
+   "ecart_temps_reel": 6.56,
+   "ecart_revise": 8.03,
+   "revision": 1.47
+  },
+  {
+   "date_decision": "2005-06-30",
+   "dernier_trimestre_publie": "2005-01-01",
+   "ratio_temps_reel": 86.25,
+   "ratio_revise": 87.16,
+   "ecart_temps_reel": 6.49,
+   "ecart_revise": 7.42,
+   "revision": 0.93
+  },
+  {
+   "date_decision": "2005-09-30",
+   "dernier_trimestre_publie": "2005-04-01",
+   "ratio_temps_reel": 86.97,
+   "ratio_revise": 88.59,
+   "ecart_temps_reel": 6.4,
+   "ecart_revise": 7.96,
+   "revision": 1.56
+  },
+  {
+   "date_decision": "2005-12-31",
+   "dernier_trimestre_publie": "2005-07-01",
+   "ratio_temps_reel": 87.26,
+   "ratio_revise": 89.52,
+   "ecart_temps_reel": 6.6,
+   "ecart_revise": 7.99,
+   "revision": 1.39
+  },
+  {
+   "date_decision": "2006-03-31",
+   "dernier_trimestre_publie": "2005-10-01",
+   "ratio_temps_reel": 90.06,
+   "ratio_revise": 90.53,
+   "ecart_temps_reel": 8.0,
+   "ecart_revise": 8.09,
+   "revision": 0.09
+  },
+  {
+   "date_decision": "2006-06-30",
+   "dernier_trimestre_publie": "2006-01-01",
+   "ratio_temps_reel": 90.78,
+   "ratio_revise": 91.62,
+   "ecart_temps_reel": 7.78,
+   "ecart_revise": 8.24,
+   "revision": 0.46
+  },
+  {
+   "date_decision": "2006-09-30",
+   "dernier_trimestre_publie": "2006-04-01",
+   "ratio_temps_reel": 93.76,
+   "ratio_revise": 93.18,
+   "ecart_temps_reel": 8.18,
+   "ecart_revise": 8.81,
+   "revision": 0.63
+  },
+  {
+   "date_decision": "2006-12-31",
+   "dernier_trimestre_publie": "2006-07-01",
+   "ratio_temps_reel": 94.36,
+   "ratio_revise": 94.46,
+   "ecart_temps_reel": 7.91,
+   "ecart_revise": 9.07,
+   "revision": 1.16
+  },
+  {
+   "date_decision": "2007-03-31",
+   "dernier_trimestre_publie": "2006-10-01",
+   "ratio_temps_reel": 95.23,
+   "ratio_revise": 95.14,
+   "ecart_temps_reel": 7.78,
+   "ecart_revise": 8.74,
+   "revision": 0.96
+  },
+  {
+   "date_decision": "2007-06-30",
+   "dernier_trimestre_publie": "2007-01-01",
+   "ratio_temps_reel": 95.52,
+   "ratio_revise": 95.39,
+   "ecart_temps_reel": 7.07,
+   "ecart_revise": 8.0,
+   "revision": 0.93
+  },
+  {
+   "date_decision": "2007-09-30",
+   "dernier_trimestre_publie": "2007-04-01",
+   "ratio_temps_reel": 96.82,
+   "ratio_revise": 96.29,
+   "ecart_temps_reel": 7.15,
+   "ecart_revise": 7.91,
+   "revision": 0.76
+  },
+  {
+   "date_decision": "2007-12-31",
+   "dernier_trimestre_publie": "2007-07-01",
+   "ratio_temps_reel": 97.64,
+   "ratio_revise": 96.61,
+   "ecart_temps_reel": 6.88,
+   "ecart_revise": 7.26,
+   "revision": 0.38
+  },
+  {
+   "date_decision": "2008-03-31",
+   "dernier_trimestre_publie": "2007-10-01",
+   "ratio_temps_reel": 98.23,
+   "ratio_revise": 96.88,
+   "ecart_temps_reel": 6.46,
+   "ecart_revise": 6.59,
+   "revision": 0.13
+  },
+  {
+   "date_decision": "2008-06-30",
+   "dernier_trimestre_publie": "2008-01-01",
+   "ratio_temps_reel": 98.3,
+   "ratio_revise": 98.07,
+   "ecart_temps_reel": 5.58,
+   "ecart_revise": 6.82,
+   "revision": 1.24
+  },
+  {
+   "date_decision": "2008-09-30",
+   "dernier_trimestre_publie": "2008-04-01",
+   "ratio_temps_reel": 98.02,
+   "ratio_revise": 96.69,
+   "ecart_temps_reel": 4.32,
+   "ecart_revise": 4.59,
+   "revision": 0.27
+  },
+  {
+   "date_decision": "2008-12-31",
+   "dernier_trimestre_publie": "2008-07-01",
+   "ratio_temps_reel": 96.54,
+   "ratio_revise": 97.21,
+   "ecart_temps_reel": 2.24,
+   "ecart_revise": 4.27,
+   "revision": 2.03
+  },
+  {
+   "date_decision": "2009-03-31",
+   "dernier_trimestre_publie": "2008-10-01",
+   "ratio_temps_reel": 97.33,
+   "ratio_revise": 97.03,
+   "ecart_temps_reel": 2.4,
+   "ecart_revise": 3.31,
+   "revision": 0.91
+  },
+  {
+   "date_decision": "2009-06-30",
+   "dernier_trimestre_publie": "2009-01-01",
+   "ratio_temps_reel": 97.86,
+   "ratio_revise": 97.85,
+   "ecart_temps_reel": 2.18,
+   "ecart_revise": 3.33,
+   "revision": 1.15
+  },
+  {
+   "date_decision": "2009-09-30",
+   "dernier_trimestre_publie": "2009-04-01",
+   "ratio_temps_reel": 96.79,
+   "ratio_revise": 98.01,
+   "ecart_temps_reel": 2.2,
+   "ecart_revise": 2.73,
+   "revision": 0.53
+  },
+  {
+   "date_decision": "2009-12-31",
+   "dernier_trimestre_publie": "2009-07-01",
+   "ratio_temps_reel": 95.59,
+   "ratio_revise": 97.21,
+   "ecart_temps_reel": 0.39,
+   "ecart_revise": 1.25,
+   "revision": 0.86
+  },
+  {
+   "date_decision": "2010-03-31",
+   "dernier_trimestre_publie": "2009-10-01",
+   "ratio_temps_reel": 93.65,
+   "ratio_revise": 95.65,
+   "ecart_temps_reel": -1.96,
+   "ecart_revise": -0.87,
+   "revision": 1.09
+  },
+  {
+   "date_decision": "2010-06-30",
+   "dernier_trimestre_publie": "2010-01-01",
+   "ratio_temps_reel": 92.8,
+   "ratio_revise": 94.56,
+   "ecart_temps_reel": -3.53,
+   "ecart_revise": -2.43,
+   "revision": 1.1
+  },
+  {
+   "date_decision": "2010-09-30",
+   "dernier_trimestre_publie": "2010-04-01",
+   "ratio_temps_reel": 92.26,
+   "ratio_revise": 92.82,
+   "ecart_temps_reel": -4.78,
+   "ecart_revise": -4.52,
+   "revision": 0.26
+  },
+  {
+   "date_decision": "2010-12-31",
+   "dernier_trimestre_publie": "2010-07-01",
+   "ratio_temps_reel": 91.08,
+   "ratio_revise": 91.16,
+   "ecart_temps_reel": -6.22,
+   "ecart_revise": -6.41,
+   "revision": -0.19
+  },
+  {
+   "date_decision": "2011-03-31",
+   "dernier_trimestre_publie": "2010-10-01",
+   "ratio_temps_reel": 89.82,
+   "ratio_revise": 90.02,
+   "ecart_temps_reel": -7.49,
+   "ecart_revise": -7.69,
+   "revision": -0.2
+  },
+  {
+   "date_decision": "2011-06-30",
+   "dernier_trimestre_publie": "2011-01-01",
+   "ratio_temps_reel": 88.68,
+   "ratio_revise": 89.91,
+   "ecart_temps_reel": -8.86,
+   "ecart_revise": -7.93,
+   "revision": 0.93
+  },
+  {
+   "date_decision": "2011-09-30",
+   "dernier_trimestre_publie": "2011-04-01",
+   "ratio_temps_reel": 88.58,
+   "ratio_revise": 88.39,
+   "ecart_temps_reel": -9.59,
+   "ecart_revise": -9.46,
+   "revision": 0.13
+  },
+  {
+   "date_decision": "2011-12-31",
+   "dernier_trimestre_publie": "2011-07-01",
+   "ratio_temps_reel": 87.03,
+   "ratio_revise": 87.52,
+   "ecart_temps_reel": -10.75,
+   "ecart_revise": -10.28,
+   "revision": 0.47
+  },
+  {
+   "date_decision": "2012-03-31",
+   "dernier_trimestre_publie": "2011-10-01",
+   "ratio_temps_reel": 86.31,
+   "ratio_revise": 86.28,
+   "ecart_temps_reel": -11.37,
+   "ecart_revise": -11.4,
+   "revision": -0.03
+  },
+  {
+   "date_decision": "2012-06-30",
+   "dernier_trimestre_publie": "2012-01-01",
+   "ratio_temps_reel": 83.52,
+   "ratio_revise": 85.04,
+   "ecart_temps_reel": -12.77,
+   "ecart_revise": -12.43,
+   "revision": 0.34
+  },
+  {
+   "date_decision": "2012-09-30",
+   "dernier_trimestre_publie": "2012-04-01",
+   "ratio_temps_reel": 83.06,
+   "ratio_revise": 84.11,
+   "ecart_temps_reel": -13.02,
+   "ecart_revise": -13.1,
+   "revision": -0.08
+  },
+  {
+   "date_decision": "2012-12-31",
+   "dernier_trimestre_publie": "2012-07-01",
+   "ratio_temps_reel": 81.38,
+   "ratio_revise": 83.3,
+   "ecart_temps_reel": -14.29,
+   "ecart_revise": -13.59,
+   "revision": 0.7
+  },
+  {
+   "date_decision": "2013-03-31",
+   "dernier_trimestre_publie": "2012-10-01",
+   "ratio_temps_reel": 80.88,
+   "ratio_revise": 81.74,
+   "ecart_temps_reel": -14.25,
+   "ecart_revise": -14.75,
+   "revision": -0.5
+  },
+  {
+   "date_decision": "2013-06-30",
+   "dernier_trimestre_publie": "2013-01-01",
+   "ratio_temps_reel": 80.08,
+   "ratio_revise": 80.76,
+   "ecart_temps_reel": -14.51,
+   "ecart_revise": -15.27,
+   "revision": -0.76
+  },
+  {
+   "date_decision": "2013-09-30",
+   "dernier_trimestre_publie": "2013-04-01",
+   "ratio_temps_reel": 77.85,
+   "ratio_revise": 80.42,
+   "ecart_temps_reel": -14.17,
+   "ecart_revise": -15.13,
+   "revision": -0.96
+  },
+  {
+   "date_decision": "2013-12-31",
+   "dernier_trimestre_publie": "2013-07-01",
+   "ratio_temps_reel": 77.36,
+   "ratio_revise": 79.46,
+   "ecart_temps_reel": -14.3,
+   "ecart_revise": -15.57,
+   "revision": -1.27
+  },
+  {
+   "date_decision": "2014-03-31",
+   "dernier_trimestre_publie": "2013-10-01",
+   "ratio_temps_reel": 76.68,
+   "ratio_revise": 79.22,
+   "ecart_temps_reel": -14.48,
+   "ecart_revise": -15.28,
+   "revision": -0.8
+  },
+  {
+   "date_decision": "2014-06-30",
+   "dernier_trimestre_publie": "2014-01-01",
+   "ratio_temps_reel": 77.57,
+   "ratio_revise": 79.58,
+   "ecart_temps_reel": -13.39,
+   "ecart_revise": -14.41,
+   "revision": -1.02
+  },
+  {
+   "date_decision": "2014-09-30",
+   "dernier_trimestre_publie": "2014-04-01",
+   "ratio_temps_reel": 76.99,
+   "ratio_revise": 78.31,
+   "ecart_temps_reel": -13.64,
+   "ecart_revise": -15.11,
+   "revision": -1.47
+  },
+  {
+   "date_decision": "2014-12-31",
+   "dernier_trimestre_publie": "2014-07-01",
+   "ratio_temps_reel": 76.22,
+   "ratio_revise": 76.7,
+   "ecart_temps_reel": -13.89,
+   "ecart_revise": -16.06,
+   "revision": -2.17
+  },
+  {
+   "date_decision": "2015-03-31",
+   "dernier_trimestre_publie": "2014-10-01",
+   "ratio_temps_reel": 76.24,
+   "ratio_revise": 76.55,
+   "ecart_temps_reel": -13.35,
+   "ecart_revise": -15.57,
+   "revision": -2.22
+  },
+  {
+   "date_decision": "2015-06-30",
+   "dernier_trimestre_publie": "2015-01-01",
+   "ratio_temps_reel": 76.69,
+   "ratio_revise": 76.19,
+   "ecart_temps_reel": -12.4,
+   "ecart_revise": -15.27,
+   "revision": -2.87
+  },
+  {
+   "date_decision": "2015-09-30",
+   "dernier_trimestre_publie": "2015-04-01",
+   "ratio_temps_reel": 78.41,
+   "ratio_revise": 75.87,
+   "ecart_temps_reel": -12.34,
+   "ecart_revise": -14.93,
+   "revision": -2.59
+  },
+  {
+   "date_decision": "2015-12-31",
+   "dernier_trimestre_publie": "2015-07-01",
+   "ratio_temps_reel": 78.08,
+   "ratio_revise": 75.82,
+   "ecart_temps_reel": -12.17,
+   "ecart_revise": -14.32,
+   "revision": -2.15
+  },
+  {
+   "date_decision": "2016-03-31",
+   "dernier_trimestre_publie": "2015-10-01",
+   "ratio_temps_reel": 78.28,
+   "ratio_revise": 75.64,
+   "ecart_temps_reel": -11.51,
+   "ecart_revise": -13.86,
+   "revision": -2.35
+  },
+  {
+   "date_decision": "2016-06-30",
+   "dernier_trimestre_publie": "2016-01-01",
+   "ratio_temps_reel": 78.53,
+   "ratio_revise": 75.83,
+   "ecart_temps_reel": -10.8,
+   "ecart_revise": -13.05,
+   "revision": -2.25
+  },
+  {
+   "date_decision": "2016-09-30",
+   "dernier_trimestre_publie": "2016-04-01",
+   "ratio_temps_reel": 78.33,
+   "ratio_revise": 75.63,
+   "ecart_temps_reel": -10.43,
+   "ecart_revise": -12.62,
+   "revision": -2.19
+  },
+  {
+   "date_decision": "2016-12-31",
+   "dernier_trimestre_publie": "2016-07-01",
+   "ratio_temps_reel": 78.36,
+   "ratio_revise": 75.51,
+   "ecart_temps_reel": -10.29,
+   "ecart_revise": -12.13,
+   "revision": -1.84
+  },
+  {
+   "date_decision": "2017-03-31",
+   "dernier_trimestre_publie": "2016-10-01",
+   "ratio_temps_reel": 78.2,
+   "ratio_revise": 75.23,
+   "ecart_temps_reel": -10.02,
+   "ecart_revise": -11.81,
+   "revision": -1.79
+  },
+  {
+   "date_decision": "2017-06-30",
+   "dernier_trimestre_publie": "2017-01-01",
+   "ratio_temps_reel": 78.21,
+   "ratio_revise": 75.14,
+   "ecart_temps_reel": -9.64,
+   "ecart_revise": -11.29,
+   "revision": -1.65
+  },
+  {
+   "date_decision": "2017-09-30",
+   "dernier_trimestre_publie": "2017-04-01",
+   "ratio_temps_reel": 77.47,
+   "ratio_revise": 75.18,
+   "ecart_temps_reel": -9.61,
+   "ecart_revise": -10.67,
+   "revision": -1.06
+  },
+  {
+   "date_decision": "2017-12-31",
+   "dernier_trimestre_publie": "2017-07-01",
+   "ratio_temps_reel": 77.27,
+   "ratio_revise": 74.74,
+   "ecart_temps_reel": -9.34,
+   "ecart_revise": -10.51,
+   "revision": -1.17
+  },
+  {
+   "date_decision": "2018-03-31",
+   "dernier_trimestre_publie": "2017-10-01",
+   "ratio_temps_reel": 77.21,
+   "ratio_revise": 74.18,
+   "ecart_temps_reel": -8.92,
+   "ecart_revise": -10.47,
+   "revision": -1.55
+  },
+  {
+   "date_decision": "2018-06-30",
+   "dernier_trimestre_publie": "2018-01-01",
+   "ratio_temps_reel": 76.43,
+   "ratio_revise": 73.7,
+   "ecart_temps_reel": -9.44,
+   "ecart_revise": -10.33,
+   "revision": -0.89
+  },
+  {
+   "date_decision": "2018-09-30",
+   "dernier_trimestre_publie": "2018-04-01",
+   "ratio_temps_reel": 75.35,
+   "ratio_revise": 73.35,
+   "ecart_temps_reel": -9.63,
+   "ecart_revise": -10.06,
+   "revision": -0.43
+  },
+  {
+   "date_decision": "2018-12-31",
+   "dernier_trimestre_publie": "2018-07-01",
+   "ratio_temps_reel": 74.98,
+   "ratio_revise": 73.17,
+   "ecart_temps_reel": -9.42,
+   "ecart_revise": -9.63,
+   "revision": -0.21
+  },
+  {
+   "date_decision": "2019-03-31",
+   "dernier_trimestre_publie": "2018-10-01",
+   "ratio_temps_reel": 74.9,
+   "ratio_revise": 73.35,
+   "ecart_temps_reel": -8.97,
+   "ecart_revise": -8.87,
+   "revision": 0.1
+  },
+  {
+   "date_decision": "2019-06-30",
+   "dernier_trimestre_publie": "2019-01-01",
+   "ratio_temps_reel": 74.54,
+   "ratio_revise": 73.19,
+   "ecart_temps_reel": -8.7,
+   "ecart_revise": -8.46,
+   "revision": 0.24
+  },
+  {
+   "date_decision": "2019-09-30",
+   "dernier_trimestre_publie": "2019-04-01",
+   "ratio_temps_reel": 74.2,
+   "ratio_revise": 72.98,
+   "ecart_temps_reel": -8.36,
+   "ecart_revise": -8.11,
+   "revision": 0.25
+  },
+  {
+   "date_decision": "2019-12-31",
+   "dernier_trimestre_publie": "2019-07-01",
+   "ratio_temps_reel": 74.2,
+   "ratio_revise": 72.62,
+   "ecart_temps_reel": -7.88,
+   "ecart_revise": -7.9,
+   "revision": -0.02
+  },
+  {
+   "date_decision": "2020-03-31",
+   "dernier_trimestre_publie": "2019-10-01",
+   "ratio_temps_reel": 74.32,
+   "ratio_revise": 72.57,
+   "ecart_temps_reel": -7.25,
+   "ecart_revise": -7.4,
+   "revision": -0.15
+  },
+  {
+   "date_decision": "2020-06-30",
+   "dernier_trimestre_publie": "2020-01-01",
+   "ratio_temps_reel": 75.58,
+   "ratio_revise": 73.62,
+   "ecart_temps_reel": -5.51,
+   "ecart_revise": -5.87,
+   "revision": -0.36
+  },
+  {
+   "date_decision": "2020-09-30",
+   "dernier_trimestre_publie": "2020-04-01",
+   "ratio_temps_reel": 82.67,
+   "ratio_revise": 80.19,
+   "ecart_temps_reel": 2.12,
+   "ecart_revise": 0.79,
+   "revision": -1.33
+  },
+  {
+   "date_decision": "2020-12-31",
+   "dernier_trimestre_publie": "2020-07-01",
+   "ratio_temps_reel": 77.5,
+   "ratio_revise": 74.58,
+   "ecart_temps_reel": -2.85,
+   "ecart_revise": -4.42,
+   "revision": -1.57
+  },
+  {
+   "date_decision": "2021-03-31",
+   "dernier_trimestre_publie": "2020-10-01",
+   "ratio_temps_reel": 77.41,
+   "ratio_revise": 74.1,
+   "ecart_temps_reel": -2.62,
+   "ecart_revise": -4.49,
+   "revision": -1.87
+  },
+  {
+   "date_decision": "2021-06-30",
+   "dernier_trimestre_publie": "2021-01-01",
+   "ratio_temps_reel": 76.64,
+   "ratio_revise": 72.99,
+   "ecart_temps_reel": -3.15,
+   "ecart_revise": -5.15,
+   "revision": -2.0
+  },
+  {
+   "date_decision": "2021-09-30",
+   "dernier_trimestre_publie": "2021-04-01",
+   "ratio_temps_reel": 76.21,
+   "ratio_revise": 73.53,
+   "ecart_temps_reel": -3.89,
+   "ecart_revise": -4.2,
+   "revision": -0.31
+  },
+  {
+   "date_decision": "2021-12-31",
+   "dernier_trimestre_publie": "2021-07-01",
+   "ratio_temps_reel": 75.8,
+   "ratio_revise": 73.13,
+   "ecart_temps_reel": -3.93,
+   "ecart_revise": -4.18,
+   "revision": -0.25
+  },
+  {
+   "date_decision": "2022-03-31",
+   "dernier_trimestre_publie": "2021-10-01",
+   "ratio_temps_reel": 74.71,
+   "ratio_revise": 72.07,
+   "ecart_temps_reel": -4.61,
+   "ecart_revise": -4.79,
+   "revision": -0.18
+  },
+  {
+   "date_decision": "2022-06-30",
+   "dernier_trimestre_publie": "2022-01-01",
+   "ratio_temps_reel": 75.06,
+   "ratio_revise": 72.33,
+   "ecart_temps_reel": -3.87,
+   "ecart_revise": -4.11,
+   "revision": -0.24
+  },
+  {
+   "date_decision": "2022-09-30",
+   "dernier_trimestre_publie": "2022-04-01",
+   "ratio_temps_reel": 73.53,
+   "ratio_revise": 72.14,
+   "ecart_temps_reel": -4.57,
+   "ecart_revise": -3.88,
+   "revision": 0.69
+  },
+  {
+   "date_decision": "2022-12-31",
+   "dernier_trimestre_publie": "2022-07-01",
+   "ratio_temps_reel": 73.26,
+   "ratio_revise": 72.04,
+   "ecart_temps_reel": -4.41,
+   "ecart_revise": -3.57,
+   "revision": 0.84
+  },
+  {
+   "date_decision": "2023-03-31",
+   "dernier_trimestre_publie": "2022-10-01",
+   "ratio_temps_reel": 72.52,
+   "ratio_revise": 71.77,
+   "ecart_temps_reel": -4.7,
+   "ecart_revise": -3.44,
+   "revision": 1.26
+  },
+  {
+   "date_decision": "2023-06-30",
+   "dernier_trimestre_publie": "2023-01-01",
+   "ratio_temps_reel": 72.22,
+   "ratio_revise": 70.96,
+   "ecart_temps_reel": -4.5,
+   "ecart_revise": -3.82,
+   "revision": 0.68
+  },
+  {
+   "date_decision": "2023-09-30",
+   "dernier_trimestre_publie": "2023-04-01",
+   "ratio_temps_reel": 72.57,
+   "ratio_revise": 70.73,
+   "ecart_temps_reel": -3.54,
+   "ecart_revise": -3.62,
+   "revision": -0.08
+  },
+  {
+   "date_decision": "2023-12-31",
+   "dernier_trimestre_publie": "2023-07-01",
+   "ratio_temps_reel": 71.54,
+   "ratio_revise": 69.94,
+   "ecart_temps_reel": -4.12,
+   "ecart_revise": -3.96,
+   "revision": 0.16
+  },
+  {
+   "date_decision": "2024-03-31",
+   "dernier_trimestre_publie": "2023-10-01",
+   "ratio_temps_reel": 71.38,
+   "ratio_revise": 69.39,
+   "ecart_temps_reel": -3.96,
+   "ecart_revise": -4.05,
+   "revision": -0.09
+  },
+  {
+   "date_decision": "2024-06-30",
+   "dernier_trimestre_publie": "2024-01-01",
+   "ratio_temps_reel": 71.07,
+   "ratio_revise": 69.02,
+   "ecart_temps_reel": -3.84,
+   "ecart_revise": -3.95,
+   "revision": -0.11
+  },
+  {
+   "date_decision": "2024-09-30",
+   "dernier_trimestre_publie": "2024-04-01",
+   "ratio_temps_reel": 69.66,
+   "ratio_revise": 68.43,
+   "ecart_temps_reel": -4.24,
+   "ecart_revise": -4.07,
+   "revision": 0.17
+  },
+  {
+   "date_decision": "2024-12-31",
+   "dernier_trimestre_publie": "2024-07-01",
+   "ratio_temps_reel": 69.33,
+   "ratio_revise": 68.17,
+   "ecart_temps_reel": -3.91,
+   "ecart_revise": -3.86,
+   "revision": 0.05
+  },
+  {
+   "date_decision": "2025-03-31",
+   "dernier_trimestre_publie": "2024-10-01",
+   "ratio_temps_reel": 67.94,
+   "ratio_revise": 67.66,
+   "ecart_temps_reel": -4.73,
+   "ecart_revise": -3.88,
+   "revision": 0.85
+  },
+  {
+   "date_decision": "2025-06-30",
+   "dernier_trimestre_publie": "2025-01-01",
+   "ratio_temps_reel": 67.61,
+   "ratio_revise": 67.64,
+   "ecart_temps_reel": -4.64,
+   "ecart_revise": -3.44,
+   "revision": 1.2
+  },
+  {
+   "date_decision": "2025-09-30",
+   "dernier_trimestre_publie": "2025-04-01",
+   "ratio_temps_reel": 67.08,
+   "ratio_revise": 67.19,
+   "ecart_temps_reel": -4.39,
+   "ecart_revise": -3.43,
+   "revision": 0.96
+  },
+  {
+   "date_decision": "2025-12-31",
+   "dernier_trimestre_publie": "2025-04-01",
+   "ratio_temps_reel": 67.08,
+   "ratio_revise": 67.19,
+   "ecart_temps_reel": -4.39,
+   "ecart_revise": -3.43,
+   "revision": 0.96
+  },
+  {
+   "date_decision": "2026-03-31",
+   "dernier_trimestre_publie": "2025-10-01",
+   "ratio_temps_reel": 66.58,
+   "ratio_revise": 66.55,
+   "ecart_temps_reel": -4.04,
+   "ecart_revise": -3.13,
+   "revision": 0.91
+  },
+  {
+   "date_decision": "2026-06-30",
+   "dernier_trimestre_publie": "2026-01-01",
+   "ratio_temps_reel": 66.12,
+   "ratio_revise": 66.23,
+   "ecart_temps_reel": -4.02,
+   "ecart_revise": -3.0,
+   "revision": 1.02
+  },
+  {
+   "date_decision": "2026-09-30",
+   "dernier_trimestre_publie": "2026-04-01",
+   "ratio_temps_reel": 65.65,
+   "ratio_revise": 65.67,
+   "ecart_temps_reel": -3.06,
+   "ecart_revise": -3.09,
+   "revision": -0.03
+  }
+ ],
+ "summary": {
+  "trimestres": 109,
+  "correlation_ecarts": 0.994,
+  "revision_moyenne_absolue_pts": 0.84,
+  "revision_max_absolue_pts": 2.87,
+  "accord_de_zone_bis": 0.991,
+  "avant_crise_premier_depassement_2_temps_reel": "2001-12-31",
+  "avant_crise_premier_depassement_2_revise": "2001-12-31",
+  "avant_crise_premier_depassement_10_temps_reel": null,
+  "avant_crise_premier_depassement_10_revise": null,
+  "ecart_temps_reel_mi_2007": 7.15,
+  "ecart_revise_mi_2007": 7.91,
+  "series": {
+   "dette": "FRED CMDEBT",
+   "pib": "FRED GDP"
+  },
+  "unites": "converties en milliards de dollars selon les métadonnées de chaque millésime",
+  "lambda": 400000,
+  "limite": "Ménages seulement (pas de millésimes de dette des entreprises avant 2010) ; un seul pays, une seule crise : étude de cas, pas un test statistique."
+ }
+}

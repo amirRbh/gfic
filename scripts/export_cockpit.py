@@ -101,3 +101,14 @@ wide = wid.pivot_table(index=["country", "annee"], columns="indicator_id", value
 dump("richesse_historique", [{k: (None if (isinstance(v, float) and v != v) else (round(v, 2) if isinstance(v, float) else v))
                               for k, v in r.items()} for r in wide.to_dict("records")],
      [{"label": "Source", "value": "World Inequality Database, archive complète (wid.world/bulk_download), parts converties en %"}])
+
+# Écart de crédit américain : millésimes ALFRED (temps réel) contre données révisées
+rt_path = settings.outputs_dir / "realtime_us.json"
+if rt_path.exists():
+    rt = json.loads(rt_path.read_text())
+    sm = rt["summary"]
+    dump("temps_reel_us", rt["rows"], [
+        {"label": "Source", "value": "FRED / ALFRED : CMDEBT (dette des ménages, Z.1) et GDP, millésime en vigueur à chaque date"},
+        {"label": "Méthode", "value": "Ratio dette des ménages / PIB, écart à la tendance HP unilatérale (λ = 400 000)"},
+        {"label": "Résumé", "value": f"corrélation {sm['correlation_ecarts']}, révision moyenne {sm['revision_moyenne_absolue_pts']} pt, accord de zone BIS {sm['accord_de_zone_bis']}"},
+        {"label": "Limite", "value": sm["limite"]}])

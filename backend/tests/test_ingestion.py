@@ -99,6 +99,22 @@ def test_fred_public_csv_without_key_and_hides_key(tmp_path, monkeypatch):
     assert [o.value for o in res.observations] == [3.95, None] and "SECRET" not in res.provenance.url
 
 
+def test_fred_ratio_code_and_error_redaction(tmp_path, monkeypatch):
+    from gfic.config import settings
+    monkeypatch.setattr(settings, "fred_api_key", "SECRET")
+    data = {"CP": [("2024-01-01", "300"), ("2024-04-01", "330")], "GDP": [("2024-01-01", "2000"), ("2024-07-01", "2100")]}
+    def h(req):
+        obs = [{"date": d, "value": v} for d, v in data[req.url.params["series_id"]]]
+        return httpx.Response(200, json={"observations": obs})
+    res = FRED(client(h), raw_dir=tmp_path).fetch("corporate_profits_gdp", "CP / GDP")
+    assert res.provenance.status == "ok" and "SECRET" not in res.provenance.url
+    assert [(o.value, o.status) for o in res.observations] == [(15.0, "derived"), (None, "derived")]
+    def boom(req):
+        raise httpx.ConnectError(f"échec vers {req.url}")
+    res = FRED(client(boom), raw_dir=tmp_path).fetch("x", "DGS10")
+    assert res.provenance.status == "blocked" and "SECRET" not in res.provenance.message
+
+
 def test_oecd_and_ecb_sdmx(tmp_path):
     body = "DATAFLOW,REF_AREA,TIME_PERIOD,OBS_VALUE\nX,FRA,2024-Q2,104.3\n"
     for C in (OECD, ECB):

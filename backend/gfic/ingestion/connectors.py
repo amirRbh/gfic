@@ -116,6 +116,29 @@ class FRED(Connector):
             params |= {"realtime_start": kw["realtime_start"], "realtime_end": kw["realtime_start"]}
         return "https://api.stlouisfed.org/fred/series/observations", params
 
+    def fetch(self, indicator_id, code, country=None, **kw):
+        """Code « A / B » : ratio de deux séries FRED (×100), aligné sur les périodes communes."""
+        if " / " not in code:
+            return super().fetch(indicator_id, code, country, **kw)
+        num_code, den_code = (c.strip() for c in code.split(" / ", 1))
+        num = super().fetch(indicator_id, num_code, country, **kw)
+        den = super().fetch(indicator_id, den_code, country, **kw)
+        prov = num.provenance
+        prov.url = f"{num.provenance.url} ÷ {den.provenance.url}"
+        if den.provenance.status != "ok":
+            prov.status, prov.message = den.provenance.status, f"dénominateur {den_code} : {den.provenance.message}"
+        if prov.status != "ok":
+            return type(num)([], prov)
+        by_period = {o.period: o.value for o in den.observations}
+        out = []
+        for o in num.observations:
+            d = by_period.get(o.period)
+            v = None if o.value is None or not d else 100.0 * o.value / d
+            out.append(Observation(indicator_id, o.country, o.period, o.period_end, v, status="derived"))
+        if not out:
+            prov.status, prov.message = "empty", "aucune période commune"
+        return type(num)(out, prov)
+
     def parse(self, payload, indicator_id, country, **kw):
         if payload[:1] != b"{":  # CSV public : observation_date,<CODE>
             out = []

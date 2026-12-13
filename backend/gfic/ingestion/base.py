@@ -118,7 +118,7 @@ class Connector:
         try:
             r = self.client.get(url, params=params)
         except httpx.HTTPError as e:
-            prov.status, prov.message = "blocked", f"{type(e).__name__}: {e}"
+            prov.status, prov.message = "blocked", re.sub(r"(api_key=)[^&\s]+", r"\1***", f"{type(e).__name__}: {e}")
             return FetchResult([], prov)
         payload = r.content
         prov.sha256 = hashlib.sha256(payload).hexdigest()
