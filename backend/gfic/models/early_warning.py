@@ -49,9 +49,9 @@ def lag_features(feat: pd.DataFrame) -> pd.DataFrame:
 
 def make_models(seed: int = 0) -> dict:
     out = {
-        "logit": make_pipeline(StandardScaler(), LogisticRegression(C=0.5, max_iter=2000, class_weight="balanced")),
-        "random_forest": RandomForestClassifier(n_estimators=300, min_samples_leaf=5, class_weight="balanced_subsample",
-                                                random_state=seed, n_jobs=1),
+        # Pas de pondération des classes : les probabilités doivent rester calibrées (score de Brier)
+        "logit": make_pipeline(StandardScaler(), LogisticRegression(C=0.5, max_iter=2000)),
+        "random_forest": RandomForestClassifier(n_estimators=300, min_samples_leaf=10, random_state=seed, n_jobs=1),
     }
     try:
         from xgboost import XGBClassifier
@@ -63,7 +63,7 @@ def make_models(seed: int = 0) -> dict:
 
 
 def walk_forward(panel: pd.DataFrame, features: list[str], horizon: int, first_year: int = 1995,
-                 min_train_events: int = 5, benchmark: str = "credit_gap") -> pd.DataFrame:
+                 min_train_events: int = 5, benchmark: str = "credit_gap", benchmark_sign: int = 1) -> pd.DataFrame:
     """panel : country, year, y, excluded, <features>. Renvoie les prévisions hors échantillon par modèle."""
     data = panel[~panel["excluded"]].dropna(subset=features)
     preds = []
@@ -73,7 +73,7 @@ def walk_forward(panel: pd.DataFrame, features: list[str], horizon: int, first_y
         if test.empty or train["y"].sum() < min_train_events or train["y"].nunique() < 2:
             continue
         row = test[["country", "year", "y"]].copy()
-        row["benchmark"] = test[benchmark].values if benchmark in test else np.nan
+        row["benchmark"] = benchmark_sign * test[benchmark].values if benchmark in test else np.nan
         for name, m in make_models().items():
             m.fit(train[features].values, train["y"].values)
             row[name] = m.predict_proba(test[features].values)[:, 1]
@@ -135,13 +135,13 @@ def deployment_decision(preds: pd.DataFrame, models: list[str]) -> dict:
     winner = None
     for m in models:
         mt = evaluate(preds, m)
-        ok = (mt.auc > bench.auc) and (mt.brier is not None and mt.brier < naive_brier)
+        ok = (mt.auc > bench.auc) and (mt.brier is not None and mt.brier < 0.99 * naive_brier)
         report["models"][m] = mt.__dict__ | {"beats_benchmark": bool(ok)}
         if ok and (winner is None or mt.auc > report["models"][winner]["auc"]):
             winner = m
     report["deployed"] = winner
     report["verdict"] = (f"Modèle déployé : {winner}" if winner else
-                         "Aucun modèle ne bat le benchmark : l'interface affiche l'écart de crédit seul.")
+                         "Aucun modèle ne bat le benchmark : l'interface affiche le benchmark seul.")
     return report
 
 

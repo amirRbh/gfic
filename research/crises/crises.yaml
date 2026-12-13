@@ -14,11 +14,12 @@
     currency: 1981
     sovereign: 1982
   metrics:
-    output_loss_pct_gdp: null
-    fiscal_cost_pct_gdp: null
+    output_loss_pct_gdp: 58.2
+    fiscal_cost_pct_gdp: 55.1
     equity_drawdown_pct: null
     equity_index: null
-    status: null
+    status: lv2026_verified
+    lv_country: ARG
   triggers:
   - fin de la tablita
   transmission:
@@ -27,6 +28,8 @@
   - banques
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Libéralisation financière de 1977 et calendrier de dévaluation
     préannoncé (tablita).
   B_dette_levier: Endettement rapide en dollars des entreprises.
@@ -42,8 +45,8 @@
   K_repartition_pertes_gains: Garantie des dépôts financée par l'émission monétaire,
     donc par l'inflation.
   L_lecons_surveillance: Garantie des dépôts sans supervision = risque moral.
-  severity: 3.2
-  severity_coverage: 0.6
+  severity: 5.4
+  severity_coverage: 0.9
 - id: volcker_1980
   name: Désinflation Volcker et double récession américaine
   start_year: 1980
@@ -112,11 +115,12 @@
     currency: 1982
     sovereign: 1983
   metrics:
-    output_loss_pct_gdp: null
-    fiscal_cost_pct_gdp: null
+    output_loss_pct_gdp: 8.6
+    fiscal_cost_pct_gdp: 42.9
     equity_drawdown_pct: null
     equity_index: null
-    status: null
+    status: lv2026_verified
+    lv_country: CHL
   triggers:
   - fin d'un ancrage de change
   transmission:
@@ -127,6 +131,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Díaz-Alejandro (1985), Good-bye financial repression, hello financial crash
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Libéralisation financière rapide après 1975 et ancrage du
     peso au dollar en 1979.
   B_dette_levier: Explosion du crédit en dollars aux conglomérats liés aux banques.
@@ -146,8 +152,8 @@
     des conglomérats éliminés.
   L_lecons_surveillance: 'Prêts connectés et crédit en devises sous ancrage fixe :
     combinaison à haut risque.'
-  severity: 3.5
-  severity_coverage: 0.6
+  severity: 4.5
+  severity_coverage: 0.9
 - id: latam_debt_1982
   name: Crise de la dette latino-américaine
   start_year: 1982
@@ -267,11 +273,12 @@
   laeven_valencia:
     banking: 1988
   metrics:
-    output_loss_pct_gdp: 0
+    output_loss_pct_gdp: 0.0
     fiscal_cost_pct_gdp: 3.7
     equity_drawdown_pct: null
     equity_index: null
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: USA
   triggers:
   - déréglementation
   - chute de l'immobilier régional
@@ -283,6 +290,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - FDIC (1997), History of the Eighties
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Caisses spécialisées dans le crédit immobilier à taux fixe,
     déjà insolvables en valeur de marché après 1980.
   B_dette_levier: Prise de risque accrue après la déréglementation de 1982.
@@ -404,11 +413,12 @@
     banking: 1991
     currency: 1993
   metrics:
-    output_loss_pct_gdp: 70
+    output_loss_pct_gdp: 69.6
     fiscal_cost_pct_gdp: 12.8
     equity_drawdown_pct: null
     equity_index: null
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: FIN
   triggers:
   - effondrement des exportations vers l'URSS
   transmission:
@@ -418,6 +428,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Honkapohja (2009), The 1990's financial crises in Nordic countries
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Libéralisation financière et boom du crédit en devises.
   B_dette_levier: Crédit en devises aux ménages et entreprises.
   C_environnement_monetaire_budgetaire: Ancrage du mark finlandais.
@@ -431,7 +443,7 @@
     de 17 %.
   K_repartition_pertes_gains: Chômage concentré sur les jeunes et l'industrie.
   L_lecons_surveillance: 'Crédit en devises et choc externe : combinaison destructrice.'
-  severity: 5.2
+  severity: 5.1
   severity_coverage: 0.9
 - id: norway_1991
   name: Crise bancaire norvégienne
@@ -446,11 +458,12 @@
   laeven_valencia:
     banking: 1991
   metrics:
-    output_loss_pct_gdp: null
-    fiscal_cost_pct_gdp: null
+    output_loss_pct_gdp: 5.1
+    fiscal_cost_pct_gdp: 2.7
     equity_drawdown_pct: null
     equity_index: null
-    status: null
+    status: lv2026_verified
+    lv_country: NOR
   triggers:
   - choc pétrolier inverse
   - chute immobilière
@@ -461,6 +474,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Norges Bank (2004), The Norwegian Banking Crisis
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Libéralisation du crédit au milieu des années 1980.
   B_dette_levier: Boom du crédit immobilier.
   C_environnement_monetaire_budgetaire: Taux élevés pour défendre la couronne.
@@ -474,8 +489,8 @@
   J_consequences: Restructuration rapide et rentable pour l'État à terme.
   K_repartition_pertes_gains: Actionnaires éliminés plutôt que contribuables.
   L_lecons_surveillance: 'Résolution rapide : coût final faible.'
-  severity: 3.2
-  severity_coverage: 0.6
+  severity: 3.4
+  severity_coverage: 0.9
 - id: sweden_1991
   name: Crise bancaire suédoise
   start_year: 1991
@@ -492,11 +507,12 @@
     banking: 1991
     currency: 1993
   metrics:
-    output_loss_pct_gdp: 33
+    output_loss_pct_gdp: 32.9
     fiscal_cost_pct_gdp: 3.6
     equity_drawdown_pct: null
     equity_index: null
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: SWE
   triggers:
   - hausse des taux
   - chute immobilière
@@ -508,6 +524,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Englund (1999), The Swedish banking crisis
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Déréglementation du crédit en 1985.
   B_dette_levier: Crédit immobilier et commercial en forte hausse.
   C_environnement_monetaire_budgetaire: Couronne ancrée à l'écu ; hausse du taux marginal
@@ -633,11 +651,12 @@
     banking: 1994
     currency: 1995
   metrics:
-    output_loss_pct_gdp: 14
+    output_loss_pct_gdp: 13.7
     fiscal_cost_pct_gdp: 19.3
     equity_drawdown_pct: null
     equity_index: null
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: MEX
   triggers:
   - dévaluation
   - chocs politiques
@@ -649,6 +668,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Sachs, Tornell & Velasco (1996), The Mexican peso crisis
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Privatisations bancaires et boom du crédit après 1991.
   B_dette_levier: Tesobonos (dette publique indexée sur le dollar) à court terme.
   C_environnement_monetaire_budgetaire: Bande de change étroite, hausse des taux américains.
@@ -678,11 +699,12 @@
   laeven_valencia:
     banking: 1995
   metrics:
-    output_loss_pct_gdp: null
-    fiscal_cost_pct_gdp: null
+    output_loss_pct_gdp: 0.0
+    fiscal_cost_pct_gdp: 2.0
     equity_drawdown_pct: null
     equity_index: null
-    status: null
+    status: lv2026_verified
+    lv_country: ARG
   triggers:
   - contagion
   transmission:
@@ -691,6 +713,8 @@
   - banques
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Currency board (convertibilité) depuis 1991.
   B_dette_levier: Dépendance aux capitaux étrangers.
   C_environnement_monetaire_budgetaire: Pas de prêteur en dernier ressort (currency
@@ -705,7 +729,7 @@
   K_repartition_pertes_gains: Fusion ou fermeture de nombreuses petites banques.
   L_lecons_surveillance: Un currency board limite les outils de crise.
   severity: 2.9
-  severity_coverage: 0.6
+  severity_coverage: 0.9
 - id: indonesia_1997
   name: Crise asiatique — Indonésie
   start_year: 1997
@@ -723,11 +747,12 @@
     currency: 1997
     sovereign: 1999
   metrics:
-    output_loss_pct_gdp: 69
+    output_loss_pct_gdp: 69.0
     fiscal_cost_pct_gdp: 56.8
     equity_drawdown_pct: null
     equity_index: null
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: IDN
   triggers:
   - contagion
   transmission:
@@ -739,6 +764,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Radelet & Sachs (1998)
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Croissance forte, conglomérats liés au pouvoir.
   B_dette_levier: Dette privée externe non couverte.
   C_environnement_monetaire_budgetaire: Bande de change, gouvernance faible.
@@ -769,11 +796,12 @@
   laeven_valencia:
     banking: 1997
   metrics:
-    output_loss_pct_gdp: 45
-    fiscal_cost_pct_gdp: 14
+    output_loss_pct_gdp: 45.0
+    fiscal_cost_pct_gdp: 8.6
     equity_drawdown_pct: null
     equity_index: null
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: JPN
   triggers:
   - faillites de grandes institutions
   transmission:
@@ -784,6 +812,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Hoshi & Kashyap (2004), Japan's Financial Crisis and Economic Stagnation
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Créances douteuses non reconnues depuis 1991.
   B_dette_levier: Entreprises zombies maintenues par les banques.
   C_environnement_monetaire_budgetaire: Taux proches de zéro, hausse de la TVA en
@@ -800,7 +830,7 @@
   J_consequences: Décennie perdue prolongée, taux zéro puis QE (2001).
   K_repartition_pertes_gains: Contribuables, épargnants.
   L_lecons_surveillance: Le coût de l'attente ; nécessité d'un régime de résolution.
-  severity: 4.7
+  severity: 4.6
   severity_coverage: 0.9
 - id: korea_1997
   name: Crise asiatique — Corée du Sud
@@ -817,11 +847,12 @@
     banking: 1997
     currency: 1998
   metrics:
-    output_loss_pct_gdp: 50
+    output_loss_pct_gdp: 57.6
     fiscal_cost_pct_gdp: 31.2
     equity_drawdown_pct: null
     equity_index: null
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: KOR
   triggers:
   - contagion
   - faillites de chaebols
@@ -833,6 +864,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Radelet & Sachs (1998)
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Chaebols très endettés, ouverture financière à court terme.
   B_dette_levier: Dette extérieure courte des banques.
   C_environnement_monetaire_budgetaire: Won géré, entrée dans l'OCDE en 1996.
@@ -846,7 +879,7 @@
   J_consequences: PIB −5,1 % en 1998, puis reprise rapide.
   K_repartition_pertes_gains: Restructuration des chaebols, chômage.
   L_lecons_surveillance: Le refinancement interbancaire court est le maillon faible.
-  severity: 4.7
+  severity: 4.8
   severity_coverage: 0.9
 - id: malaysia_1997
   name: Crise asiatique — Malaisie
@@ -863,11 +896,12 @@
     banking: 1997
     currency: 1998
   metrics:
-    output_loss_pct_gdp: null
-    fiscal_cost_pct_gdp: null
+    output_loss_pct_gdp: 31.4
+    fiscal_cost_pct_gdp: 16.4
     equity_drawdown_pct: null
     equity_index: null
-    status: null
+    status: lv2026_verified
+    lv_country: MYS
   triggers:
   - contagion
   transmission:
@@ -879,6 +913,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Kaplan & Rodrik (2001), Did the Malaysian capital controls work?
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Boom boursier et du crédit.
   B_dette_levier: Crédit domestique élevé, dette externe plus faible.
   C_environnement_monetaire_budgetaire: Ringgit géré.
@@ -892,8 +928,8 @@
   J_consequences: Récession en 1998 puis reprise.
   K_repartition_pertes_gains: —
   L_lecons_surveillance: Le contrôle des capitaux comme outil de crise reste débattu.
-  severity: 3.2
-  severity_coverage: 0.6
+  severity: 4.2
+  severity_coverage: 0.9
 - id: thailand_1997
   name: Crise asiatique — Thaïlande
   start_year: 1997
@@ -909,11 +945,12 @@
     banking: 1997
     currency: 1997
   metrics:
-    output_loss_pct_gdp: 109
+    output_loss_pct_gdp: 109.3
     fiscal_cost_pct_gdp: 43.8
     equity_drawdown_pct: null
     equity_index: null
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: THA
   triggers:
   - attaque contre le baht
   transmission:
@@ -925,6 +962,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Radelet & Sachs (1998), The East Asian Financial Crisis
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Croissance forte, ancrage au dollar, ouverture du compte
     de capital (BIBF).
   B_dette_levier: Dette extérieure à court terme en dollars.
@@ -958,11 +997,12 @@
     banking: 1998
     sovereign: 1999
   metrics:
-    output_loss_pct_gdp: null
-    fiscal_cost_pct_gdp: null
+    output_loss_pct_gdp: 25.4
+    fiscal_cost_pct_gdp: 21.7
     equity_drawdown_pct: null
     equity_index: null
-    status: null
+    status: lv2026_verified
+    lv_country: ECU
   triggers:
   - El Niño
   - chute du pétrole
@@ -973,6 +1013,8 @@
   - souverain
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Choc climatique El Niño et chute du pétrole.
   B_dette_levier: Dette publique élevée.
   C_environnement_monetaire_budgetaire: Garantie générale des dépôts.
@@ -986,8 +1028,8 @@
   K_repartition_pertes_gains: Épargnants dont les dépôts ont été convertis à un taux
     défavorable.
   L_lecons_surveillance: Crise jumelle bancaire-souveraine.
-  severity: 3.2
-  severity_coverage: 0.6
+  severity: 4.1
+  severity_coverage: 0.9
 - id: ltcm_1998
   name: Quasi-faillite de LTCM
   start_year: 1998
@@ -1050,10 +1092,11 @@
     sovereign: 1998
   metrics:
     output_loss_pct_gdp: null
-    fiscal_cost_pct_gdp: null
+    fiscal_cost_pct_gdp: 6.0
     equity_drawdown_pct: null
     equity_index: null
-    status: null
+    status: lv2026_verified
+    lv_country: RUS
   triggers:
   - défaut sur la dette domestique
   transmission:
@@ -1065,6 +1108,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Kharas, Pinto & Ulatov (2001)
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Déficits budgétaires chroniques, chute du pétrole.
   B_dette_levier: Dette domestique courte (GKO) très rémunérée.
   C_environnement_monetaire_budgetaire: Ancrage glissant du rouble.
@@ -1080,8 +1125,8 @@
   K_repartition_pertes_gains: Épargnants et investisseurs étrangers.
   L_lecons_surveillance: Un défaut d'un pays moyen peut déclencher une fuite mondiale
     vers la qualité.
-  severity: 3.0
-  severity_coverage: 0.6
+  severity: 3.2
+  severity_coverage: 0.7
 - id: brazil_1999
   name: Crise du real
   start_year: 1999
@@ -1184,11 +1229,12 @@
     banking: 2000
     currency: 2001
   metrics:
-    output_loss_pct_gdp: null
-    fiscal_cost_pct_gdp: 32
+    output_loss_pct_gdp: 37.6
+    fiscal_cost_pct_gdp: 32.0
     equity_drawdown_pct: null
     equity_index: null
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: TUR
   triggers:
   - crise de liquidité interbancaire
   transmission:
@@ -1198,6 +1244,8 @@
   - souverain
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Programme de désinflation avec ancrage glissant (1999).
   B_dette_levier: Banques gorgées de titres publics financés à court terme.
   C_environnement_monetaire_budgetaire: Ancrage glissant.
@@ -1214,8 +1262,8 @@
   J_consequences: PIB −5,7 % en 2001.
   K_repartition_pertes_gains: Coût budgétaire élevé.
   L_lecons_surveillance: Banques publiques comme passifs conditionnels de l'État.
-  severity: 3.7
-  severity_coverage: 0.7
+  severity: 4.4
+  severity_coverage: 0.9
 - id: argentina_2001
   name: Crise et défaut argentins
   start_year: 2001
@@ -1233,11 +1281,12 @@
     currency: 2002
     sovereign: 2001
   metrics:
-    output_loss_pct_gdp: 71
+    output_loss_pct_gdp: 71.0
     fiscal_cost_pct_gdp: 9.6
     equity_drawdown_pct: null
     equity_index: null
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: ARG
   triggers:
   - perte d'accès au marché
   transmission:
@@ -1249,6 +1298,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Reinhart & Rogoff (2009), This Time Is Different
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Currency board depuis 1991, récession depuis 1998.
   B_dette_levier: Dette publique en dollars de l'ordre de 50 % du PIB.
   C_environnement_monetaire_budgetaire: Pas de politique monétaire autonome.
@@ -1282,11 +1333,12 @@
     currency: 2002
     sovereign: 2002
   metrics:
-    output_loss_pct_gdp: null
-    fiscal_cost_pct_gdp: null
+    output_loss_pct_gdp: 66.1
+    fiscal_cost_pct_gdp: 20.0
     equity_drawdown_pct: null
     equity_index: null
-    status: null
+    status: lv2026_verified
+    lv_country: URY
   triggers:
   - contagion argentine
   transmission:
@@ -1295,6 +1347,8 @@
   - banques
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Place financière régionale, dépôts argentins.
   B_dette_levier: Dollarisation des dépôts et des prêts.
   C_environnement_monetaire_budgetaire: Bande de change.
@@ -1307,8 +1361,8 @@
   J_consequences: PIB −7,7 % en 2002.
   K_repartition_pertes_gains: —
   L_lecons_surveillance: Un échange de dette volontaire et précoce limite les dégâts.
-  severity: 3.4
-  severity_coverage: 0.6
+  severity: 5.1
+  severity_coverage: 0.9
 - id: gfc_us_2007
   name: Crise des subprimes et grande crise financière
   start_year: 2007
@@ -1324,11 +1378,12 @@
   laeven_valencia:
     banking: 2007
   metrics:
-    output_loss_pct_gdp: 31
+    output_loss_pct_gdp: 30.0
     fiscal_cost_pct_gdp: 4.5
     equity_drawdown_pct: -56.8
     equity_index: S&P 500 (oct. 2007-mars 2009)
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: USA
   triggers:
   - chute de l'immobilier
   - faillite de Lehman
@@ -1344,6 +1399,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Financial Crisis Inquiry Commission (2011)
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Taux bas après 2001, excédents d'épargne asiatiques.
   B_dette_levier: Dette des ménages à près de 100 % du PIB ; levier des banques d'investissement
     supérieur à 30.
@@ -1362,7 +1419,7 @@
     gagnants après le QE.
   L_lecons_surveillance: Surveiller l'intermédiation non bancaire, le financement
     de gros et la titrisation.
-  severity: 6.4
+  severity: 6.3
   severity_coverage: 1.0
 - id: uk_2007
   name: Crise bancaire britannique (Northern Rock, RBS, Lloyds)
@@ -1377,11 +1434,12 @@
   laeven_valencia:
     banking: 2007
   metrics:
-    output_loss_pct_gdp: 25
+    output_loss_pct_gdp: 25.3
     fiscal_cost_pct_gdp: 8.8
     equity_drawdown_pct: null
     equity_index: null
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: GBR
   triggers:
   - gel du marché monétaire
   transmission:
@@ -1391,6 +1449,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Bank of England (2009)
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Boom immobilier et du crédit.
   B_dette_levier: Bilans bancaires de plus de 4 fois le PIB.
   C_environnement_monetaire_budgetaire: —
@@ -1421,11 +1481,12 @@
   laeven_valencia:
     banking: 2008
   metrics:
-    output_loss_pct_gdp: null
-    fiscal_cost_pct_gdp: null
+    output_loss_pct_gdp: 93.9
+    fiscal_cost_pct_gdp: 8.1
     equity_drawdown_pct: null
     equity_index: null
-    status: null
+    status: lv2026_verified
+    lv_country: LVA
   triggers:
   - arrêt des flux de capitaux
   transmission:
@@ -1435,6 +1496,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - Vienna Initiative (2009)
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Convergence rapide financée par les banques mères occidentales.
   B_dette_levier: Prêts hypothécaires en francs suisses et en euros.
   C_environnement_monetaire_budgetaire: Ancrages (Lettonie).
@@ -1449,8 +1512,8 @@
   J_consequences: PIB letton −14 % en 2009.
   K_repartition_pertes_gains: Ménages endettés en devises.
   L_lecons_surveillance: Prêts en devises aux ménages.
-  severity: 4.0
-  severity_coverage: 0.6
+  severity: 6.0
+  severity_coverage: 0.9
 - id: europe_banks_2008
   name: Crises bancaires d'Europe continentale (Fortis, Dexia, Hypo Real Estate)
   start_year: 2008
@@ -1469,11 +1532,12 @@
   laeven_valencia:
     banking: 2008
   metrics:
-    output_loss_pct_gdp: null
-    fiscal_cost_pct_gdp: null
+    output_loss_pct_gdp: 12.3
+    fiscal_cost_pct_gdp: 2.7
     equity_drawdown_pct: null
     equity_index: null
-    status: null
+    status: lv2026_verified
+    lv_country: DEU
   triggers:
   - exposition aux actifs américains
   transmission:
@@ -1483,6 +1547,8 @@
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
   - McGuire & von Peter (2009), The US dollar shortage in global banking, BIS QR
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Banques européennes acheteuses de produits structurés américains.
   B_dette_levier: Besoin de financement en dollars de plusieurs milliers de Md.
   C_environnement_monetaire_budgetaire: —
@@ -1495,8 +1561,8 @@
   J_consequences: Sauvetages de Fortis, Dexia, HRE, IKB.
   K_repartition_pertes_gains: Contribuables nationaux.
   L_lecons_surveillance: Disparité de devises dans les bilans bancaires.
-  severity: 4.2
-  severity_coverage: 0.6
+  severity: 4.5
+  severity_coverage: 0.9
 - id: iceland_2008
   name: Effondrement bancaire islandais
   start_year: 2008
@@ -1512,11 +1578,12 @@
     banking: 2008
     currency: 2008
   metrics:
-    output_loss_pct_gdp: 43
-    fiscal_cost_pct_gdp: 44.2
+    output_loss_pct_gdp: 34.5
+    fiscal_cost_pct_gdp: 37.6
     equity_drawdown_pct: -95
     equity_index: OMX Iceland 15
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: ISL
   triggers:
   - gel du financement
   transmission:
@@ -1525,6 +1592,8 @@
   - banques
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Trois banques avec un bilan d'environ 10 fois le PIB.
   B_dette_levier: Prêts en devises aux ménages.
   C_environnement_monetaire_budgetaire: Taux élevés, carry trade sur la couronne.
@@ -1538,7 +1607,7 @@
   J_consequences: Couronne en chute, reprise ensuite.
   K_repartition_pertes_gains: Créanciers étrangers ; ménages endettés en devises.
   L_lecons_surveillance: Une banque trop grande pour être sauvée.
-  severity: 6.1
+  severity: 5.8
   severity_coverage: 1.0
 - id: ireland_2008
   name: Crise bancaire irlandaise
@@ -1555,11 +1624,12 @@
   laeven_valencia:
     banking: 2008
   metrics:
-    output_loss_pct_gdp: 106
+    output_loss_pct_gdp: 107.7
     fiscal_cost_pct_gdp: 37.6
     equity_drawdown_pct: null
     equity_index: null
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: IRL
   triggers:
   - chute immobilière
   transmission:
@@ -1569,6 +1639,8 @@
   - immobilier
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Boom immobilier dans la zone euro à taux bas.
   B_dette_levier: Crédit bancaire financé par le marché interbancaire européen.
   C_environnement_monetaire_budgetaire: Taux BCE inadaptés au cycle irlandais.
@@ -1598,11 +1670,12 @@
   laeven_valencia:
     banking: 2008
   metrics:
-    output_loss_pct_gdp: null
-    fiscal_cost_pct_gdp: null
+    output_loss_pct_gdp: 38.8
+    fiscal_cost_pct_gdp: 5.4
     equity_drawdown_pct: null
     equity_index: null
-    status: null
+    status: lv2026_verified
+    lv_country: ESP
   triggers:
   - chute immobilière
   transmission:
@@ -1612,6 +1685,8 @@
   - immobilier
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Boom immobilier de 1997 à 2007.
   B_dette_levier: Crédit aux promoteurs.
   C_environnement_monetaire_budgetaire: Taux BCE bas.
@@ -1624,8 +1699,8 @@
   J_consequences: Chômage au-delà de 25 %.
   K_repartition_pertes_gains: Jeunes et salariés précaires.
   L_lecons_surveillance: Gouvernance des banques publiques ou mutualistes.
-  severity: 3.8
-  severity_coverage: 0.6
+  severity: 4.7
+  severity_coverage: 0.9
 - id: dubai_2009
   name: Moratoire de Dubai World
   start_year: 2009
@@ -1735,11 +1810,12 @@
     banking: 2008
     sovereign: 2012
   metrics:
-    output_loss_pct_gdp: 64
-    fiscal_cost_pct_gdp: 27.3
+    output_loss_pct_gdp: 64.9
+    fiscal_cost_pct_gdp: 28.7
     equity_drawdown_pct: null
     equity_index: null
-    status: lv2018_recalled
+    status: lv2026_verified
+    lv_country: GRC
   triggers:
   - perte d'accès au marché
   transmission:
@@ -1750,6 +1826,8 @@
   - banques
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Déficit public révisé à plus de 12 % du PIB.
   B_dette_levier: Dette publique supérieure à 120 % du PIB.
   C_environnement_monetaire_budgetaire: Pas de dévaluation possible.
@@ -1764,7 +1842,7 @@
   J_consequences: PIB −25 % entre 2008 et 2013.
   K_repartition_pertes_gains: Retraités, salariés ; créanciers privés décotés.
   L_lecons_surveillance: Retarder la restructuration augmente le coût.
-  severity: 5.9
+  severity: 6.0
   severity_coverage: 0.9
 - id: cyprus_2013
   name: Crise bancaire chypriote (bail-in)
@@ -1779,11 +1857,12 @@
   laeven_valencia:
     banking: 2011
   metrics:
-    output_loss_pct_gdp: null
-    fiscal_cost_pct_gdp: null
+    output_loss_pct_gdp: 59.3
+    fiscal_cost_pct_gdp: 18.0
     equity_drawdown_pct: null
     equity_index: null
-    status: null
+    status: lv2026_verified
+    lv_country: CYP
   triggers:
   - pertes sur la dette grecque
   transmission:
@@ -1792,6 +1871,8 @@
   - banques
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Bilans bancaires de 7 fois le PIB, dépôts non-résidents.
   B_dette_levier: —
   C_environnement_monetaire_budgetaire: —
@@ -1805,8 +1886,8 @@
   J_consequences: Liquidation de Laiki, recapitalisation de Bank of Cyprus.
   K_repartition_pertes_gains: Déposants non assurés (> 100 000 €).
   L_lecons_surveillance: Premier bail-in de déposants de la zone euro.
-  severity: 3.5
-  severity_coverage: 0.6
+  severity: 5.0
+  severity_coverage: 0.9
 - id: us_downgrade_2011
   name: Dégradation de la note des États-Unis
   start_year: 2011
@@ -2001,11 +2082,12 @@
     currency: 2014
     sovereign: 2015
   metrics:
-    output_loss_pct_gdp: null
-    fiscal_cost_pct_gdp: null
+    output_loss_pct_gdp: 75.5
+    fiscal_cost_pct_gdp: 13.9
     equity_drawdown_pct: null
     equity_index: null
-    status: null
+    status: lv2026_verified
+    lv_country: UKR
   triggers:
   - guerre
   transmission:
@@ -2016,6 +2098,8 @@
   - souverain
   sources:
   - Laeven & Valencia (2018), IMF WP/18/206
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Révolution de Maïdan et guerre dans le Donbass.
   B_dette_levier: Dette publique en devises.
   C_environnement_monetaire_budgetaire: Ancrage abandonné.
@@ -2029,8 +2113,8 @@
   J_consequences: PIB −16 % sur 2014-15.
   K_repartition_pertes_gains: —
   L_lecons_surveillance: Choc géopolitique comme déclencheur de crise jumelle.
-  severity: 3.2
-  severity_coverage: 0.6
+  severity: 5.0
+  severity_coverage: 0.9
 - id: china_2015
   name: Krach boursier chinois et dévaluation du yuan
   start_year: 2015
@@ -2173,13 +2257,16 @@
   - souveraine
   - change
   classification: systemic_crisis
-  laeven_valencia: null
+  laeven_valencia:
+    banking: 2019
+    sovereign: 2020
   metrics:
-    output_loss_pct_gdp: null
+    output_loss_pct_gdp: 133.5
     fiscal_cost_pct_gdp: null
     equity_drawdown_pct: null
     equity_index: null
-    status: null
+    status: lv2026_verified
+    lv_country: LBN
   triggers:
   - arrêt des entrées de dollars
   transmission:
@@ -2190,6 +2277,8 @@
   - souverain
   sources:
   - World Bank (2021), Lebanon Economic Monitor, Spring 2021
+  - 'Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094,
+    table A1'
   A_conditions_pre_crise: Ancrage de la livre depuis 1997 financé par les dépôts de
     la diaspora.
   B_dette_levier: Dette publique de l'ordre de 170 % du PIB.
@@ -2204,8 +2293,8 @@
     milieu du XIXe siècle.
   K_repartition_pertes_gains: Déposants ordinaires ; initiés ayant sorti leurs dollars.
   L_lecons_surveillance: Banques dont l'actif est l'État.
-  severity: 4.0
-  severity_coverage: 0.6
+  severity: 5.9
+  severity_coverage: 0.8
 - id: repo_2019
   name: Tensions sur le marché du repo américain
   start_year: 2019

@@ -18,6 +18,9 @@ CORE = ["USA", "CHN", "JPN", "DEU", "FRA", "GBR", "ITA", "ESP", "CAN", "AUS", "K
         "SAU", "ZAF", "ARG", "IDN", "NLD", "CHE", "SWE", "NOR", "IRL", "PRT", "GRC", "POL", "THA", "MYS", "CHL", "ARE"]
 
 
+LAST_ACTUAL_WEO = 2025   # WEO d'octobre 2026 : 2025 = dernière année observée, au-delà = projections du FMI
+
+
 def load_catalogue() -> list[dict]:
     return yaml.safe_load((settings.research_dir / "indicators.yaml").read_text(encoding="utf-8"))
 
@@ -41,10 +44,13 @@ def run(sources: set[str] | None = None, countries: list[str] | None = None, sto
     countries = countries or CORE
     cat = load_catalogue()
     connectors = {k: cls(client=client) for k, cls in REGISTRY.items()}
+    from gfic.ingestion.connectors import ISO3_TO_ISO2, WID
+    WID.COUNTRIES = {ISO3_TO_ISO2[c] for c in countries if c in ISO3_TO_ISO2} | {"WO-MER", "WO-PPP"}
     stats, n_obs = Counter(), 0
     touched: set[tuple[str, str]] = set()
     for ind, country in plan(cat, sources, countries):
-        res = connectors[ind["retrieval"]["connector"]].fetch(ind["id"], ind["retrieval"]["code"], country)
+        kw = {"last_actual_year": LAST_ACTUAL_WEO} if ind["retrieval"]["connector"] == "imf_datamapper" else {}
+        res = connectors[ind["retrieval"]["connector"]].fetch(ind["id"], ind["retrieval"]["code"], country, **kw)
         stats[res.provenance.status] += 1
         n_obs += store.save_fetch(res)
         if not res.ok:

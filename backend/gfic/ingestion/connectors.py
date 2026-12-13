@@ -77,7 +77,7 @@ class IMFDataMapper(Connector):
 
 
 class BIS(Connector):
-    """BIS SDMX v2 : https://stats.bis.org/api/v2/data/dataflow/BIS/{flux}/1.0/{clé}?format=csv"""
+    """BIS SDMX (API v1, indépendante de la version du flux) : https://stats.bis.org/api/v1/data/{flux}/{clé}?format=csv"""
     source_id, version = "bis", "0.1.0"
     COUNTRY_DIM = {"WS_TC": "BORROWERS_CTY", "WS_CREDIT_GAP": "BORROWERS_CTY", "WS_DSR": "BORROWERS_CTY"}
 
@@ -87,7 +87,7 @@ class BIS(Connector):
             if not country:
                 raise ConnectorError("clé BIS paramétrée par pays sans pays")
             key = key.replace("{CC}", ISO3_TO_ISO2.get(country, country))
-        return f"https://stats.bis.org/api/v2/data/dataflow/BIS/{flow}/1.0/{key}", {"format": "csv"}
+        return f"https://stats.bis.org/api/v1/data/{flow}/{key}", {"format": "csv"}
 
     def parse(self, payload, indicator_id, country, code="", **kw):
         flow = code.split("/", 1)[0] if code else ""
@@ -108,13 +108,23 @@ class FRED(Connector):
 
     def build_url(self, code, country, **kw):
         if not settings.fred_api_key:
-            raise ConnectorError("FRED_API_KEY manquante")
+            if kw.get("realtime_start"):
+                raise ConnectorError("millésimes ALFRED : FRED_API_KEY requise")
+            return "https://fred.stlouisfed.org/graph/fredgraph.csv", {"id": code}
         params = {"series_id": code, "api_key": settings.fred_api_key, "file_type": "json"}
         if kw.get("realtime_start"):  # ALFRED : millésime à une date donnée (anti-biais rétrospectif)
             params |= {"realtime_start": kw["realtime_start"], "realtime_end": kw["realtime_start"]}
         return "https://api.stlouisfed.org/fred/series/observations", params
 
     def parse(self, payload, indicator_id, country, **kw):
+        if payload[:1] != b"{":  # CSV public : observation_date,<CODE>
+            out = []
+            for r in _csv_rows(payload):
+                date = r.get("observation_date") or r.get("DATE")
+                val = next(v for k, v in r.items() if k not in ("observation_date", "DATE"))
+                per, end = period_end(date)
+                out.append(Observation(indicator_id, country or "USA", per, end, to_float(val)))
+            return out
         data = json.loads(payload)
         if "observations" not in data:
             raise ConnectorError(data.get("error_message", "réponse FRED inattendue"))
@@ -168,26 +178,64 @@ class WID(Connector):
     """World Inequality Database, fichiers pays du téléchargement groupé (WID_data_{ISO2}.csv, séparateur ';')."""
     source_id, version = "wid", "0.1.0"
 
+    LOCAL = settings.raw_dir / "manual" / "wid_all_data.zip"
+    COUNTRIES = None  # ISO2 à lire (None = tous)
+
     def build_url(self, code, country, **kw):
         return "https://wid.world/bulk_download/wid_all_data.zip", {}
 
-    def parse(self, payload, indicator_id, country, code="", **kw):
+    def fetch(self, indicator_id, code, country=None, **kw):
+        """Lit l'archive locale si elle existe (téléchargée une fois), sinon télécharge."""
+        if self.LOCAL.exists():
+            import hashlib, uuid, datetime as dt
+            from gfic.ingestion.base import FetchResult, Provenance
+            prov = Provenance(str(uuid.uuid4()), self.source_id, "https://wid.world/bulk_download/wid_all_data.zip (copie locale)",
+                              dt.datetime.now(dt.timezone.utc), f"local:{self.LOCAL.stat().st_size}", self.version, "ok")
+            try:
+                obs = self.parse(None, indicator_id, country, code=code, zip_path=self.LOCAL)
+            except Exception as e:  # noqa: BLE001
+                prov.status, prov.message = "parse_error", str(e)
+                return FetchResult([], prov)
+            if not obs:
+                prov.status, prov.message = "empty", "aucune observation"
+            return FetchResult(obs, prov)
+        return super().fetch(indicator_id, code, country, **kw)
+
+    _cache: dict = {}
+
+    def parse(self, payload, indicator_id, country, code="", zip_path=None, **kw):
+        """Lit chaque fichier pays une seule fois et garde toutes les variables du catalogue (cache par archive)."""
         import zipfile
+        key = str(zip_path or id(payload))
+        if key not in self._cache:
+            wanted = self._wanted_codes() | {code}
+            rows: dict[str, list] = {c: [] for c in wanted}
+            with zipfile.ZipFile(zip_path or io.BytesIO(payload)) as z:
+                names = [n for n in z.namelist() if n.startswith("WID_data_") and n.endswith(".csv")
+                         and (self.COUNTRIES is None or n[9:-4] in self.COUNTRIES)]
+                for n in names:
+                    text = z.read(n).decode("utf-8")
+                    for r in csv.DictReader(io.StringIO(text), delimiter=";"):
+                        v = r["variable"]  # ex. 'shweal992j' -> 'shweal_p99p100_992_j'
+                        full = f"{v[:6]}_{r['percentile']}_{v[6:9]}_{v[9:]}"
+                        if full in rows:
+                            rows[full].append((r["country"], r["year"], r["value"]))
+            self._cache[key] = rows
         out = []
-        with zipfile.ZipFile(io.BytesIO(payload)) as z:
-            names = [n for n in z.namelist() if n.startswith("WID_data_") and n.endswith(".csv")]
-            for n in names:
-                text = z.read(n).decode("utf-8")
-                for r in csv.DictReader(io.StringIO(text), delimiter=";"):
-                    v = r["variable"]  # ex. 'shweal992j' -> 'shweal_p99p100_992_j'
-                    var_full = f"{v[:6]}_{r['percentile']}_{v[6:9]}_{v[9:]}"
-                    if var_full != code:
-                        continue
-                    iso = ISO2_TO_ISO3.get(r["country"], r["country"])
-                    per, end = period_end(r["year"])
-                    out.append(Observation(indicator_id, iso, per, end, to_float(r["value"]), "observed_estimate"))
+        for c2, year, value in self._cache[key].get(code, []):
+            iso = {"WO-MER": "WLD", "WO-PPP": "WLD_PPP", "WO": "WLD"}.get(c2, ISO2_TO_ISO3.get(c2, c2))
+            per, end = period_end(year)
+            val = to_float(value)
+            if val is not None and code[:2] in ("sh", "sp"):  # parts publiées en fraction 0-1, stockées en %
+                val *= 100
+            out.append(Observation(indicator_id, iso, per, end, val, "observed_estimate"))
         return out
 
+    @staticmethod
+    def _wanted_codes() -> set[str]:
+        import yaml
+        cat = yaml.safe_load((settings.research_dir / "indicators.yaml").read_text(encoding="utf-8"))
+        return {c["retrieval"]["code"] for c in cat if c["retrieval"]["connector"] == "wid"}
 
 
 class OWIDGithub(Connector):

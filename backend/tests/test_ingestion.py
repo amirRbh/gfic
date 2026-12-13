@@ -67,7 +67,7 @@ def test_bis_csv_and_country_key(tmp_path):
     def h(req):
         seen["url"] = str(req.url); return httpx.Response(200, text=csv_body)
     res = BIS(client(h), raw_dir=tmp_path).fetch("private_credit_gdp", "WS_TC/Q.{CC}.P.A.M.770.A", "USA")
-    assert "WS_TC/1.0/Q.US.P.A.M.770.A" in seen["url"]
+    assert "api/v1/data/WS_TC/Q.US.P.A.M.770.A" in seen["url"]
     assert [(o.country, o.period, o.value) for o in res.observations] == [("USA", "2024-Q1", 150.2), ("USA", "2024-Q2", None)]
 
 
@@ -83,10 +83,16 @@ def test_network_block_is_reported(tmp_path):
     assert res.provenance.status == "blocked"
 
 
-def test_fred_requires_key_and_hides_it(tmp_path, monkeypatch):
+def test_fred_public_csv_without_key_and_hides_key(tmp_path, monkeypatch):
     from gfic.config import settings
     monkeypatch.setattr(settings, "fred_api_key", None)
-    assert FRED(raw_dir=tmp_path).fetch("x", "DGS10").provenance.status == "config_error"
+    csv_body = "observation_date,DGS10\n2024-01-02,3.95\n2024-01-03,\n"
+    seen = {}
+    def h(req):
+        seen["url"] = str(req.url); return httpx.Response(200, text=csv_body)
+    res = FRED(client(h), raw_dir=tmp_path).fetch("x", "DGS10")
+    assert "fredgraph.csv?id=DGS10" in seen["url"] and [o.value for o in res.observations] == [3.95, None]
+    assert FRED(raw_dir=tmp_path).fetch("x", "DGS10", realtime_start="2010-01-01").provenance.status == "config_error"
     monkeypatch.setattr(settings, "fred_api_key", "SECRET")
     body = {"observations": [{"date": "2024-01-02", "value": "3.95"}, {"date": "2024-01-03", "value": "."}]}
     res = FRED(client(lambda r: httpx.Response(200, json=body)), raw_dir=tmp_path).fetch("x", "DGS10")
@@ -100,14 +106,17 @@ def test_oecd_and_ecb_sdmx(tmp_path):
         assert res.observations[0].country == "FRA" and res.observations[0].value == 104.3
 
 
-def test_wid_bulk_zip(tmp_path):
+def test_wid_bulk_zip(tmp_path, monkeypatch):
+    monkeypatch.setattr(WID, "LOCAL", tmp_path / "absent.zip")
+    monkeypatch.setattr(WID, "COUNTRIES", None)
+    monkeypatch.setattr(WID, "_cache", {})
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
         z.writestr("WID_data_FR.csv", "country;variable;percentile;year;value;age;pop\n"
                    "FR;shweal992j;p99p100;2022;0.27;992;j\nFR;shweal992j;p90p100;2022;0.59;992;j\n")
     res = WID(client(lambda r: httpx.Response(200, content=buf.getvalue())), raw_dir=tmp_path).fetch(
         "wealth_share_top1", "shweal_p99p100_992_j")
-    assert [(o.country, o.value, o.status) for o in res.observations] == [("FRA", 0.27, "observed_estimate")]
+    assert [(o.country, o.value, o.status) for o in res.observations] == [("FRA", 27.0, "observed_estimate")]  # parts WID converties en %
 
 
 def test_owid_github(tmp_path):

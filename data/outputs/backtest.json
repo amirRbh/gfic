@@ -1,8 +1,892 @@
 {
- "status": "missing_data",
- "problems": [
-  "Base Laeven & Valencia absente : déposer le fichier FMI dans /home/claude/gfic/data/raw/manual/laeven_valencia_2018.xlsx",
-  "Variables non ingérées (14/14) : credit_gap, credit_growth_real, dsr_private, house_price_gap, current_account_gdp, reserves_gdp, st_debt_reserves, reer_gap, gov_debt_gdp, cpi_inflation, real_gdp_growth, real_policy_rate, term_spread_us, usd_broad_index"
+ "meta": {
+  "target": "Laeven & Valencia (2026), IMF WP/2026/094 — 164 épisodes 1970-2025",
+  "method": "walk-forward à fenêtre croissante, cibles connues à la date de prévision, variables décalées d'un an",
+  "limit": "millésimes actuels (révisés) : performance probablement surestimée par rapport au temps réel",
+  "models": [
+   "logit",
+   "random_forest",
+   "xgboost"
+  ]
+ },
+ "panels": {
+  "bis": {
+   "features": [
+    "credit_gap",
+    "credit_growth_real",
+    "house_price_gap",
+    "current_account_gdp",
+    "gov_debt_gdp",
+    "cpi_inflation",
+    "real_gdp_growth"
+   ],
+   "countries": 29,
+   "benchmark": "credit_gap",
+   "horizons": {
+    "12_mois": {
+     "benchmark": {
+      "auc": 0.727,
+      "brier": null,
+      "precision": 0.053,
+      "recall": 0.636,
+      "noise_to_signal": 0.417,
+      "threshold": 6.0164,
+      "n": 486,
+      "events": 11
+     },
+     "naive_brier": 0.0221,
+     "models": {
+      "logit": {
+       "auc": 0.462,
+       "brier": 0.0226,
+       "precision": 0.091,
+       "recall": 0.273,
+       "noise_to_signal": 0.232,
+       "threshold": 0.05155755103355985,
+       "n": 486,
+       "events": 11,
+       "beats_benchmark": false
+      },
+      "random_forest": {
+       "auc": 0.436,
+       "brier": 0.023,
+       "precision": 0.035,
+       "recall": 0.273,
+       "noise_to_signal": 0.641,
+       "threshold": 0.045624190303388885,
+       "n": 486,
+       "events": 11,
+       "beats_benchmark": false
+      },
+      "xgboost": {
+       "auc": 0.547,
+       "brier": 0.0234,
+       "precision": 0.03,
+       "recall": 0.909,
+       "noise_to_signal": 0.741,
+       "threshold": 0.0030627702362835407,
+       "n": 486,
+       "events": 11,
+       "beats_benchmark": false
+      }
+     },
+     "deployed": null,
+     "verdict": "Aucun modèle ne bat le benchmark : l'interface affiche le benchmark seul.",
+     "obs_hors_echantillon": 486,
+     "debuts_de_crise": 11,
+     "calibration_logit": [
+      {
+       "predit": 0.004,
+       "observe": 0.041,
+       "n": 98
+      },
+      {
+       "predit": 0.01,
+       "observe": 0.031,
+       "n": 97
+      },
+      {
+       "predit": 0.017,
+       "observe": 0.0,
+       "n": 97
+      },
+      {
+       "predit": 0.027,
+       "observe": 0.0,
+       "n": 97
+      },
+      {
+       "predit": 0.055,
+       "observe": 0.041,
+       "n": 97
+      }
+     ]
+    },
+    "24_mois": {
+     "benchmark": {
+      "auc": 0.724,
+      "brier": null,
+      "precision": 0.086,
+      "recall": 0.692,
+      "noise_to_signal": 0.444,
+      "threshold": 5.3262,
+      "n": 647,
+      "events": 26
+     },
+     "naive_brier": 0.0386,
+     "models": {
+      "logit": {
+       "auc": 0.324,
+       "brier": 0.0424,
+       "precision": 0.041,
+       "recall": 1.0,
+       "noise_to_signal": 0.971,
+       "threshold": 0.0025311136410398186,
+       "n": 647,
+       "events": 26,
+       "beats_benchmark": false
+      },
+      "random_forest": {
+       "auc": 0.386,
+       "brier": 0.0422,
+       "precision": 0.045,
+       "recall": 0.269,
+       "noise_to_signal": 0.891,
+       "threshold": 0.07208089581617722,
+       "n": 647,
+       "events": 26,
+       "beats_benchmark": false
+      },
+      "xgboost": {
+       "auc": 0.365,
+       "brier": 0.0445,
+       "precision": 0.042,
+       "recall": 0.269,
+       "noise_to_signal": 0.945,
+       "threshold": 0.03414839506149292,
+       "n": 647,
+       "events": 26,
+       "beats_benchmark": false
+      }
+     },
+     "deployed": null,
+     "verdict": "Aucun modèle ne bat le benchmark : l'interface affiche le benchmark seul.",
+     "obs_hors_echantillon": 647,
+     "debuts_de_crise": 26,
+     "calibration_logit": [
+      {
+       "predit": 0.006,
+       "observe": 0.085,
+       "n": 130
+      },
+      {
+       "predit": 0.015,
+       "observe": 0.054,
+       "n": 129
+      },
+      {
+       "predit": 0.03,
+       "observe": 0.023,
+       "n": 129
+      },
+      {
+       "predit": 0.056,
+       "observe": 0.016,
+       "n": 129
+      },
+      {
+       "predit": 0.117,
+       "observe": 0.023,
+       "n": 130
+      }
+     ]
+    },
+    "36_mois": {
+     "benchmark": {
+      "auc": 0.726,
+      "brier": null,
+      "precision": 0.119,
+      "recall": 0.658,
+      "noise_to_signal": 0.452,
+      "threshold": 5.3262,
+      "n": 660,
+      "events": 38
+     },
+     "naive_brier": 0.0543,
+     "models": {
+      "logit": {
+       "auc": 0.349,
+       "brier": 0.0642,
+       "precision": 0.06,
+       "recall": 1.0,
+       "noise_to_signal": 0.96,
+       "threshold": 0.0031734854130160426,
+       "n": 660,
+       "events": 38,
+       "beats_benchmark": false
+      },
+      "random_forest": {
+       "auc": 0.363,
+       "brier": 0.0619,
+       "precision": 0.065,
+       "recall": 0.263,
+       "noise_to_signal": 0.886,
+       "threshold": 0.1135251495591396,
+       "n": 660,
+       "events": 38,
+       "beats_benchmark": false
+      },
+      "xgboost": {
+       "auc": 0.355,
+       "brier": 0.0683,
+       "precision": 0.063,
+       "recall": 0.132,
+       "noise_to_signal": 0.904,
+       "threshold": 0.13644133508205414,
+       "n": 660,
+       "events": 38,
+       "beats_benchmark": false
+      }
+     },
+     "deployed": null,
+     "verdict": "Aucun modèle ne bat le benchmark : l'interface affiche le benchmark seul.",
+     "obs_hors_echantillon": 660,
+     "debuts_de_crise": 38,
+     "calibration_logit": [
+      {
+       "predit": 0.007,
+       "observe": 0.114,
+       "n": 132
+      },
+      {
+       "predit": 0.022,
+       "observe": 0.068,
+       "n": 132
+      },
+      {
+       "predit": 0.046,
+       "observe": 0.038,
+       "n": 132
+      },
+      {
+       "predit": 0.088,
+       "observe": 0.023,
+       "n": 132
+      },
+      {
+       "predit": 0.192,
+       "observe": 0.045,
+       "n": 132
+      }
+     ]
+    }
+   }
+  },
+  "large": {
+   "features": [
+    "current_account_gdp",
+    "gov_debt_gdp",
+    "cpi_inflation",
+    "real_gdp_growth",
+    "reserves_months_imports",
+    "fx_depreciation"
+   ],
+   "countries": 170,
+   "benchmark": "reserves_months_imports",
+   "horizons": {
+    "12_mois": {
+     "benchmark": {
+      "auc": 0.647,
+      "brier": null,
+      "precision": 0.018,
+      "recall": 0.739,
+      "noise_to_signal": 0.641,
+      "threshold": -3.72323921369478,
+      "n": 4060,
+      "events": 46
+     },
+     "naive_brier": 0.0112,
+     "models": {
+      "logit": {
+       "auc": 0.503,
+       "brier": 0.012,
+       "precision": 0.012,
+       "recall": 0.913,
+       "noise_to_signal": 0.935,
+       "threshold": 0.005760664393794532,
+       "n": 4060,
+       "events": 46,
+       "beats_benchmark": false
+      },
+      "random_forest": {
+       "auc": 0.508,
+       "brier": 0.0119,
+       "precision": 0.021,
+       "recall": 0.217,
+       "noise_to_signal": 0.537,
+       "threshold": 0.03632822922074079,
+       "n": 4060,
+       "events": 46,
+       "beats_benchmark": false
+      },
+      "xgboost": {
+       "auc": 0.44,
+       "brier": 0.012,
+       "precision": 0.034,
+       "recall": 0.043,
+       "noise_to_signal": 0.321,
+       "threshold": 0.097902812063694,
+       "n": 4060,
+       "events": 46,
+       "beats_benchmark": false
+      }
+     },
+     "deployed": null,
+     "verdict": "Aucun modèle ne bat le benchmark : l'interface affiche le benchmark seul.",
+     "obs_hors_echantillon": 4060,
+     "debuts_de_crise": 46,
+     "calibration_logit": [
+      {
+       "predit": 0.004,
+       "observe": 0.009,
+       "n": 812
+      },
+      {
+       "predit": 0.009,
+       "observe": 0.014,
+       "n": 812
+      },
+      {
+       "predit": 0.013,
+       "observe": 0.014,
+       "n": 812
+      },
+      {
+       "predit": 0.018,
+       "observe": 0.007,
+       "n": 812
+      },
+      {
+       "predit": 0.037,
+       "observe": 0.014,
+       "n": 812
+      }
+     ]
+    },
+    "24_mois": {
+     "benchmark": {
+      "auc": 0.65,
+      "brier": null,
+      "precision": 0.053,
+      "recall": 0.404,
+      "noise_to_signal": 0.4,
+      "threshold": -1.60752829346924,
+      "n": 4060,
+      "events": 89
+     },
+     "naive_brier": 0.0214,
+     "models": {
+      "logit": {
+       "auc": 0.484,
+       "brier": 0.0239,
+       "precision": 0.023,
+       "recall": 0.944,
+       "noise_to_signal": 0.942,
+       "threshold": 0.007353222709226117,
+       "n": 4060,
+       "events": 89,
+       "beats_benchmark": false
+      },
+      "random_forest": {
+       "auc": 0.433,
+       "brier": 0.0237,
+       "precision": 0.03,
+       "recall": 0.112,
+       "noise_to_signal": 0.728,
+       "threshold": 0.0824328284969938,
+       "n": 4060,
+       "events": 89,
+       "beats_benchmark": false
+      },
+      "xgboost": {
+       "auc": 0.358,
+       "brier": 0.0243,
+       "precision": 0.031,
+       "recall": 0.09,
+       "noise_to_signal": 0.712,
+       "threshold": 0.07507945597171783,
+       "n": 4060,
+       "events": 89,
+       "beats_benchmark": false
+      }
+     },
+     "deployed": null,
+     "verdict": "Aucun modèle ne bat le benchmark : l'interface affiche le benchmark seul.",
+     "obs_hors_echantillon": 4060,
+     "debuts_de_crise": 89,
+     "calibration_logit": [
+      {
+       "predit": 0.006,
+       "observe": 0.023,
+       "n": 812
+      },
+      {
+       "predit": 0.017,
+       "observe": 0.025,
+       "n": 812
+      },
+      {
+       "predit": 0.025,
+       "observe": 0.025,
+       "n": 812
+      },
+      {
+       "predit": 0.035,
+       "observe": 0.015,
+       "n": 812
+      },
+      {
+       "predit": 0.074,
+       "observe": 0.022,
+       "n": 812
+      }
+     ]
+    },
+    "36_mois": {
+     "benchmark": {
+      "auc": 0.636,
+      "brier": null,
+      "precision": 0.071,
+      "recall": 0.381,
+      "noise_to_signal": 0.42,
+      "threshold": -1.60752829346924,
+      "n": 4060,
+      "events": 126
+     },
+     "naive_brier": 0.0301,
+     "models": {
+      "logit": {
+       "auc": 0.465,
+       "brier": 0.0348,
+       "precision": 0.046,
+       "recall": 0.079,
+       "noise_to_signal": 0.663,
+       "threshold": 0.09322832986094012,
+       "n": 4060,
+       "events": 126,
+       "beats_benchmark": false
+      },
+      "random_forest": {
+       "auc": 0.412,
+       "brier": 0.0341,
+       "precision": 0.042,
+       "recall": 0.111,
+       "noise_to_signal": 0.723,
+       "threshold": 0.1153622937736369,
+       "n": 4060,
+       "events": 126,
+       "beats_benchmark": false
+      },
+      "xgboost": {
+       "auc": 0.328,
+       "brier": 0.0385,
+       "precision": 0.048,
+       "recall": 0.024,
+       "noise_to_signal": 0.641,
+       "threshold": 0.38803207874298096,
+       "n": 4060,
+       "events": 126,
+       "beats_benchmark": false
+      }
+     },
+     "deployed": null,
+     "verdict": "Aucun modèle ne bat le benchmark : l'interface affiche le benchmark seul.",
+     "obs_hors_echantillon": 4060,
+     "debuts_de_crise": 126,
+     "calibration_logit": [
+      {
+       "predit": 0.011,
+       "observe": 0.039,
+       "n": 812
+      },
+      {
+       "predit": 0.026,
+       "observe": 0.032,
+       "n": 812
+      },
+      {
+       "predit": 0.037,
+       "observe": 0.032,
+       "n": 812
+      },
+      {
+       "predit": 0.05,
+       "observe": 0.02,
+       "n": 812
+      },
+      {
+       "predit": 0.107,
+       "observe": 0.032,
+       "n": 812
+      }
+     ]
+    }
+   }
+  }
+ },
+ "robustesse_benchmark_24m": [
+  {
+   "periode": "1975-1994",
+   "observations": 387,
+   "debuts_de_crise": 12,
+   "auc_ecart_credit": 0.64
+  },
+  {
+   "periode": "1995-2025",
+   "observations": 849,
+   "debuts_de_crise": 42,
+   "auc_ecart_credit": 0.68
+  },
+  {
+   "periode": "1995-2025 hors 2006-2008",
+   "observations": 772,
+   "debuts_de_crise": 18,
+   "auc_ecart_credit": 0.618
+  }
  ],
- "message": "Backtest non exécuté : aucune performance n'est publiée sans données réelles."
+ "benchmark_calibre": {
+  "12_mois": {
+   "auc": 0.585,
+   "brier": 0.024,
+   "naive_brier": 0.0241,
+   "publie": false,
+   "calibration": [
+    {
+     "predit": 0.006,
+     "observe": 0.006,
+     "n": 170
+    },
+    {
+     "predit": 0.014,
+     "observe": 0.035,
+     "n": 170
+    },
+    {
+     "predit": 0.021,
+     "observe": 0.024,
+     "n": 169
+    },
+    {
+     "predit": 0.029,
+     "observe": 0.029,
+     "n": 170
+    },
+    {
+     "predit": 0.054,
+     "observe": 0.029,
+     "n": 170
+    }
+   ]
+  },
+  "24_mois": {
+   "auc": 0.573,
+   "brier": 0.047,
+   "naive_brier": 0.047,
+   "publie": false,
+   "calibration": [
+    {
+     "predit": 0.011,
+     "observe": 0.024,
+     "n": 170
+    },
+    {
+     "predit": 0.027,
+     "observe": 0.059,
+     "n": 170
+    },
+    {
+     "predit": 0.042,
+     "observe": 0.059,
+     "n": 169
+    },
+    {
+     "predit": 0.061,
+     "observe": 0.047,
+     "n": 170
+    },
+    {
+     "predit": 0.112,
+     "observe": 0.059,
+     "n": 170
+    }
+   ]
+  },
+  "36_mois": {
+   "auc": 0.595,
+   "brier": 0.0619,
+   "naive_brier": 0.0616,
+   "publie": false,
+   "calibration": [
+    {
+     "predit": 0.016,
+     "observe": 0.024,
+     "n": 170
+    },
+    {
+     "predit": 0.039,
+     "observe": 0.065,
+     "n": 170
+    },
+    {
+     "predit": 0.062,
+     "observe": 0.089,
+     "n": 169
+    },
+    {
+     "predit": 0.09,
+     "observe": 0.071,
+     "n": 170
+    },
+    {
+     "predit": 0.166,
+     "observe": 0.082,
+     "n": 170
+    }
+   ]
+  }
+ },
+ "signal_2026": {
+  "model": null,
+  "rows": [
+   {
+    "country": "SAU",
+    "periode": "2026-T2",
+    "credit_gap": 5.48,
+    "percentile_historique": 76.6,
+    "zone_bis": "vigilance (2 à 10)",
+    "proba_24m": null
+   },
+   {
+    "country": "JPN",
+    "periode": "2026-T2",
+    "credit_gap": 4.99,
+    "percentile_historique": 65.7,
+    "zone_bis": "vigilance (2 à 10)",
+    "proba_24m": null
+   },
+   {
+    "country": "IND",
+    "periode": "2026-T2",
+    "credit_gap": 4.24,
+    "percentile_historique": 74.3,
+    "zone_bis": "vigilance (2 à 10)",
+    "proba_24m": null
+   },
+   {
+    "country": "ARG",
+    "periode": "2026-T2",
+    "credit_gap": 3.61,
+    "percentile_historique": 63.8,
+    "zone_bis": "vigilance (2 à 10)",
+    "proba_24m": null
+   },
+   {
+    "country": "BRA",
+    "periode": "2026-T2",
+    "credit_gap": 0.55,
+    "percentile_historique": 34.1,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "IDN",
+    "periode": "2026-T2",
+    "credit_gap": -0.6,
+    "percentile_historique": 38.3,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "MEX",
+    "periode": "2026-T2",
+    "credit_gap": -3.35,
+    "percentile_historique": 28.7,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "DEU",
+    "periode": "2026-T2",
+    "credit_gap": -3.63,
+    "percentile_historique": 39.5,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "MYS",
+    "periode": "2026-T2",
+    "credit_gap": -4.83,
+    "percentile_historique": 33.5,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "ZAF",
+    "periode": "2026-T2",
+    "credit_gap": -5.07,
+    "percentile_historique": 10.2,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "THA",
+    "periode": "2026-T2",
+    "credit_gap": -6.09,
+    "percentile_historique": 29.0,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "AUS",
+    "periode": "2026-T2",
+    "credit_gap": -6.82,
+    "percentile_historique": 30.2,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "CHN",
+    "periode": "2026-T2",
+    "credit_gap": -7.68,
+    "percentile_historique": 13.8,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "RUS",
+    "periode": "2026-T2",
+    "credit_gap": -8.1,
+    "percentile_historique": 23.5,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "USA",
+    "periode": "2026-T2",
+    "credit_gap": -9.41,
+    "percentile_historique": 12.7,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "NOR",
+    "periode": "2026-T2",
+    "credit_gap": -11.79,
+    "percentile_historique": 17.5,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "ITA",
+    "periode": "2026-T2",
+    "credit_gap": -12.07,
+    "percentile_historique": 23.8,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "FRA",
+    "periode": "2026-T2",
+    "credit_gap": -12.66,
+    "percentile_historique": 5.9,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "POL",
+    "periode": "2026-T2",
+    "credit_gap": -14.01,
+    "percentile_historique": 19.4,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "CHE",
+    "periode": "2026-T2",
+    "credit_gap": -15.1,
+    "percentile_historique": 5.8,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "GRC",
+    "periode": "2026-T2",
+    "credit_gap": -15.49,
+    "percentile_historique": 19.7,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "CAN",
+    "periode": "2026-T2",
+    "credit_gap": -15.77,
+    "percentile_historique": 2.5,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "GBR",
+    "periode": "2026-T2",
+    "credit_gap": -16.21,
+    "percentile_historique": 19.6,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "PRT",
+    "periode": "2026-T2",
+    "credit_gap": -21.5,
+    "percentile_historique": 30.9,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "CHL",
+    "periode": "2026-T2",
+    "credit_gap": -22.52,
+    "percentile_historique": 0.7,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "ESP",
+    "periode": "2026-T2",
+    "credit_gap": -22.53,
+    "percentile_historique": 26.9,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "KOR",
+    "periode": "2026-T2",
+    "credit_gap": -22.6,
+    "percentile_historique": 0.5,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "TUR",
+    "periode": "2026-T2",
+    "credit_gap": -23.45,
+    "percentile_historique": 12.3,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "SWE",
+    "periode": "2026-T2",
+    "credit_gap": -31.03,
+    "percentile_historique": 3.2,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "NLD",
+    "periode": "2026-T2",
+    "credit_gap": -44.67,
+    "percentile_historique": 6.8,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   },
+   {
+    "country": "IRL",
+    "periode": "2026-T2",
+    "credit_gap": -57.64,
+    "percentile_historique": 19.3,
+    "zone_bis": "normale (≤ 2)",
+    "proba_24m": null
+   }
+  ],
+  "note": "Les modèles multivariés ne battent pas l'écart de crédit hors échantillon ; sa calibration en probabilité ne bat pas la fréquence naïve de plus de 1 % : seuls l'écart de crédit et les zones de la BIS sont publiés."
+ }
 }

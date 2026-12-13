@@ -7,8 +7,9 @@ Classification (on ne transforme pas chaque correction en crise systémique) :
   market_stress        : épisode de stress de marché sans crise bancaire, souveraine ou de change
 
 Statut des chiffres (champ metrics.status) :
-  lv2018_recalled : pertes de production / coûts budgétaires repris de Laeven & Valencia (2018), saisis de mémoire,
-                    à contrôler par scripts/verify_crises.py contre le fichier Excel du FMI
+  lv2026_verified : pertes de production / coûts budgétaires remplacés automatiquement par la table A1 de
+                    Laeven & Valencia (2026), IMF WP/2026/094 (research/crises/lv_1970_2025.csv)
+  lv2018_recalled : saisi de mémoire et absent de la table A1 (non vérifié)
   market_recalled : baisse maximale d'un indice boursier, à contrôler contre la série de prix
   reported        : chiffre rapporté par une source citée dans `sources`
 Les champs narratifs A-L sont des synthèses analytiques fondées sur les sources citées.
@@ -526,7 +527,7 @@ C("argentina_2018", "Crise argentine 2018-2020", 2018, 2020, ["ARG"], "Amérique
   consequences="Défaut et restructuration en 2020.", distribution="—", lessons="Récidive : neuvième défaut souverain argentin.")
 
 C("lebanon_2019", "Effondrement financier libanais", 2019, 2026, ["LBN"], "Moyen-Orient", ["bancaire", "souveraine", "change"], "systemic_crisis",
-  tags_trigger=["arrêt des entrées de dollars"], tags_transmission=["gel des dépôts", "hyperinflation"], sectors=["banques", "souverain"],
+  lv={"banking": 2019, "sovereign": 2020}, tags_trigger=["arrêt des entrées de dollars"], tags_transmission=["gel des dépôts", "hyperinflation"], sectors=["banques", "souverain"],
   sources=["World Bank (2021), Lebanon Economic Monitor, Spring 2021"],
   pre="Ancrage de la livre depuis 1997 financé par les dépôts de la diaspora.", debt="Dette publique de l'ordre de 170 % du PIB.",
   policy="« Ingénierie financière » de la banque centrale.", valuation="—", banks="Dépôts bancaires prêtés à la banque centrale et à l'État.",
@@ -674,8 +675,40 @@ def severity(c: dict) -> tuple[float | None, float]:
     return round(10 * sum(a * b for a, b in comps), 1), round(covered, 2)
 
 
+def verify_against_lv(here: pathlib.Path) -> list[dict]:
+    """Remplace les chiffres saisis de mémoire par ceux du FMI (WP/2026/094, table A1) quand l'épisode y figure,
+    et renvoie la liste des écarts corrigés."""
+    import csv
+    path = here / "lv_1970_2025.csv"
+    if not path.exists():
+        return []
+    lv = {(r["country"], int(r["start_year"])): r for r in csv.DictReader(path.open(encoding="utf-8"))}
+    f = lambda v: None if v in ("", None) else float(v)
+    report = []
+    for c in CRISES:
+        y = (c["laeven_valencia"] or {}).get("banking")
+        if not y:
+            continue
+        row = next((lv[(k, y)] for k in c["countries"] if (k, y) in lv), None)
+        if row is None:
+            continue
+        m = c["metrics"]
+        for key, col in (("output_loss_pct_gdp", "output_loss_pct_gdp"), ("fiscal_cost_pct_gdp", "fiscal_cost_pct_gdp")):
+            new = f(row[col])
+            if m[key] != new:
+                report.append({"crise": c["id"], "champ": key, "saisi": m[key], "fmi_2026": new})
+            m[key] = new
+        m["status"] = "lv2026_verified"
+        m["lv_country"] = row["country"]
+        c["sources"].append("Laeven & Valencia (2026), Systemic Banking Crises Database: 1970-2025, IMF WP/2026/094, table A1")
+    return report
+
+
 def main() -> None:
     here = pathlib.Path(__file__).resolve().parent
+    report = verify_against_lv(here)
+    (here / "verification_lv.yaml").write_text(yaml.safe_dump(report, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    print(f"{len(report)} valeurs corrigées d'après le FMI (2026)")
     ids = [c["id"] for c in CRISES]
     assert len(ids) == len(set(ids))
     for c in CRISES:
