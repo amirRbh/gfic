@@ -1,0 +1,47 @@
+"""Exporte les probabilités de crise par pays (M1 v0.3) et les opportunités (M8) au format du cockpit : {rows, meta}.
+
+Le meta embarque les scripts qui ont produit les chiffres, pour qu'ils restent traçables et rejouables.
+Lancer d'abord scripts/run_crisis_proba.py puis scripts/run_opportunities.py.
+"""
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+OUTS = ROOT / "data" / "outputs"
+OUT = OUTS / "cockpit"
+OUT.mkdir(parents=True, exist_ok=True)
+
+
+def code(name):
+    return {"label": name, "value": (ROOT / "scripts" / name).read_text(encoding="utf-8"), "type": "code", "lang": "python"}
+
+
+def dump(name, rows, meta):
+    (OUT / f"{name}.json").write_text(json.dumps({"rows": rows, "meta": meta}, ensure_ascii=False), encoding="utf-8")
+    print(name, len(rows))
+
+
+cp = json.loads((OUTS / "crisis_proba.json").read_text(encoding="utf-8"))
+op = json.loads((OUTS / "opportunities.json").read_text(encoding="utf-8"))
+m_cp = [code("run_crisis_proba.py"), code("export_cockpit_signaux.py"),
+        {"label": "Cible", "value": cp["meta"]["cible"]}, {"label": "Méthode", "value": cp["meta"]["methode"]},
+        {"label": "Limite", "value": cp["meta"]["limite"]}, {"label": "Verdict", "value": cp["verdict"]}]
+m_op = [code("run_opportunities.py"), code("export_cockpit_signaux.py"),
+        {"label": "Résultat mesuré", "value": op["meta"]["resultat"]}, {"label": "Données", "value": op["meta"]["donnees"]},
+        {"label": "Limite", "value": op["meta"]["limite"]}]
+
+dump("proba_crise", cp["probabilites_2026"], m_cp + [{"label": "Modèle publié", "value": json.dumps(cp["modele_publie"], ensure_ascii=False)}])
+val = [{"id": f"{i}", **{k: (", ".join(v) if isinstance(v, list) else v) for k, v in r.items()}} for i, r in enumerate(cp["comparaisons"])]
+for r in val:   # l'AUC d'une fréquence constante n'a pas de sens
+    if r["modele"] == "naif":
+        r["auc"] = None
+dump("proba_crise_tests", val, m_cp + [{"label": "Service de la dette", "value": cp["service_dette"]["note"]}])
+cal = [{"quartile": i + 1, **r} for i, r in enumerate(cp.get("calibration", []))]
+dump("proba_crise_calibration", cal, m_cp)
+dump("frequence_zones", cp["frequences_par_zone"], m_cp)
+dump("opportunites", op["situation"], m_op + [{"label": "Modèle publié", "value": json.dumps(op["modele_publie"], ensure_ascii=False)}])
+dump("opportunites_signaux", op["signaux"], m_op)
+dump("opportunites_tranches", op["tranches_valorisation"], m_op)
+mods = [{"modele": k, **{kk: (", ".join(vv) if isinstance(vv, list) else vv) for kk, vv in v.items()}, "retenu": "oui" if k == op["retenu"] else "non"}
+        for k, v in op["modeles"].items()]
+dump("opportunites_modeles", mods, m_op)
