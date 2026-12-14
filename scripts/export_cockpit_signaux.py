@@ -28,7 +28,11 @@ m_cp = [code("run_crisis_proba.py"), code("export_cockpit_signaux.py"),
         {"label": "Limite", "value": cp["meta"]["limite"]}, {"label": "Verdict", "value": cp["verdict"]}]
 m_op = [code("run_opportunities.py"), code("export_cockpit_signaux.py"),
         {"label": "Résultat mesuré", "value": op["meta"]["resultat"]}, {"label": "Données", "value": op["meta"]["donnees"]},
-        {"label": "Limite", "value": op["meta"]["limite"]}]
+        {"label": "Limite", "value": op["meta"]["limite"]},
+        {"label": "Couverture", "value": f"rendement total : {op['meta']['pays_rendement_total']} pays, {op['meta']['annees_rendement_total']}, "
+                                         f"{op['meta']['observations_rendement_total']} observations ; prix seul : {op['meta']['pays_prix']} pays"},
+        {"label": "Raccord des dividendes", "value": json.dumps(op["meta"]["raccord_dividendes"], ensure_ascii=False)},
+        {"label": "Dividende actuel", "value": f"Siblis Research, {op['meta']['dividende_actuel_date']}"}]
 
 dump("proba_crise", cp["probabilites_2026"], m_cp + [{"label": "Modèle publié", "value": json.dumps(cp["modele_publie"], ensure_ascii=False)}])
 val = [{"id": f"{i}", **{k: (", ".join(v) if isinstance(v, list) else v) for k, v in r.items()}} for i, r in enumerate(cp["comparaisons"])]
@@ -42,6 +46,7 @@ dump("frequence_zones", cp["frequences_par_zone"], m_cp)
 dump("opportunites", op["situation"], m_op + [{"label": "Modèle publié", "value": json.dumps(op["modele_publie"], ensure_ascii=False)}])
 dump("opportunites_signaux", op["signaux"], m_op)
 dump("opportunites_tranches", op["tranches_valorisation"], m_op)
+dump("opportunites_tranches_dividende", op["tranches_dividende"], m_op)
 mods = [{"modele": k, **{kk: (", ".join(vv) if isinstance(vv, list) else vv) for kk, vv in v.items()}, "retenu": "oui" if k == op["retenu"] else "non"}
         for k, v in op["modeles"].items()]
 dump("opportunites_modeles", mods, m_op)

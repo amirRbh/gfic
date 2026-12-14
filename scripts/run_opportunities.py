@@ -1,7 +1,10 @@
-"""Opportunités : quels marchés actions ont historiquement offert de meilleurs rendements réels sur 3 ans ? (M8 v0.1)
+"""Opportunités : quels marchés actions ont historiquement offert de meilleurs rendements réels sur 3 ans ? (M8 v0.2)
 
 Données (cache dans data/raw/, hors dépôt) :
   * cours des actions : indices OECD MEI via FRED (SPASTT01{pays}M661N, mensuels, indice de prix sans dividendes) ;
+  * dividendes : Jordà-Schularick-Taylor Macrohistory R6 (eq_div_rtn et eq_dp, 16 pays, jusqu'à 2020), prolongés par les
+    rendements du dividende de fin d'année de Siblis Research (10 marchés, 2016-2025) et le dernier point publié (juin 2026,
+    21 marchés) pour la situation actuelle ;
   * prix à la consommation : BIS WS_LONG_CPI (mensuels) ;
   * écart de crédit : BIS (data/raw/bis/credit_gap.csv) ; débuts de crise : Laeven & Valencia (2026).
 Signaux en fin d'année T (aucune information postérieure) :
@@ -9,16 +12,23 @@ Signaux en fin d'année T (aucune information postérieure) :
   * repli : baisse du prix réel depuis son plus haut des 5 dernières années (%) ;
   * credit_gap : écart de crédit de la BIS (T2 de T) ;
   * apres_crise : une crise bancaire a commencé en T-2, T-1 ou T.
-Résultat mesuré : rendement réel annualisé de l'indice de prix sur les 3 années suivantes (T → T+3).
-Tests : corrélation de rang par année (IC), comparaison des quintiles, stabilité 1975-1999 contre 2000-2023, et
-modèle combiné en walk-forward retenu seulement s'il bat le signal de valorisation seul.
-Les rendements excluent les dividendes (2 à 4 % par an selon les pays) : niveaux sous-estimés, comparaisons inchangées.
+  * dp : rendement du dividende en fin d'année T (%), là où il est connu.
+Résultat mesuré : rendement réel total annualisé sur les 3 années suivantes (T → T+3) = variation du prix réel + dividendes
+réinvestis. Le rendement total n'est calculé que lorsque les dividendes des 3 années sont connus ; le rendement de prix seul
+(35 pays) reste publié pour comparaison.
+Tests : corrélation de rang par année (IC), quintiles, stabilité par sous-période, et comparaison hors échantillon
+(walk-forward, mêmes pays-années) de cinq modèles de rendement total ; on retient la plus petite erreur absolue médiane parmi
+ceux qui ne classent pas moins bien les marchés que le modèle v0.1 (décote → prix, sans dividende).
+Raccord des sources : de 2016 à 2020 les deux sources se recouvrent ; Macrohistory est gardé (écart moyen avec Siblis
+publié dans meta.raccord_dividendes). Pour les années Siblis, le dividende de l'année vaut rendement de fin d'année × prix de
+fin d'année / prix de l'année précédente.
 """
 from __future__ import annotations
 
 import json
 import pathlib
 import urllib.request
+import io
 import warnings
 
 import numpy as np
@@ -74,6 +84,55 @@ def load_prices() -> pd.DataFrame:
     return pd.concat(out, ignore_index=True)
 
 
+SIBLIS = {"United States": "USA", "Japan": "JPN", "United Kingdom": "GBR", "Germany": "DEU", "France": "FRA", "Canada": "CAN",
+          "Australia": "AUS", "China": "CHN", "India": "IND", "Italy": "ITA", "Spain": "ESP", "Netherlands": "NLD", "Sweden": "SWE",
+          "South Korea": "KOR", "South Africa": "ZAF", "Indonesia": "IDN"}
+
+
+def load_siblis() -> tuple[pd.DataFrame, dict, str]:
+    """Rendements du dividende par marché (Siblis Research) : historique de fin d'année et dernier point publié."""
+    p = RAW / "siblis" / "global_dividend_yields.html"
+    if not p.exists():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request("https://siblisresearch.com/data/global-dividend-yields/", headers={"User-Agent": "Mozilla/5.0"})
+        p.write_bytes(urllib.request.urlopen(req, timeout=60).read())
+    tabs = pd.read_html(io.StringIO(p.read_text(encoding="utf-8")))
+    cur = next(t for t in tabs if "Market" in t.columns)
+    hist = next(t for t in tabs if "Period" in t.columns)
+    col = cur.columns[1]                                                  # ex. « Jun 2026 »
+    pct = lambda v: float(str(v).rstrip("%")) if pd.notna(v) else np.nan
+    now = {SIBLIS[m]: pct(v) for m, v in zip(cur["Market"], cur[col]) if m in SIBLIS}
+    rows = []
+    for _, r in hist.iterrows():
+        per = str(r["Period"])
+        if not per.endswith("Dec"):
+            continue
+        for m, iso in SIBLIS.items():
+            if m in hist.columns:
+                rows.append({"country": iso, "year": int(per[:4]), "dp": pct(r[m])})
+    return pd.DataFrame(rows).dropna(), now, col
+
+
+def load_dividends(dec: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Panel pays × année : dp (rendement du dividende en fin d'année, %) et div (dividende versé dans l'année / prix de début, %)."""
+    jst = pd.read_stata(RAW / "jst" / "JSTdatasetR6.dta")[["iso", "year", "eq_dp", "eq_div_rtn"]]
+    jst = jst.rename(columns={"iso": "country"}).assign(dp=lambda d: d.eq_dp * 100, div=lambda d: d.eq_div_rtn * 100)
+    jst = jst.dropna(subset=["div"])[["country", "year", "dp", "div"]]
+    jst["year"] = jst.year.astype(int)
+    sib, _, _ = load_siblis()
+    # dividende de l'année t ≈ rendement de fin d'année × P_t / P_{t-1} (prix nominaux de décembre)
+    nom = dec[["country", "year", "px"]].sort_values(["country", "year"])
+    nom["ratio"] = nom.groupby("country")["px"].transform(lambda x: x / x.shift(1))
+    sib = sib.merge(nom[["country", "year", "ratio"]], on=["country", "year"], how="left")
+    sib["div"] = sib.dp * sib.ratio
+    over = jst.merge(sib, on=["country", "year"], suffixes=("_jst", "_sib")).dropna()
+    raccord = {"annees_communes": int(len(over)), "ecart_moyen_dp_points": round(float((over.dp_sib - over.dp_jst).mean()), 2),
+               "ecart_absolu_moyen_points": round(float((over.dp_sib - over.dp_jst).abs().mean()), 2)}
+    new = sib.merge(jst[["country", "year"]], on=["country", "year"], how="left", indicator=True)
+    new = new[new._merge == "left_only"][["country", "year", "dp", "div"]]
+    return pd.concat([jst, new], ignore_index=True), raccord
+
+
 def yearly(px: pd.DataFrame) -> pd.DataFrame:
     dec = px[px.date.dt.month == 12].copy()
     dec["year"] = dec.date.dt.year
@@ -81,7 +140,18 @@ def yearly(px: pd.DataFrame) -> pd.DataFrame:
     fut = dec[["country", "year", "lr"]].rename(columns={"lr": "lr_f"})
     fut["year"] -= H
     y = dec.merge(fut, on=["country", "year"], how="left")
-    y["fwd3"] = (np.exp((y["lr_f"] - y["lr"]) / H) - 1) * 100          # rendement réel annualisé sur 3 ans, %
+    y["fwd3"] = (np.exp((y["lr_f"] - y["lr"]) / H) - 1) * 100          # rendement réel annualisé du prix sur 3 ans, %
+    dv, raccord = load_dividends(dec)
+    yearly.raccord = raccord
+    y = y.merge(dv[["country", "year", "dp"]], on=["country", "year"], how="left")
+    ld = dv.assign(ld=np.log1p(dv["div"] / 100))[["country", "year", "ld"]]
+    acc = y[["country", "year"]].copy()
+    acc["div3"] = 0.0
+    for k in range(1, H + 1):                                            # dividendes des années T+1, T+2, T+3 (tous requis)
+        acc = acc.merge(ld.assign(year=ld.year - k).rename(columns={"ld": f"ld{k}"}), on=["country", "year"], how="left")
+        acc["div3"] = acc["div3"] + acc[f"ld{k}"]
+    y = y.merge(acc[["country", "year", "div3"]], on=["country", "year"], how="left")
+    y["tr3"] = (np.exp((y["lr_f"] - y["lr"] + y["div3"]) / H) - 1) * 100  # rendement réel total annualisé, %
     gap = pd.read_csv(RAW / "bis" / "credit_gap.csv")
     gap = gap[gap.TIME_PERIOD.str.endswith("Q2")]
     gap = pd.DataFrame({"country": gap.BORROWERS_CTY.map(ISO), "year": gap.TIME_PERIOD.str[:4].astype(int), "credit_gap": gap.OBS_VALUE}).dropna()
@@ -89,14 +159,14 @@ def yearly(px: pd.DataFrame) -> pd.DataFrame:
     lv = pd.read_csv(ROOT / "research" / "crises" / "lv_1970_2025.csv")
     st = lv.groupby("country")["start_year"].apply(list).to_dict()
     y["apres_crise"] = [int(any(t - 2 <= s <= t for s in st.get(c, []))) for c, t in zip(y.country, y.year)]
-    return y[["country", "year", "valo", "repli", "credit_gap", "apres_crise", "fwd3"]]
+    return y[["country", "year", "valo", "repli", "credit_gap", "apres_crise", "dp", "fwd3", "tr3"]]
 
 
-def ic_by_year(d: pd.DataFrame, sig: str, sign: int = 1) -> dict:
+def ic_by_year(d: pd.DataFrame, sig: str, sign: int = 1, out: str = "tr3") -> dict:
     ics = []
-    for t, g in d.dropna(subset=[sig, "fwd3"]).groupby("year"):
+    for t, g in d.dropna(subset=[sig, out]).groupby("year"):
         if len(g) >= 8:
-            ics.append((t, spearmanr(sign * g[sig], g["fwd3"]).statistic))
+            ics.append((t, spearmanr(sign * g[sig], g[out]).statistic))
     a = np.array([x[1] for x in ics])
     nonover = a[::H]                                       # années non chevauchantes pour la statistique t
     tstat = nonover.mean() / (nonover.std(ddof=1) / np.sqrt(len(nonover))) if len(nonover) > 2 else np.nan
@@ -104,82 +174,118 @@ def ic_by_year(d: pd.DataFrame, sig: str, sign: int = 1) -> dict:
             "t_stat_non_chevauchant": round(float(tstat), 2)}
 
 
-def quintiles(d: pd.DataFrame, sig: str, sign: int = 1) -> dict:
-    x = d.dropna(subset=[sig, "fwd3"]).copy()
+def quintiles(d: pd.DataFrame, sig: str, sign: int = 1, out: str = "tr3") -> dict:
+    x = d.dropna(subset=[sig, out]).copy()
     x["q"] = x.groupby("year")[sig].transform(lambda s: pd.qcut((sign * s).rank(method="first"), 5, labels=False) if len(s) >= 10 else np.nan)
-    g = x.dropna(subset=["q"]).groupby("q")["fwd3"]
+    g = x.dropna(subset=["q"]).groupby("q")[out]
     return {"q_meilleur": round(float(g.mean().iloc[-1]), 2), "q_pire": round(float(g.mean().iloc[0]), 2),
             "ecart_points_par_an": round(float(g.mean().iloc[-1] - g.mean().iloc[0]), 2)}
 
 
-def walk_forward(d: pd.DataFrame, feats: list[str], first: int = 1995) -> pd.DataFrame:
-    x = d.dropna(subset=feats + ["fwd3"]) if feats else d.dropna(subset=["fwd3"])
+def walk_forward(d: pd.DataFrame, feats: list[str], first: int = 1995, out: str = "tr3") -> pd.DataFrame:
+    x = d.dropna(subset=feats + [out])
     rows = []
     for T in range(first, int(x.year.max()) + 1):
         tr, te = x[x.year + H <= T], x[x.year == T]
         if te.empty or len(tr) < 100:
             continue
         X = np.c_[np.ones(len(tr)), tr[feats].values]
-        beta = np.linalg.lstsq(X, tr["fwd3"].values, rcond=None)[0]
-        rows.append(te[["country", "year", "fwd3"]].assign(pred=np.c_[np.ones(len(te)), te[feats].values] @ beta))
+        beta = np.linalg.lstsq(X, tr[out].values, rcond=None)[0]
+        rows.append(te[["country", "year"]].assign(obs=te[out].values, pred=np.c_[np.ones(len(te)), te[feats].values] @ beta))
     return pd.concat(rows, ignore_index=True)
 
 
 def main():
     px = load_prices()
     y = yearly(px)
-    hist = y.dropna(subset=["fwd3"])
-    rep = {"meta": {"resultat": "rendement réel annualisé de l'indice de prix des actions sur 3 ans (sans dividendes)",
-                    "donnees": "FRED / OECD MEI SPASTT01 (cours), BIS WS_LONG_CPI (prix), BIS WS_CREDIT_GAP, Laeven & Valencia (2026)",
-                    "pays": int(hist.country.nunique()), "annees": f"{int(hist.year.min())}-{int(hist.year.max())}", "observations": int(len(hist)),
-                    "limite": "rendements de prix sans dividendes ; marchés émergents avec historique court ; 3 ans chevauchants : années dépendantes"},
+    hist = y.dropna(subset=["fwd3"])                       # rendement de prix : 35 pays
+    tot = y.dropna(subset=["tr3"])                         # rendement total : pays et années dont les dividendes sont connus
+    _, dp_now, dp_date = load_siblis()
+    rep = {"meta": {"resultat": "rendement réel total annualisé des actions sur 3 ans (prix + dividendes réinvestis)",
+                    "donnees": "FRED / OECD MEI SPASTT01 (cours), BIS WS_LONG_CPI (prix), JST Macrohistory R6 et Siblis Research (dividendes), "
+                               "BIS WS_CREDIT_GAP, Laeven & Valencia (2026)",
+                    "pays_rendement_total": int(tot.country.nunique()), "annees_rendement_total": f"{int(tot.year.min())}-{int(tot.year.max())}",
+                    "observations_rendement_total": int(len(tot)), "pays_prix": int(hist.country.nunique()),
+                    "annees_prix": f"{int(hist.year.min())}-{int(hist.year.max())}", "observations_prix": int(len(hist)),
+                    "dividende_median_points_par_an": round(float((tot.tr3 - tot.fwd3).median()), 2),
+                    "raccord_dividendes": yearly.raccord, "dividende_actuel_date": dp_date,
+                    "limite": "dividendes connus pour 19 marchés surtout développés (aucun émergent avant 2015) ; dividendes après 2020 "
+                              "seulement pour 6 de ces marchés ; 3 ans chevauchants : années dépendantes"},
            "signaux": []}
-    defs = [("valo", -1, "Décote du prix réel par rapport à sa moyenne 10 ans"), ("repli", -1, "Repli depuis le plus haut de 5 ans"),
-            ("credit_gap", -1, "Écart de crédit bas (désendettement)"), ("apres_crise", 1, "Crise bancaire commencée dans les 3 dernières années")]
+    defs = [("valo", -1, "Décote du prix réel par rapport à sa moyenne 10 ans"), ("dp", 1, "Rendement du dividende élevé"),
+            ("repli", -1, "Repli depuis le plus haut de 5 ans"), ("credit_gap", -1, "Écart de crédit bas (désendettement)"),
+            ("apres_crise", 1, "Crise bancaire commencée dans les 3 dernières années")]
     for sig, sign, lab in defs:
-        r = {"signal": sig, "libelle": lab} | ic_by_year(hist, sig, sign)
+        r = {"signal": sig, "libelle": lab} | ic_by_year(tot, sig, sign)
+        r["ic_prix_35_pays"] = ic_by_year(hist, sig, sign, "fwd3")["ic_moyen"] if sig != "dp" else None
         if sig != "apres_crise":
-            r |= quintiles(hist, sig, sign)
-            early, late = hist[hist.year < 2000], hist[hist.year >= 2000]
-            r["ic_1975_1999"] = ic_by_year(early, sig, sign)["ic_moyen"]
-            r["ic_2000_2023"] = ic_by_year(late, sig, sign)["ic_moyen"]
+            r |= quintiles(tot, sig, sign)
+            r["ic_avant_1975"] = ic_by_year(tot[tot.year < 1975], sig, sign)["ic_moyen"]
+            r["ic_1975_1999"] = ic_by_year(tot[(tot.year >= 1975) & (tot.year < 2000)], sig, sign)["ic_moyen"]
+            r["ic_depuis_2000"] = ic_by_year(tot[tot.year >= 2000], sig, sign)["ic_moyen"]
         else:
-            g = hist.groupby("apres_crise")["fwd3"]
+            g = tot.groupby("apres_crise")["tr3"]
             r["rendement_apres_crise"] = round(float(g.median()[1]), 2); r["rendement_autres"] = round(float(g.median()[0]), 2)
             r["n_apres_crise"] = int(g.size()[1])
         rep["signaux"].append(r)
 
-    # Tableau de lecture : rendements réels observés selon la décote de départ
+    # Tableaux de lecture : rendements réels totaux observés selon la décote, puis selon le rendement du dividende de départ
+    def bucket(d, mask, extra):
+        g = d[mask]["tr3"]
+        return {"observations": int(len(g)), "mediane": round(float(g.median()), 2), "p10": round(float(g.quantile(.1)), 2),
+                "p90": round(float(g.quantile(.9)), 2), "part_positive": round(float((g > 0).mean()), 3),
+                "mediane_avant_2000": round(float(d[mask & (d.year < 2000)]["tr3"].median()), 2),
+                "mediane_depuis_2000": round(float(d[mask & (d.year >= 2000)]["tr3"].median()), 2)} | extra
     tab = []
     for lo, hi, lab in BUCKETS:
-        g = hist[(hist.valo > lo) & (hist.valo <= hi)]["fwd3"].dropna()
-        tab.append({"tranche": lab, "observations": int(len(g)), "mediane": round(float(g.median()), 2), "p10": round(float(g.quantile(.1)), 2),
-                    "p90": round(float(g.quantile(.9)), 2), "part_positive": round(float((g > 0).mean()), 3),
-                    "mediane_avant_2000": round(float(hist[(hist.valo > lo) & (hist.valo <= hi) & (hist.year < 2000)]["fwd3"].median()), 2),
-                    "mediane_depuis_2000": round(float(hist[(hist.valo > lo) & (hist.valo <= hi) & (hist.year >= 2000)]["fwd3"].median()), 2)})
+        mp = (hist.valo > lo) & (hist.valo <= hi)
+        tab.append({"tranche": lab} | bucket(tot, (tot.valo > lo) & (tot.valo <= hi), {"mediane_prix_35_pays": round(float(hist[mp]["fwd3"].median()), 2)}))
     rep["tranches_valorisation"] = tab
+    rep["tranches_dividende"] = [{"tranche": lab} | bucket(tot, (tot.dp > lo) & (tot.dp <= hi), {})
+                                 for lo, hi, lab in [(0, 2, "moins de 2 %"), (2, 3, "2 à 3 %"), (3, 4, "3 à 4 %"), (4, 5, "4 à 5 %"), (5, 99, "plus de 5 %")]]
 
-    # Modèle de rendement attendu : régression simple en walk-forward ; combinaison retenue seulement si elle bat la valorisation seule
-    cands = {"valo": ["valo"], "valo_credit": ["valo", "credit_gap"], "valo_repli": ["valo", "repli"], "valo_credit_repli": ["valo", "credit_gap", "repli"]}
-    common = hist.dropna(subset=["valo", "credit_gap", "repli"])
-    wf = {}
-    for k, f in cands.items():
-        p = walk_forward(common, f)
-        ics = [spearmanr(g.pred, g.fwd3).statistic for _, g in p.groupby("year") if len(g) >= 8]
-        err = p.pred - p.fwd3
-        wf[k] = {"variables": f, "ic_moyen": round(float(np.mean(ics)), 3), "part_annees_positives": round(float(np.mean(np.array(ics) > 0)), 3),
-                 "erreur_absolue_mediane": round(float(err.abs().median()), 2), "observations": int(len(p))}
+    # Modèles de rendement total attendu, comparés hors échantillon (walk-forward 1975+) sur le même échantillon.
+    # « prix_valo » est le modèle de la v0.1 (prix seul, 35 pays) ; « bloc » lui ajoute le rendement du dividende de départ.
+    pp = walk_forward(hist, ["valo"], first=1975, out="fwd3").rename(columns={"pred": "p_prix"})[["country", "year", "p_prix"]]
+    base = tot.dropna(subset=["valo", "dp"]).merge(pp, on=["country", "year"])
+    preds = {"prix_valo": base.assign(pred=base.p_prix),
+             "prix_valo_plus_dividende": base.assign(pred=((1 + base.p_prix / 100) * (1 + base.dp / 100) - 1) * 100)}
+    labels = {"prix_valo": "décote → prix (sans dividende, v0.1)", "prix_valo_plus_dividende": "décote → prix, + dividende actuel",
+              "dividende": "rendement du dividende", "valo_total": "décote → rendement total", "valo_dividende": "décote + rendement du dividende"}
+    for k, f in {"dividende": ["dp"], "valo_total": ["valo"], "valo_dividende": ["valo", "dp"]}.items():
+        w = walk_forward(base, f, first=1975)[["country", "year", "pred"]]
+        preds[k] = base.merge(w, on=["country", "year"])
+    keys = None                                            # comparaison sur les mêmes pays-années pour tous les modèles
+    for p in preds.values():
+        k_ = set(zip(p.country, p.year)); keys = k_ if keys is None else keys & k_
+    wf, errs = {}, {}
+    for k, p in preds.items():
+        p = p[[(c, t) in keys for c, t in zip(p.country, p.year)]].assign(obs=lambda d: d.tr3)
+        ics = [spearmanr(g.pred, g.obs).statistic for _, g in p.groupby("year") if len(g) >= 8]
+        late = [spearmanr(g.pred, g.obs).statistic for t, g in p.groupby("year") if len(g) >= 8 and t >= 2000]
+        e = p.obs - p.pred
+        errs[k] = e
+        wf[k] = {"variables": labels[k], "ic_moyen": round(float(np.mean(ics)), 3), "part_annees_positives": round(float(np.mean(np.array(ics) > 0)), 3),
+                 "ic_depuis_2000": round(float(np.mean(late)), 3), "erreur_absolue_mediane": round(float(e.abs().median()), 2),
+                 "biais_median": round(float(-e.median()), 2), "observations": int(len(p)),
+                 "periode": f"{int(p.year.min())}-{int(p.year.max())}"}
     rep["modeles"] = wf
-    best = max([k for k in wf if k == "valo" or wf[k]["ic_moyen"] > wf["valo"]["ic_moyen"] + 0.02], key=lambda k: wf[k]["ic_moyen"])
+    # Règle : modèle de niveau → plus petite erreur absolue médiane hors échantillon parmi ceux qui ne classent pas moins bien
+    # les marchés que le modèle v0.1 (corrélation de rang au moins égale).
+    ok = [k for k in wf if wf[k]["ic_moyen"] >= wf["prix_valo"]["ic_moyen"]]
+    best = min(ok, key=lambda k: wf[k]["erreur_absolue_mediane"])
     rep["retenu"] = best
-    f = cands[best]
-    fit = hist.dropna(subset=f)
-    X = np.c_[np.ones(len(fit)), fit[f].values]
+    fit = hist.dropna(subset=["valo"])
+    X = np.c_[np.ones(len(fit)), fit["valo"].values]
     beta = np.linalg.lstsq(X, fit["fwd3"].values, rcond=None)[0]
-    resid = fit["fwd3"].values - X @ beta
-    rep["modele_publie"] = {"variables": f, "coefficients": dict(zip(["constante"] + f, [round(float(b), 4) for b in beta])),
-                            "residu_p10": round(float(np.quantile(resid, .1)), 2), "residu_p90": round(float(np.quantile(resid, .9)), 2),
-                            "observations": int(len(fit))}
+    rep["modele_publie"] = {"principe": labels[best], "rendement_prix": {"constante": round(float(beta[0]), 4), "valo": round(float(beta[1]), 4),
+                            "observations": int(len(fit))},
+                            "ajout": "rendement total = (1 + rendement de prix attendu) × (1 + rendement du dividende actuel) − 1"
+                                     if best == "prix_valo_plus_dividende" else None,
+                            "residu_p10": round(float(errs[best].quantile(.1)), 2), "residu_p90": round(float(errs[best].quantile(.9)), 2),
+                            "residus": "erreurs hors échantillon du modèle retenu (rendement observé − attendu)"}
+    if best not in ("prix_valo", "prix_valo_plus_dividende"):
+        raise SystemExit(f"modèle retenu {best} : publication à adapter")
 
     # Situation actuelle : dernier mois publié
     last = px.sort_values("date").groupby("country").tail(1)
@@ -187,26 +293,27 @@ def main():
     gmap = {ISO.get(r.BORROWERS_CTY): float(r.OBS_VALUE) for r in gap.itertuples() if r.BORROWERS_CTY in ISO}
     cp = OUT / "crisis_proba.json"
     pmap = {r["country"]: r for r in json.loads(cp.read_text())["probabilites_2026"]} if cp.exists() else {}
+    lo, hi = rep["modele_publie"]["residu_p10"], rep["modele_publie"]["residu_p90"]
     rows = []
     for r in last.itertuples():
         if pd.isna(r.valo):
             continue
         cg = gmap.get(r.country)
-        feats = {"valo": r.valo, "repli": r.repli, "credit_gap": cg}
-        if any(feats[k] is None or pd.isna(feats[k]) for k in f):
-            exp = None
-        else:
-            exp = float(beta[0] + sum(b * feats[k] for b, k in zip(beta[1:], f)))
-        tr = next(t for (lo, hi, lab), t in zip(BUCKETS, tab) if lo < r.valo <= hi)
+        e_px = float(beta[0] + beta[1] * r.valo)
+        dv = dp_now.get(r.country)
+        e_tot = ((1 + e_px / 100) * (1 + dv / 100) - 1) * 100 if dv is not None and best == "prix_valo_plus_dividende" else None
+        tr = next(t for (a_, b_, lab), t in zip(BUCKETS, tab) if a_ < r.valo <= b_)
         pr = pmap.get(r.country, {})
         rows.append({"country": r.country, "pays": NOMS.get(r.country, r.country), "mois": r.date.strftime("%Y-%m"),
                      "valo": round(float(r.valo), 1), "repli": round(float(r.repli), 1), "credit_gap": None if cg is None else round(cg, 2),
+                     "dividende": dv, "dividende_connu": "oui" if dv is not None else "non",
                      "tranche": tr["tranche"], "mediane_historique": tr["mediane"], "part_positive_historique": tr["part_positive"],
-                     "rendement_attendu": None if exp is None else round(exp, 1),
-                     "attendu_bas": None if exp is None else round(exp + rep["modele_publie"]["residu_p10"], 1),
-                     "attendu_haut": None if exp is None else round(exp + rep["modele_publie"]["residu_p90"], 1),
+                     "rendement_attendu_prix": round(e_px, 1),
+                     "rendement_attendu": None if e_tot is None else round(e_tot, 1),
+                     "attendu_bas": None if e_tot is None else round(e_tot + lo, 1),
+                     "attendu_haut": None if e_tot is None else round(e_tot + hi, 1),
                      "proba_crise_24m": pr.get("proba_24m")})
-    rows.sort(key=lambda r: -(r["rendement_attendu"] if r["rendement_attendu"] is not None else -99))
+    rows.sort(key=lambda r: (r["rendement_attendu"] is None, -(r["rendement_attendu"] if r["rendement_attendu"] is not None else r["rendement_attendu_prix"])))
     rep["situation"] = rows
     def clean(o):
         if isinstance(o, dict):
@@ -216,9 +323,10 @@ def main():
         return None if isinstance(o, float) and not np.isfinite(o) else o
     rep = clean(rep)
     (OUT / "opportunities.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps({k: rep[k] for k in ("meta", "signaux", "tranches_valorisation", "modeles", "retenu", "modele_publie")}, ensure_ascii=False, indent=0)[:5000])
+    print(json.dumps({k: rep[k] for k in ("meta", "signaux", "tranches_valorisation", "tranches_dividende", "modeles", "retenu", "modele_publie")},
+                     ensure_ascii=False, indent=0)[:9000])
     for r in rows:
-        print(r["pays"], r["mois"], r["valo"], r["repli"], r["credit_gap"], r["rendement_attendu"], r["attendu_bas"], r["attendu_haut"], r["proba_crise_24m"])
+        print(r["pays"], r["mois"], r["valo"], r["dividende"], r["rendement_attendu_prix"], r["rendement_attendu"], r["attendu_bas"], r["attendu_haut"])
 
 
 if __name__ == "__main__":
