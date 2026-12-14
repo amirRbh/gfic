@@ -254,6 +254,33 @@ def main():
                                "debuts_de_crise": int(train["y"].sum()),
                                "coefficients": dict(zip(f, [round(float(x), 3) for x in full[0].coef_[0]])) if f else {}}
     report["probabilites_2026"] = rows
+
+    # Historique par pays : probabilité trimestrielle relue avec le modèle d'aujourd'hui (rétrospective, dans l'échantillon),
+    # prévision d'époque (walk-forward, hors échantillon, fin T2 de chaque année) et débuts de crise Laeven & Valencia.
+    gq = fetch("credit_gap").rename(columns={"OBS_VALUE": "credit_gap"})
+    gq = gq[gq.year >= 1980].sort_values(["country", "year", "q"]).copy()
+    gq["proba"] = predict(full, gq, f) if f == ["credit_gap"] else np.nan
+    wf = walk_forward(data, f).rename(columns={"p": "proba_epoque"})[["country", "year", "proba_epoque"]]
+    wf["q"] = 2
+    gq = gq.merge(wf, on=["country", "year", "q"], how="left")
+    lv = pd.read_csv(ROOT / "research" / "crises" / "lv_1970_2025.csv")
+    starts = {(r.country, int(r.start_year)) for r in lv.itertuples() if r.country in set(gq.country) and r.start_year >= 1980}
+    hist = []
+    seen = set()
+    for r in gq.itertuples():
+        deb = int((r.country, r.year) in starts and r.q == 1)
+        if deb:
+            seen.add((r.country, r.year))
+        hist.append({"country": r.country, "pays": NOMS.get(r.country, r.country), "periode": f"{r.year}-T{r.q}", "annee": int(r.year),
+                     "trimestre": int(r.q), "credit_gap": round(float(r.credit_gap), 2),
+                     "zone": "alerte" if r.credit_gap > 10 else "vigilance" if r.credit_gap > 2 else "normale",
+                     "proba": round(float(r.proba), 4), "proba_epoque": None if pd.isna(r.proba_epoque) else round(float(r.proba_epoque), 4),
+                     "debut_crise": deb})
+    for c, yr in sorted(starts - seen):                                     # crise hors de la période couverte par l'écart de crédit
+        hist.append({"country": c, "pays": NOMS.get(c, c), "periode": f"{yr}-T1", "annee": yr, "trimestre": 1, "credit_gap": None, "zone": None,
+                     "proba": None, "proba_epoque": None, "debut_crise": 1})
+    hist.sort(key=lambda h: (h["country"], h["annee"], h["trimestre"]))
+    report["historique"] = hist
     (OUT / "crisis_proba.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     for r in report["comparaisons"]:
         print(r["echantillon"][:10], r["modele"], r["auc"], r["gain_brier_pct"], r["observations"], r["debuts_de_crise"])

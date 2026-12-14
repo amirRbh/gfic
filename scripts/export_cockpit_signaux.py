@@ -34,6 +34,7 @@ m_op = [code("run_opportunities.py"), code("export_cockpit_signaux.py"),
         {"label": "Raccord des dividendes", "value": json.dumps(op["meta"]["raccord_dividendes"], ensure_ascii=False)},
         {"label": "Dividende actuel", "value": f"Siblis Research, {op['meta']['dividende_actuel_date']}"}]
 
+dump("proba_crise_historique", cp["historique"], m_cp + [{"label": "Lecture", "value": "proba : probabilité relue avec le modèle d'aujourd'hui (rétrospective) ; proba_epoque : prévision faite à l'époque avec les seules crises déjà connues (fin T2, 1995-2023)"}])
 dump("proba_crise", cp["probabilites_2026"], m_cp + [{"label": "Modèle publié", "value": json.dumps(cp["modele_publie"], ensure_ascii=False)}])
 val = [{"id": f"{i}", **{k: (", ".join(v) if isinstance(v, list) else v) for k, v in r.items()}} for i, r in enumerate(cp["comparaisons"])]
 for r in val:   # l'AUC d'une fréquence constante n'a pas de sens
@@ -47,6 +48,7 @@ dump("opportunites", op["situation"], m_op + [{"label": "Modèle publié", "valu
 dump("opportunites_signaux", op["signaux"], m_op)
 dump("opportunites_tranches", op["tranches_valorisation"], m_op)
 dump("opportunites_tranches_dividende", op["tranches_dividende"], m_op)
+dump("opportunites_historique", op["historique"], m_op)
 mods = [{"modele": k, **{kk: (", ".join(vv) if isinstance(vv, list) else vv) for kk, vv in v.items()}, "retenu": "oui" if k == op["retenu"] else "non"}
         for k, v in op["modeles"].items()]
 dump("opportunites_modeles", mods, m_op)

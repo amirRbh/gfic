@@ -235,7 +235,16 @@ def main():
         return {"observations": int(len(g)), "mediane": round(float(g.median()), 2), "p10": round(float(g.quantile(.1)), 2),
                 "p90": round(float(g.quantile(.9)), 2), "part_positive": round(float((g > 0).mean()), 3),
                 "mediane_avant_2000": round(float(d[mask & (d.year < 2000)]["tr3"].median()), 2),
-                "mediane_depuis_2000": round(float(d[mask & (d.year >= 2000)]["tr3"].median()), 2)} | extra
+                "mediane_depuis_2000": round(float(d[mask & (d.year >= 2000)]["tr3"].median()), 2)} | per(d, mask) | extra
+
+    def per(d, mask):                                      # détail par période : effectif, P10, médiane, P90, part positive
+        out = {}
+        for k, m in (("avant_2000", d.year < 2000), ("depuis_2000", d.year >= 2000)):
+            g = d[mask & m]["tr3"]
+            out |= {f"n_{k}": int(len(g)), f"p10_{k}": round(float(g.quantile(.1)), 2) if len(g) else None,
+                    f"p90_{k}": round(float(g.quantile(.9)), 2) if len(g) else None,
+                    f"part_positive_{k}": round(float((g > 0).mean()), 3) if len(g) else None}
+        return out
     tab = []
     for lo, hi, lab in BUCKETS:
         mp = (hist.valo > lo) & (hist.valo <= hi)
@@ -315,6 +324,14 @@ def main():
                      "proba_crise_24m": pr.get("proba_24m")})
     rows.sort(key=lambda r: (r["rendement_attendu"] is None, -(r["rendement_attendu"] if r["rendement_attendu"] is not None else r["rendement_attendu_prix"])))
     rep["situation"] = rows
+
+    # Historique annuel par marché (décembre de chaque année) : point de départ et ce qui a suivi
+    hh = y.dropna(subset=["valo"]).sort_values(["country", "year"])
+    rep["historique"] = [{"country": r.country, "pays": NOMS.get(r.country, r.country), "annee": int(r.year), "valo": round(float(r.valo), 1),
+                          "repli": None if pd.isna(r.repli) else round(float(r.repli), 1), "dividende": None if pd.isna(r.dp) else round(float(r.dp), 2),
+                          "rendement_prix_3a": None if pd.isna(r.fwd3) else round(float(r.fwd3), 2),
+                          "rendement_total_3a": None if pd.isna(r.tr3) else round(float(r.tr3), 2),
+                          "tranche": next(lab for lo, hi, lab in BUCKETS if lo < r.valo <= hi)} for r in hh.itertuples()]
     def clean(o):
         if isinstance(o, dict):
             return {k: clean(v) for k, v in o.items()}
