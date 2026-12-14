@@ -1,8 +1,8 @@
-"""Exporte les probabilités de crise par pays (M1 v0.3), les opportunités (M8) et le risque politique (M9) au format du
+"""Exporte les probabilités de crise par pays (M1 v0.3 et M1-L), le krach boursier (M10), les opportunités (M8) et le risque politique (M9) au format du
 cockpit : {rows, meta}.
 
 Le meta embarque les scripts qui ont produit les chiffres, pour qu'ils restent traçables et rejouables.
-Lancer d'abord scripts/run_crisis_proba.py, scripts/run_opportunities.py puis scripts/run_political.py.
+Lancer d'abord scripts/run_crisis_proba.py, run_crisis_long.py, run_crash.py, run_opportunities.py puis run_political.py.
 """
 import json
 import pathlib
@@ -66,3 +66,29 @@ dump("politique_echeances", po["echeances"], m_po)
 dump("politique_historique", po["historique"], m_po)
 tests = [{"test": k, **v} for k, v in po["meta"]["tests"].items() if isinstance(v, dict)]
 dump("politique_tests", tests, m_po + [{"label": "Période", "value": po["meta"]["tests"]["periode"]}])
+
+cl = json.loads((OUTS / "crisis_long.json").read_text(encoding="utf-8"))
+m_cl = [code("run_crisis_long.py"), code("export_cockpit_signaux.py"),
+        {"label": "Modèle", "value": cl["meta"]["modele"]}, {"label": "Variables", "value": cl["meta"]["variables"]},
+        {"label": "Données", "value": cl["meta"]["donnees"]},
+        {"label": "Coefficients par point", "value": json.dumps(cl["meta"]["coefficients_par_point"], ensure_ascii=False)},
+        {"label": "Limite", "value": cl["meta"]["limite"]}]
+dump("proba_crise_longue", cl["probabilites"], m_cl)
+dump("proba_crise_longue_tests", [{"id": f"{i}", **r} for i, r in enumerate(cl["tests"])], m_cl)
+
+kr = json.loads((OUTS / "crash.json").read_text(encoding="utf-8"))
+m_kr = [code("run_crash.py"), code("export_cockpit_signaux.py"),
+        {"label": "Modèle", "value": kr["meta"]["modele"]}, {"label": "Définition", "value": kr["meta"]["definition"]},
+        {"label": "Données", "value": kr["meta"]["donnees"]}, {"label": "Méthode", "value": kr["meta"]["methode"]},
+        {"label": "Coefficients par point", "value": json.dumps(kr["meta"]["coefficients_par_point"], ensure_ascii=False)},
+        {"label": "Limite", "value": kr["meta"]["limite"]}]
+dump("krach", kr["probabilites"], m_kr)
+kt = [dict(r) for r in kr["tests"]]
+for r in kt:   # l'AUC d'une fréquence passée n'a pas de sens
+    if r["modele"] == "naif":
+        for k in ("auc", "auc_hors_2007_2008", "auc_1985_1999", "auc_depuis_2000"):
+            r[k] = None
+dump("krach_tests", kt, m_kr)
+dump("krach_calibration", kr["calibration"], m_kr)
+dump("krach_historique", kr["historique"], m_kr)
+dump("krach_annees", kr["annees"], m_kr)

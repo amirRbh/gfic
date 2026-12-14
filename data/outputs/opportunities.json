@@ -71,6 +71,21 @@
    "ic_depuis_2000": -0.103
   },
   {
+   "signal": "mom12",
+   "libelle": "Hausse du prix réel sur 12 mois (tendance)",
+   "ic_moyen": -0.017,
+   "annees": 64,
+   "part_annees_positives": 0.469,
+   "t_stat_non_chevauchant": -0.06,
+   "ic_prix_35_pays": -0.017,
+   "q_meilleur": 6.2,
+   "q_pire": 7.05,
+   "ecart_points_par_an": -0.85,
+   "ic_avant_1975": -0.08,
+   "ic_1975_1999": -0.07,
+   "ic_depuis_2000": 0.085
+  },
+  {
    "signal": "credit_gap",
    "libelle": "Écart de crédit bas (désendettement)",
    "ic_moyen": -0.117,

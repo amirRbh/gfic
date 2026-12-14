@@ -196,6 +196,9 @@ def yearly(px: pd.DataFrame) -> pd.DataFrame:
     dec = px[px.date.dt.month == 12].copy()
     dec["year"] = dec.date.dt.year
     dec = dec.sort_values(["country", "year"])
+    prev = dec[["country", "year", "lr"]].rename(columns={"lr": "lr_p"}).assign(year=lambda d: d.year + 1)
+    dec = dec.merge(prev, on=["country", "year"], how="left")
+    dec["mom12"] = (np.exp(dec["lr"] - dec["lr_p"]) - 1) * 100          # hausse du prix réel sur 12 mois, %
     fut = dec[["country", "year", "lr"]].rename(columns={"lr": "lr_f"})
     fut["year"] -= H
     y = dec.merge(fut, on=["country", "year"], how="left")
@@ -218,7 +221,7 @@ def yearly(px: pd.DataFrame) -> pd.DataFrame:
     lv = pd.read_csv(ROOT / "research" / "crises" / "lv_1970_2025.csv")
     st = lv.groupby("country")["start_year"].apply(list).to_dict()
     y["apres_crise"] = [int(any(t - 2 <= s <= t for s in st.get(c, []))) for c, t in zip(y.country, y.year)]
-    return y[["country", "year", "valo", "repli", "credit_gap", "apres_crise", "dp", "fwd3", "tr3"]]
+    return y[["country", "year", "valo", "repli", "mom12", "credit_gap", "apres_crise", "dp", "fwd3", "tr3"]]
 
 
 def ic_by_year(d: pd.DataFrame, sig: str, sign: int = 1, out: str = "tr3") -> dict:
@@ -276,7 +279,8 @@ def main():
                               "absent pour la Russie (indice arrêté en 2022)"},
            "signaux": []}
     defs = [("valo", -1, "Décote du prix réel par rapport à sa moyenne 10 ans"), ("dp", 1, "Rendement du dividende élevé"),
-            ("repli", -1, "Repli depuis le plus haut de 5 ans"), ("credit_gap", -1, "Écart de crédit bas (désendettement)"),
+            ("repli", -1, "Repli depuis le plus haut de 5 ans"),
+            ("mom12", 1, "Hausse du prix réel sur 12 mois (tendance)"), ("credit_gap", -1, "Écart de crédit bas (désendettement)"),
             ("apres_crise", 1, "Crise bancaire commencée dans les 3 dernières années")]
     for sig, sign, lab in defs:
         r = {"signal": sig, "libelle": lab} | ic_by_year(tot, sig, sign)
