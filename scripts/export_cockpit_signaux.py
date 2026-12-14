@@ -1,7 +1,8 @@
-"""Exporte les probabilités de crise par pays (M1 v0.3) et les opportunités (M8) au format du cockpit : {rows, meta}.
+"""Exporte les probabilités de crise par pays (M1 v0.3), les opportunités (M8) et le risque politique (M9) au format du
+cockpit : {rows, meta}.
 
 Le meta embarque les scripts qui ont produit les chiffres, pour qu'ils restent traçables et rejouables.
-Lancer d'abord scripts/run_crisis_proba.py puis scripts/run_opportunities.py.
+Lancer d'abord scripts/run_crisis_proba.py, scripts/run_opportunities.py puis scripts/run_political.py.
 """
 import json
 import pathlib
@@ -32,7 +33,9 @@ m_op = [code("run_opportunities.py"), code("export_cockpit_signaux.py"),
         {"label": "Couverture", "value": f"rendement total : {op['meta']['pays_rendement_total']} pays, {op['meta']['annees_rendement_total']}, "
                                          f"{op['meta']['observations_rendement_total']} observations ; prix seul : {op['meta']['pays_prix']} pays"},
         {"label": "Raccord des dividendes", "value": json.dumps(op["meta"]["raccord_dividendes"], ensure_ascii=False)},
-        {"label": "Dividende actuel", "value": f"Siblis Research, {op['meta']['dividende_actuel_date']}"}]
+        {"label": "Dividende actuel", "value": f"{op['meta']['dividende_actuel_source']} — fiches au {op['meta']['dividende_actuel_date']}, "
+                                               f"{op['meta']['dividende_actuel_marches']} marchés"},
+        {"label": "Comparaison MSCI / Siblis", "value": json.dumps(op["meta"]["comparaison_msci_siblis"], ensure_ascii=False)}]
 
 dump("proba_crise_historique", cp["historique"], m_cp + [{"label": "Lecture", "value": "proba : probabilité relue avec le modèle d'aujourd'hui (rétrospective) ; proba_epoque : prévision faite à l'époque avec les seules crises déjà connues (fin T2, 1995-2023)"}])
 dump("proba_crise", cp["probabilites_2026"], m_cp + [{"label": "Modèle publié", "value": json.dumps(cp["modele_publie"], ensure_ascii=False)}])
@@ -52,3 +55,14 @@ dump("opportunites_historique", op["historique"], m_op)
 mods = [{"modele": k, **{kk: (", ".join(vv) if isinstance(vv, list) else vv) for kk, vv in v.items()}, "retenu": "oui" if k == op["retenu"] else "non"}
         for k, v in op["modeles"].items()]
 dump("opportunites_modeles", mods, m_op)
+
+po = json.loads((OUTS / "political.json").read_text(encoding="utf-8"))
+m_po = [code("run_political.py"), code("export_cockpit_signaux.py"),
+        {"label": "Modèle", "value": po["meta"]["modele"]}, {"label": "Données", "value": po["meta"]["donnees"]},
+        {"label": "Rang", "value": po["meta"]["rang"]}, {"label": "Grille", "value": po["meta"]["grille"]},
+        {"label": "Limite", "value": po["meta"]["limite"]}, {"label": "Date du calcul", "value": po["meta"]["date_calcul"]}]
+dump("politique", po["pays"], m_po)
+dump("politique_echeances", po["echeances"], m_po)
+dump("politique_historique", po["historique"], m_po)
+tests = [{"test": k, **v} for k, v in po["meta"]["tests"].items() if isinstance(v, dict)]
+dump("politique_tests", tests, m_po + [{"label": "Période", "value": po["meta"]["tests"]["periode"]}])

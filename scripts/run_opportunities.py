@@ -3,8 +3,9 @@
 Données (cache dans data/raw/, hors dépôt) :
   * cours des actions : indices OECD MEI via FRED (SPASTT01{pays}M661N, mensuels, indice de prix sans dividendes) ;
   * dividendes : Jordà-Schularick-Taylor Macrohistory R6 (eq_div_rtn et eq_dp, 16 pays, jusqu'à 2020), prolongés par les
-    rendements du dividende de fin d'année de Siblis Research (10 marchés, 2016-2025) et le dernier point publié (juin 2026,
-    21 marchés) pour la situation actuelle ;
+    rendements du dividende de fin d'année de Siblis Research (10 marchés, 2016-2025) ; pour la situation actuelle, rendement du
+    dividende des indices pays MSCI (fiches mensuelles, 34 marchés ; la Russie, retirée des indices en 2022, n'en a plus),
+    Siblis (juin 2026) en secours ;
   * prix à la consommation : BIS WS_LONG_CPI (mensuels) ;
   * écart de crédit : BIS (data/raw/bis/credit_gap.csv) ; débuts de crise : Laeven & Valencia (2026).
 Signaux en fin d'année T (aucune information postérieure) :
@@ -29,6 +30,8 @@ import json
 import pathlib
 import urllib.request
 import io
+import re
+import subprocess
 import warnings
 
 import numpy as np
@@ -111,6 +114,62 @@ def load_siblis() -> tuple[pd.DataFrame, dict, str]:
             if m in hist.columns:
                 rows.append({"country": iso, "year": int(per[:4]), "dp": pct(r[m])})
     return pd.DataFrame(rows).dropna(), now, col
+
+
+MSCI = {"USA": "usa-index-usd-price", "GBR": "united-kingdom-index-net", "DEU": "germany-index-net", "FRA": "france-index-usd-net",
+        "ITA": "italy-index-usd-net", "ESP": "spain-index-usd-net", "NLD": "netherlands-index-usd-net", "BEL": "belgium-index-usd-price",
+        "AUT": "austria-index-usd-net", "CHE": "switzerland-index-net", "SWE": "sweden-index-net", "NOR": "norway-index-usd-net",
+        "DNK": "denmark-index-usd-net", "FIN": "finland-index-usd-price", "IRL": "ireland-index-usd-price", "PRT": "portugal-index-usd-net",
+        "GRC": "greece-index-usd-net", "JPN": "japan-index-usd-price", "KOR": "korea-index-net", "AUS": "australia-index-net",
+        "NZL": "new-zealand-index-usd-net", "CAN": "canada-index-usd-price", "MEX": "mexico-index-usd-net", "BRA": "brazil-index-usd-price",
+        "CHL": "chile-index-net", "ZAF": "south-africa-index-zar-price", "IND": "india-index-net", "IDN": "indonesia-index-net",
+        "CHN": "china-index-usd-price", "RUS": "russia-index-usd-price", "TUR": "turkey-index-usd-net", "POL": "poland-index-usd-price",
+        "CZE": "czech-republic-index-usd-net", "HUN": "hungary-index-net", "ISR": "israel-index-usd-price"}
+MSCI_URL = "https://www.msci.com/documents/10199/255599/msci-{}.pdf"
+MOIS = {"JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6, "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12}
+
+
+def load_msci() -> tuple[dict, dict]:
+    """Rendement du dividende actuel des indices pays MSCI, lu dans le tableau « Fundamentals » de chaque fiche
+    (colonnes Div Yld (%), P/E, P/E Fwd, P/BV : le rendement est la 4e valeur avant la fin de la ligne du pays)."""
+    out, dates = {}, {}
+    for iso, slug in MSCI.items():
+        p = RAW / "msci" / f"{iso}.pdf"
+        if not p.exists():
+            p.parent.mkdir(parents=True, exist_ok=True)
+            req = urllib.request.Request(MSCI_URL.format(slug), headers={"User-Agent": "Mozilla/5.0"})
+            p.write_bytes(urllib.request.urlopen(req, timeout=60).read())
+        txt = subprocess.run(["pdftotext", "-layout", str(p), "-"], capture_output=True, text=True, check=True).stdout
+        m = re.search(r"FUNDAMENTALS \(([A-Z]{3}) (\d{1,2}), (\d{4})\)", txt)
+        if not m:
+            continue                                                      # fiche sans tableau (indice arrêté)
+        lines = txt[m.end():].splitlines()[:10]
+        nom = re.search(r"^MSCI (.+?) Index", txt.lstrip(), re.M).group(1)
+        row = next((l for l in lines if re.match(rf"\s*(MSCI )?{re.escape(nom)}\s+-?\d", l)), None)
+        if row is None:
+            continue
+        nums = re.findall(r"-?\d+\.\d+", row)
+        out[iso] = float(nums[-4])
+        dates[iso] = f"{m.group(3)}-{MOIS[m.group(1)]:02d}-{int(m.group(2)):02d}"
+    return out, dates
+
+
+def current_dividends() -> tuple[dict, dict, str, dict]:
+    """Dividende actuel par marché : MSCI d'abord, Siblis en secours ; renvoie aussi la source et l'écart entre les deux."""
+    msci, dates = load_msci()
+    _, sib, sib_col = load_siblis()
+    now, src = {}, {}
+    for iso in set(msci) | set(sib):
+        if iso in msci:
+            now[iso], src[iso] = msci[iso], f"MSCI {dates[iso]}"
+        elif not np.isnan(sib[iso]):
+            now[iso], src[iso] = sib[iso], f"Siblis {sib_col}"
+    both = [iso for iso in msci if iso in sib and not np.isnan(sib[iso])]
+    cmp = {"marches_communs": len(both),
+           "ecart_moyen_msci_moins_siblis": round(float(np.mean([msci[i] - sib[i] for i in both])), 2) if both else None,
+           "ecart_absolu_median": round(float(np.median([abs(msci[i] - sib[i]) for i in both])), 2) if both else None}
+    d = sorted(set(dates.values()))
+    return now, src, (d[-1] if d else sib_col), cmp
 
 
 def load_dividends(dec: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
@@ -200,17 +259,21 @@ def main():
     y = yearly(px)
     hist = y.dropna(subset=["fwd3"])                       # rendement de prix : 35 pays
     tot = y.dropna(subset=["tr3"])                         # rendement total : pays et années dont les dividendes sont connus
-    _, dp_now, dp_date = load_siblis()
+    dp_now, dp_src, dp_date, dp_cmp = current_dividends()
     rep = {"meta": {"resultat": "rendement réel total annualisé des actions sur 3 ans (prix + dividendes réinvestis)",
-                    "donnees": "FRED / OECD MEI SPASTT01 (cours), BIS WS_LONG_CPI (prix), JST Macrohistory R6 et Siblis Research (dividendes), "
+                    "donnees": "FRED / OECD MEI SPASTT01 (cours), BIS WS_LONG_CPI (prix), JST Macrohistory R6 et Siblis Research (dividendes historiques), "
+                               "fiches des indices pays MSCI (dividende actuel), "
                                "BIS WS_CREDIT_GAP, Laeven & Valencia (2026)",
                     "pays_rendement_total": int(tot.country.nunique()), "annees_rendement_total": f"{int(tot.year.min())}-{int(tot.year.max())}",
                     "observations_rendement_total": int(len(tot)), "pays_prix": int(hist.country.nunique()),
                     "annees_prix": f"{int(hist.year.min())}-{int(hist.year.max())}", "observations_prix": int(len(hist)),
                     "dividende_median_points_par_an": round(float((tot.tr3 - tot.fwd3).median()), 2),
                     "raccord_dividendes": yearly.raccord, "dividende_actuel_date": dp_date,
+                    "dividende_actuel_source": "MSCI (rendement du dividende de l'indice pays, fiche mensuelle) ; Siblis Research en secours",
+                    "dividende_actuel_marches": len(dp_now), "comparaison_msci_siblis": dp_cmp,
                     "limite": "dividendes connus pour 19 marchés surtout développés (aucun émergent avant 2015) ; dividendes après 2020 "
-                              "seulement pour 6 de ces marchés ; 3 ans chevauchants : années dépendantes"},
+                              "seulement pour 6 de ces marchés ; 3 ans chevauchants : années dépendantes ; dividende actuel : rendement de l'indice MSCI, "
+                              "absent pour la Russie (indice arrêté en 2022)"},
            "signaux": []}
     defs = [("valo", -1, "Décote du prix réel par rapport à sa moyenne 10 ans"), ("dp", 1, "Rendement du dividende élevé"),
             ("repli", -1, "Repli depuis le plus haut de 5 ans"), ("credit_gap", -1, "Écart de crédit bas (désendettement)"),
@@ -316,6 +379,7 @@ def main():
         rows.append({"country": r.country, "pays": NOMS.get(r.country, r.country), "mois": r.date.strftime("%Y-%m"),
                      "valo": round(float(r.valo), 1), "repli": round(float(r.repli), 1), "credit_gap": None if cg is None else round(cg, 2),
                      "dividende": dv, "dividende_connu": "oui" if dv is not None else "non",
+                     "source_dividende": dp_src.get(r.country),
                      "tranche": tr["tranche"], "mediane_historique": tr["mediane"], "part_positive_historique": tr["part_positive"],
                      "rendement_attendu_prix": round(e_px, 1),
                      "rendement_attendu": None if e_tot is None else round(e_tot, 1),
